@@ -395,6 +395,11 @@ body{padding:0}
 .top{flex-shrink:0}
 .top-teacher{top:2px;max-height:calc(100% - 4px)}
 
+
+/* Shift the complete app layout down by 7 mm (about 26.5 CSS px), including home and short screens. */
+#app{padding-top:calc(14px + 26.5px) !important}
+#app.on-home{padding-top:calc(8px + 26.5px) !important}
+@media(max-height:600px){#app{padding-top:calc(7px + 26.5px) !important}}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -933,15 +938,12 @@ const VOICE_DATA={
 const voiceAudio=new Audio();
 function stopVoice(){
   try{voiceAudio.pause();voiceAudio.currentTime=0}catch(e){}
-  // English playback uses the same browser speech engine as the web version.
-  // Do not call the native Android TTS bridge while English is selected.
-  if(lang!=='en'){
-    try{
-      if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
-        window.NativeTTS.stop().catch(()=>{});
-      }
-    }catch(e){}
-  }
+  // Stop native speech in every language so Android TTS never remains queued.
+  try{
+    if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
+      window.NativeTTS.stop().catch(()=>{});
+    }
+  }catch(e){}
 }
 function playVoice(kind,fallbackText){
   if(!soundOn)return;
@@ -992,14 +994,11 @@ function speakWithNativeTTS(text){
 function speak(text){
   stopVoice();
   if(!soundOn||!text)return;
-  // انگلیسی دقیقاً از مسیر Web Speech API مرورگر پخش می‌شود؛
-  // از fallback بومی که می‌تواند تأخیر اضافه ایجاد کند استفاده نمی‌کنیم.
-  if(lang==='en'){
-    speakInBrowser(text);
-    return;
-  }
+  // در APK از موتور بومی اندروید برای هر دو زبان استفاده می‌کنیم؛
+  // Web Speech API در بعضی WebViewها صدای انگلیسی را بارگذاری نمی‌کند.
   if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
-    speakWithNativeTTS(text).catch(()=>speakInBrowser(text));
+    const ready=nativeVoiceListPromise||Promise.resolve(nativeVoicesCache);
+    ready.then(()=>speakWithNativeTTS(text)).catch(()=>speakInBrowser(text));
     return;
   }
   speakInBrowser(text);
