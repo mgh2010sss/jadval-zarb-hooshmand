@@ -678,6 +678,14 @@ body{padding:0}
       <button class="support-option" id="support300">۵۰۰ هزار تومان</button>
       <button class="support-option custom" id="supportCustom">مبلغ دلخواه</button>
     </div>
+    <div style="margin:18px 0 8px;padding:16px 12px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34">
+      <div id="supportCardHeading" style="font-size:17px;font-weight:900;margin-bottom:12px">واریز از طریق کارت‌به‌کارت</div>
+      <div style="font-size:14px;margin:6px 0">بانک ملی ایران</div>
+      <div id="supportCardNumber" dir="ltr" style="font-size:clamp(20px,5vw,25px);font-weight:900;letter-spacing:1px;margin:10px 0;white-space:nowrap">۶۰۳۷-۹۹۷۳-۷۹۴۷-۰۰۶۶</div>
+      <div id="supportCardOwner" style="font-size:15px;font-weight:800;margin:8px 0 12px">به نام: میثم قاضی محسنی</div>
+      <button type="button" id="copySupportCard" style="width:100%;min-height:48px;border:0;border-radius:12px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;font-size:16px;font-weight:900;box-shadow:0 4px 0 #36a979">📋 کپی شماره کارت</button>
+      <p id="supportTransferHint" style="font-size:13px;line-height:1.8;margin:12px 0 0">مبلغ انتخابی را در اپلیکیشن بانک وارد و به این شماره کارت واریز کنید.</p>
+    </div>
     <p id="supportFoot" class="notice center" style="margin:18px 0 4px;line-height:1.9">حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.</p>
   </div>
 </section>
@@ -2034,6 +2042,10 @@ function setLang(v){
   $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان':'$5';
   $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان':'$7';
   $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Other Amount';
+  $('#supportCardHeading').textContent=v==='fa'?'واریز از طریق کارت‌به‌کارت':v==='ar'?'التحويل عبر البطاقة':'Bank card transfer';
+  $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':v==='ar'?'باسم: ميثم قاضي محسني':'Account holder: Meysam Ghazi Mohseni';
+  $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':v==='ar'?'📋 نسخ رقم البطاقة':'📋 Copy card number';
+  $('#supportTransferHint').textContent=v==='fa'?'مبلغ انتخابی را در اپلیکیشن بانک وارد و به این شماره کارت واریز کنید.':v==='ar'?'أدخل المبلغ الذي اخترته في تطبيق البنك وحوّله إلى رقم البطاقة أعلاه.':'Enter your chosen amount in your banking app and transfer it to the card number above.';
   $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':v==='ar'?'الدعم اختياري تماماً ولا تعتمد أي ميزة في التطبيق على الدفع.':'Every contribution makes a difference. Thank you for supporting free education.';
 
   $('#gamesPickTitle').textContent=v==='fa'?'یک بازی انتخاب کن':v==='ar'?'اختر لعبة':'Choose a game';
@@ -2223,9 +2235,17 @@ function setSound(on){
 }
 $('#soundToggleBtn').onclick=()=>setSound(!soundOn);
 function supportPaymentUnavailable(){
-  const msg=lang==='fa'?'درگاه پرداخت حمایت هنوز فعال نشده است.':lang==='ar'?'خدمة الدفع للدعم غير متاحة حالياً.':'Support payments are not available yet.';
+  const msg=lang==='fa'?'مبلغ انتخابی را در اپلیکیشن بانک به شماره کارت بالا واریز کنید.':lang==='ar'?'حوّل المبلغ الذي اخترته إلى رقم البطاقة أعلاه عبر تطبيق البنك.':'Enter your chosen amount in your banking app and transfer it to the card number above.';
   toast(msg);
 }
+$('#copySupportCard').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText('6037997379470066');
+    toast(lang==='fa'?'شماره کارت کپی شد.':lang==='ar'?'تم نسخ رقم البطاقة.':'Card number copied.');
+  }catch(e){
+    toast(lang==='fa'?'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.':lang==='ar'?'تعذّر النسخ التلقائي؛ حدّد رقم البطاقة يدوياً.':'Automatic copy failed; please select the card number manually.');
+  }
+};
 $('#support100').onclick=supportPaymentUnavailable;
 $('#support200').onclick=supportPaymentUnavailable;
 $('#support300').onclick=supportPaymentUnavailable;
