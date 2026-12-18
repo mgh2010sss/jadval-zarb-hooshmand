@@ -43,9 +43,9 @@ jobs:
           # Create a high-resolution splash artwork with the app icon enlarged.
           node --input-type=module - <<'NODE'
           import sharp from 'sharp';
-          const icon = await sharp('app-icon.png').resize(1900, 1900, { fit: 'contain' }).png().toBuffer();
+          const icon = await sharp('app-icon.png').resize(2450, 2450, { fit: 'contain' }).png().toBuffer();
           await sharp({ create: { width: 2732, height: 2732, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-            .composite([{ input: icon, left: 416, top: 416 }])
+            .composite([{ input: icon, left: 141, top: 141 }])
             .png().toFile('resources/splash.png');
           NODE
           cat > package.json <<'EOF'
