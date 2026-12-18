@@ -40,6 +40,14 @@ jobs:
           cp app-icon.png www/
           mkdir -p resources
           cp app-icon.png resources/icon.png
+          # Create a high-resolution splash artwork with the app icon enlarged.
+          node --input-type=module - <<'NODE'
+          import sharp from 'sharp';
+          const icon = await sharp('app-icon.png').resize(1900, 1900, { fit: 'contain' }).png().toBuffer();
+          await sharp({ create: { width: 2732, height: 2732, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+            .composite([{ input: icon, left: 416, top: 416 }])
+            .png().toFile('resources/splash.png');
+          NODE
           cat > package.json <<'EOF'
           {
             "name": "jadval-zarb-hooshmand-android",
@@ -56,10 +64,18 @@ jobs:
             "appId": "com.mgh2010sss.zarbtasviri",
             "appName": "جدول ضرب هوشمند",
             "webDir": "www",
-            "bundledWebRuntime": false
+            "bundledWebRuntime": false,
+            "plugins": {
+              "SplashScreen": {
+                "launchAutoHide": false,
+                "backgroundColor": "#d9f4e4",
+                "androidScaleType": "CENTER_INSIDE",
+                "showSpinner": false
+              }
+            }
           }
           EOF
-          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 esbuild @capacitor/assets
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 @capacitor/splash-screen@7 esbuild @capacitor/assets sharp
           npx esbuild native-tts-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-tts.js
           npx cap add android
           npx capacitor-assets generate --android
