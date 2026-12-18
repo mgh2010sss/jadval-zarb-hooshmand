@@ -125,8 +125,11 @@ html[lang="en"] .question .qm{transform:none}
 
 .feedback{min-height:34px;text-align:center;font-size:21px;font-weight:900}
 .score{font-size:clamp(34px,9vw,54px);font-weight:1000;direction:ltr;color:#176a50;margin:8px 0 4px}
-.settingrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 3px;border-bottom:1px solid #dcebe3;font-weight:bold}
-.seg{display:flex;gap:7px}.seg button{padding:9px 13px;border-radius:12px;background:#e6f1eb;color:#24564a}.seg button.on{background:#1b805c;color:white}
+.settingrow{display:grid;grid-template-columns:minmax(92px,.8fr) minmax(0,1.2fr);align-items:center;gap:12px;padding:13px 3px;border-bottom:1px solid #dcebe3;font-weight:bold}
+.settingrow .seg{display:flex;align-items:center;justify-content:stretch;width:100%;gap:7px;min-width:0}
+.settingrow .seg button{flex:1 1 0;min-width:0;width:100%;padding:9px 8px;border-radius:12px;background:#e6f1eb;color:#24564a;white-space:nowrap}
+.settingrow .seg button.on{background:#1b805c;color:white}
+.settingrow .sound-toggle{width:100%;min-width:0}
 .notice{font-size:13px;line-height:1.6;color:#55756a}
 .lockednote{background:#fff1cf;border-radius:14px;padding:12px;text-align:center;font-size:14px}
 
@@ -366,9 +369,9 @@ html[lang="en"] .question .qm{transform:none}
 }
 /* چیدمان زبان‌ها در عرض بسیار کم */
 @media(max-width:360px){
-  #settings .settingrow:first-of-type{align-items:stretch;flex-direction:column;gap:8px}
-  #settings .settingrow:first-of-type .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}
-  #settings .settingrow:first-of-type .seg button{min-width:0;width:100%;padding:9px 3px;font-size:14px;white-space:nowrap}
+  #settings .settingrow{grid-template-columns:minmax(82px,.8fr) minmax(0,1.2fr);gap:8px}
+  #settings .settingrow .seg{gap:5px}
+  #settings .settingrow .seg button{padding:9px 3px;font-size:14px;white-space:nowrap}
 }
 
 /* Startup splash removed; immersive display is configured in Android build. */
@@ -674,7 +677,6 @@ body{padding-top:0}
       <div class="seg">
         <button id="faBtn" class="on">فارسی</button>
         <button id="enBtn">English</button>
-        <button id="arBtn">العربية</button>
       </div>
     </div>
     <div class="settingrow">
@@ -687,8 +689,7 @@ body{padding-top:0}
     <div class="settingrow">
       <span id="soundLabel">صدای برنامه</span>
       <div class="seg">
-        <button id="soundOnBtn" class="on">روشن</button>
-        <button id="soundOffBtn">خاموش</button>
+        <button id="soundToggleBtn" class="sound-toggle on" type="button">خاموش کردن صدا</button>
       </div>
     </div>
     <div class="setlist">
@@ -806,7 +807,7 @@ function loadSettings(){
   try{
     const l = localStorage.getItem('vm_lang');
     const t = localStorage.getItem('vm_teacher');
-    if(l === 'fa' || l === 'en' || l === 'ar') lang = l;
+    if(l === 'fa' || l === 'en') lang = l;
     if(t === 'girl' || t === 'boy') teacher = t;
     if(localStorage.getItem('vm_sound') === '0') soundOn = false;
   }catch(e){}
@@ -2112,6 +2113,7 @@ $('#quizReviewBtn').onclick=startReview;
 
 /* ============ زبان و شخصیت ============ */
 function setLang(v){
+  v = v === 'en' ? 'en' : 'fa';
   lang=v;
   document.documentElement.lang=v;
   document.documentElement.dir=v==='en'?'ltr':'rtl';
@@ -2185,14 +2187,12 @@ function setLang(v){
   $('#langLabel').textContent=v==='fa'?'زبان برنامه':v==='ar'?'لغة التطبيق':'App Language';
   $('#faBtn').textContent=v==='fa'?'فارسی':v==='ar'?'الفارسية':'Persian';
   $('#enBtn').textContent='English';
-  $('#arBtn').textContent=v==='en'?'Arabic':'العربية';
   $('#teacherLabel').textContent=v==='fa'?'شخصیت معلم':v==='ar'?'شخصية المعلّم':'Teacher Character';
   $('#girlBtn').textContent=v==='fa'?'دختر':v==='ar'?'فتاة':'Girl';
   $('#boyBtn').textContent=v==='fa'?'پسر':v==='ar'?'فتى':'Boy';
   applySettingsLang();
   $('#faBtn').classList.toggle('on',v==='fa');
   $('#enBtn').classList.toggle('on',v==='en');
-  $('#arBtn').classList.toggle('on',v==='ar');
 
   renderTables();
   if($('#lesson').classList.contains('active'))renderLesson();
@@ -2303,8 +2303,7 @@ function toast(msg){
 function applySettingsLang(){
   const t=SET_TXT[lang];
   $('#soundLabel').textContent=t.sound;
-  $('#soundOnBtn').textContent=t.on;
-  $('#soundOffBtn').textContent=t.off;
+  $('#soundToggleBtn').textContent=soundOn?(lang==='fa'?'خاموش کردن صدا':'Turn sound off'):(lang==='fa'?'روشن کردن صدا':'Turn sound on');
   $('#rateTxt').textContent=t.rate;
   $('#shareTxt').textContent=t.share;
   $('#contactTxt').textContent=t.contact;
@@ -2314,8 +2313,7 @@ function applySettingsLang(){
   const ver=lang==='fa'?APP_VERSION.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]).replace('.','٫'):lang==='ar'?APP_VERSION.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]):APP_VERSION;
   $('#versionTxt').textContent=t.version+ver;
   $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی':lang==='ar'?'المطوّر: ميثم قاضي محسني':'Developer: Meysam Ghazi Mohseni';
-  $('#soundOnBtn').classList.toggle('on',soundOn);
-  $('#soundOffBtn').classList.toggle('on',!soundOn);
+  $('#soundToggleBtn').classList.toggle('on',soundOn);
 }
 function setSound(on){
   soundOn=on;
@@ -2324,8 +2322,7 @@ function setSound(on){
   toast(SET_TXT[lang][on?'soundOnMsg':'soundOffMsg']);
   if(on)sayPraise();
 }
-$('#soundOnBtn').onclick=()=>setSound(true);
-$('#soundOffBtn').onclick=()=>setSound(false);
+$('#soundToggleBtn').onclick=()=>setSound(!soundOn);
 function supportPaymentUnavailable(){
   const msg=lang==='fa'?'درگاه پرداخت حمایت هنوز فعال نشده است.':lang==='ar'?'خدمة الدفع للدعم غير متاحة حالياً.':'Support payments are not available yet.';
   toast(msg);
@@ -2398,7 +2395,6 @@ setLang(lang);
 
 $('#faBtn').onclick=()=>{setLang('fa');saveSettings();};
 $('#enBtn').onclick=()=>{setLang('en');saveSettings();};
-$('#arBtn').onclick=()=>{setLang('ar');saveSettings();};
 $('#girlBtn').onclick=()=>{teacher='girl';try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}refreshVoices();applyTeacherUI();saveSettings();};
 $('#boyBtn').onclick=()=>{teacher='boy';try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}refreshVoices();applyTeacherUI();saveSettings();};
 function initNativeStatusBar(){
