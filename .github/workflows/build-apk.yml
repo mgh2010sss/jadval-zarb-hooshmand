@@ -64,7 +64,7 @@ jobs:
           npx cap add android
           npx capacitor-assets generate --android
           npx cap sync android
-          # Enable immersive full-screen mode: hide both status and navigation bars.
+          # Hide only the status bar; keep Android navigation buttons visible.
           cat > android/app/src/main/java/com/mgh2010sss/zarbtasviri/MainActivity.java <<'EOF'
           package com.mgh2010sss.zarbtasviri;
 
@@ -76,21 +76,19 @@ jobs:
             @Override
             public void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
-              hideSystemUI();
+              keepNavigationVisible();
             }
 
             @Override
             public void onWindowFocusChanged(boolean hasFocus) {
               super.onWindowFocusChanged(hasFocus);
-              if (hasFocus) hideSystemUI();
+              if (hasFocus) keepNavigationVisible();
             }
 
-            private void hideSystemUI() {
-              // Hide system bars without drawing the WebView underneath the display cutout.
+            private void keepNavigationVisible() {
+              // Hide only the status bar. Do not enable immersive mode or hide navigation.
               getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                | View.SYSTEM_UI_FLAG_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                View.SYSTEM_UI_FLAG_FULLSCREEN
               );
             }
           }
