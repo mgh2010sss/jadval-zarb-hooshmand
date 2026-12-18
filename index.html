@@ -678,7 +678,7 @@ body{padding:0}
       <button class="support-option" id="support300">۵۰۰ هزار تومان</button>
       <button class="support-option custom" id="supportCustom">مبلغ دلخواه</button>
     </div>
-    <div style="margin:18px 0 8px;padding:16px 12px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34">
+    <div id="supportCardBox" style="display:none;margin:12px 0 8px;padding:16px 12px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34">
       <div id="supportCardHeading" style="font-size:17px;font-weight:900;margin-bottom:12px">واریز از طریق کارت‌به‌کارت</div>
       <div style="font-size:14px;margin:6px 0">بانک ملی ایران</div>
       <div id="supportCardNumber" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center;font-size:clamp(20px,5vw,25px);font-weight:900;letter-spacing:1px;margin:10px 0;white-space:nowrap">6037-9973-7947-0066</div>
@@ -2234,9 +2234,15 @@ function setSound(on){
   if(on)sayPraise();
 }
 $('#soundToggleBtn').onclick=()=>setSound(!soundOn);
-function supportPaymentUnavailable(){
-  const msg=lang==='fa'?'مبلغ انتخابی را در اپلیکیشن بانک به شماره کارت بالا واریز کنید.':lang==='ar'?'حوّل المبلغ الذي اخترته إلى رقم البطاقة أعلاه عبر تطبيق البنك.':'Enter your chosen amount in your banking app and transfer it to the card number above.';
-  toast(msg);
+function showSupportCard(button){
+  const box=$('#supportCardBox');
+  button.insertAdjacentElement('afterend',box);
+  box.style.display='block';
+  const amount=button.id==='support100'?(lang==='fa'?'۲۰۰ هزار تومان':lang==='ar'?'٢٠٠ ألف تومان':'$3'):
+    button.id==='support200'?(lang==='fa'?'۳۰۰ هزار تومان':lang==='ar'?'٣٠٠ ألف تومان':'$5'):
+    button.id==='support300'?(lang==='fa'?'۵۰۰ هزار تومان':lang==='ar'?'٥٠٠ ألف تومان':'$7'):
+    (lang==='fa'?'مبلغ دلخواه':lang==='ar'?'مبلغ من اختيارك':'Your chosen amount');
+  $('#supportTransferHint').textContent=lang==='fa'?'مبلغ '+amount+' را در اپلیکیشن بانک به شماره کارت بالا واریز کنید.':lang==='ar'?'حوّل مبلغ '+amount+' إلى رقم البطاقة أعلاه عبر تطبيق البنك.':'Transfer '+amount+' to the card number above using your banking app.';
 }
 $('#copySupportCard').onclick=async()=>{
   try{
@@ -2246,10 +2252,10 @@ $('#copySupportCard').onclick=async()=>{
     toast(lang==='fa'?'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.':lang==='ar'?'تعذّر النسخ التلقائي؛ حدّد رقم البطاقة يدوياً.':'Automatic copy failed; please select the card number manually.');
   }
 };
-$('#support100').onclick=supportPaymentUnavailable;
-$('#support200').onclick=supportPaymentUnavailable;
-$('#support300').onclick=supportPaymentUnavailable;
-$('#supportCustom').onclick=supportPaymentUnavailable;
+$('#support100').onclick=()=>showSupportCard($('#support100'));
+$('#support200').onclick=()=>showSupportCard($('#support200'));
+$('#support300').onclick=()=>showSupportCard($('#support300'));
+$('#supportCustom').onclick=()=>showSupportCard($('#supportCustom'));
 
 $('#btnRate').onclick=()=>{
   if(APP_LINKS.rate)window.open(APP_LINKS.rate,'_blank');
