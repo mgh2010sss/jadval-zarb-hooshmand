@@ -40,15 +40,6 @@ jobs:
           cp app-icon.png www/
           mkdir -p resources
           cp app-icon.png resources/icon.png
-          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 @capacitor/splash-screen@7 esbuild @capacitor/assets sharp
-          # Create a high-resolution splash artwork with the app icon enlarged.
-          node --input-type=module - <<'NODE'
-          import sharp from 'sharp';
-          const icon = await sharp('app-icon.png').resize(2450, 2450, { fit: 'contain' }).png().toBuffer();
-          await sharp({ create: { width: 2732, height: 2732, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-            .composite([{ input: icon, left: 141, top: 141 }])
-            .png().toFile('resources/splash.png');
-          NODE
           cat > package.json <<'EOF'
           {
             "name": "jadval-zarb-hooshmand-android",
@@ -65,17 +56,10 @@ jobs:
             "appId": "com.mgh2010sss.zarbtasviri",
             "appName": "جدول ضرب هوشمند",
             "webDir": "www",
-            "bundledWebRuntime": false,
-            "plugins": {
-              "SplashScreen": {
-                "launchAutoHide": false,
-                "backgroundColor": "#d9f4e4",
-                "androidScaleType": "CENTER_INSIDE",
-                "showSpinner": false
-              }
-            }
+            "bundledWebRuntime": false
           }
           EOF
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 esbuild @capacitor/assets
           npx esbuild native-tts-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-tts.js
           npx cap add android
           npx capacitor-assets generate --android
@@ -109,24 +93,6 @@ jobs:
             }
           }
           EOF
-
-      - name: Prepare standalone HTML download
-        run: |
-          node --input-type=module - <<'NODE'
-          import { readFile, writeFile } from 'node:fs/promises';
-          const html = await readFile('index.html', 'utf8');
-          const icon = (await readFile('app-icon.png')).toString('base64');
-          const standalone = html.replaceAll('app-icon.png', 'data:image/png;base64,' + icon);
-          await writeFile('jadval-zarb-hooshmand.html', standalone);
-          NODE
-
-      - name: Upload standalone HTML
-        uses: actions/upload-artifact@v4
-        with:
-          name: jadval-zarb-hooshmand-html
-          path: jadval-zarb-hooshmand.html
-          if-no-files-found: error
-          retention-days: 14
 
       - name: Build debug APK
         run: |
