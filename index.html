@@ -374,37 +374,32 @@ html[lang="en"] .question .qm{transform:none}
   #settings .settingrow .seg button{padding:9px 3px;font-size:14px;white-space:nowrap}
 }
 
-/* Keep the HTML splash visible while the native WebView finishes its first render. */
+/* Startup splash removed; immersive display is configured in Android build. */
+#startupSplash{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 /* Keep app content inside the safe display area; never pull screens under the notch. */
-#startupSplash{
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  display:flex!important;
-  overflow:hidden;
-  padding:0;
-  transition:opacity .18s ease,visibility .18s ease;
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(145deg,#d9f4e4,#fff2d6 58%,#e5f4ff)!important;
-}
-#startupSplash:after{
-  content:"";
-  position:absolute;
-  z-index:2;
-  left:50%;
-  top:50%;
-  width:clamp(300px,84vw,450px);
-  height:clamp(300px,84vw,450px);
-  transform:translate(-50%,-50%);
-  background:url("app-icon.png") center/contain no-repeat;
-  filter:drop-shadow(0 8px 14px rgba(0,0,0,.24));
-}
-#startupSplash.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#startupSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding:0 16px 9vh;background:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDACAWGBwYFCAcGhwkIiAmMFA0MCwsMGJGSjpQdGZ6eHJmcG6AkLicgIiuim5woNqirr7EztDOfJri8uDI8LjKzsb/2wBDASIkJDAqMF40NF7GhHCExsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsbGxsb/wgARCAFeALQDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/2gAMAwEAAhADEAAAAejl7efGo0jSVk1YDBDxBbVWOko0ABPNlaculbgTQMNOfowkgDOsyBz7Hz7a286dK1jZS6OddWnExGnTz8xWbfYssuPTtOMTukmbmNLOOfT5N4x2x1m7rGk6hGosNcZdxo5XpydOTI2zqpqeJGhb383Tnq5aIzrXj3x1MNVU1nrOkmZqqy6JZalD5N8gvPUkTmdCS77stcmMc1EUs1ZqYlbGIamQamQamQamQaGQbVlrmsoNb052sWnec5dUXPONaIAAAAAAGtCJ0gvTHbG9DMmvQy0izjpSzq5mzKdIslhSYCAAALhlQ0G+HRnWZoR2y1nXIE6yVKuSNM6E1SYCGhgAmCGg6OfozpmRN9rWeblFm+cpVczNSCaoAAAAQwATQb4b53oBjp1ZaSzxjjeLz1VzEtUgAAAATAACgCN8N87kkt9BOeV5ctV0xpnBcuLkQFAAAAAAgAA3w3zvMo7c+uYPJ0WaN5hVPSMQAACBoAABpiADfDfO4KM70VLPPNStKkreYTVAAAAAAaGZciOw57498tNLAx1yTLxsVTc01TjQMjQXM0DN2id8hdMaCyFmqp1qSRY2m9cxpFhqubpkrbMkoqSgkoJKCSkZDWNcozpjvhzGRpMLp595q5buUqihlLA0AAAAAZzUY1kQanXMnbhenLt5+pecTfRXNdnVnGZtpzWbZzkbnOV0HOHQc9oTrEzBQzcJXrLnXNWquJHgWqe8tyQ86SwqNB1eLktc5pC01iCypMzGtXiF1yGp0RL1nchdOdqCqFRKoDfCue9FlHLptMaVJQZgCQazgaPeadqUW5JiboxWs2w7uTFb5Ec/Xyadk1HPYImmCQC9S5ZkS1rOyVY0i0RNSrvOis7jWVFaVnFxKAS5lFiGaitVmuKNZsRnTEKxAxA5SuavOhSxUSS//8QAJhAAAgEDBAIDAQEBAAAAAAAAAQERAhASAyExMiAwIkBBE0IzQ//aAAgBAQABBQJo/V6Mj5iqnyySfjV2Vk58X8mlBA6ZVL8KoJKH41dkZQfq3d6FtTVLbhKah7V2Q1IxWyi9XZFTRxana1XWniqnIpmplXgntXZ73pqkq7IgdlzT15VD+NnsVb12ezmE2Ll8vjcqpE/kj9ZWLlf81zS8av0dUKjd2qU3p2JbZFql8lZlYuV/zIkyqpP6EOprwrSElafk9nZ9kjgyKlJiJfHG02kkkkq3MTC7c3/1VXi/6mZmZn9DMzMzMzMzMzMzMzMyShy97f61O+JH0Jk0+RNomatTuP6H5p8jUnFWp3OVEexJy05J20jNWq7V9hIfyH609297aRjZ99TuTsP36QuB9tTu/paQlsPtqdkMQ/fpGVQqkf61O7+lplHXA4q1O30tIo6lXavn37EW0zM/X21O1Ilu/bsbW0yLPtq9vpad5mrU7RBJP0NPjFj4ezqQ/pafG5w96SuWx/R0+CGJlT3mbP6GnwZjs0L14VGFQucaTGkq2q0+Py0SkpP5sVB/MwMDAwMDAwMDJksVEEsljpl0qLPay2NyWbkslm5ubm5ubm5ubm5ub2/M1alESJEEEEEexj6FVNTFJPyneli3svax9R2qHzTxTw/dUPri7pZGBF0P2VD6w7Mo5fgvax9YMiSRbIhm4rr003kwQ6FGyEz9s3AuIEiCBoggVJiY2mCaTKk+Z8jEjwbl5GRJJkZEklLu1bFGKMmZsyJMzMdZT2yMjIm23m0YmPi6t8rI28YINrT8qm5lm7MSF4Iq7UjP3JGSJRkjJGSJRNJKH2q4llPxo8mt4Ef7gxMSERaCCBb1VdXyx8eT4oP/AEm8eVPNZiPl8eFMEj4pH3vJPjQVWfL8EO34hv5emkZIx+f+fU+KVA71W//EACERAAICAgIDAQEBAAAAAAAAAAABAhIRMRAwICFBMkBR/9oACAEDAQE/AY9DYpZ5gPzj7IrDMmRf6h8R/HjXDIrjBHjBH84EjBgwYMGDAhywXZdl2XZdl2XZdkX7LMXslvpjswIlvpjsyIlvphsqhEt9MNi0IlvphsuIlvphsq+H0w2W6qMjvnCKoqisSsSsTCMLjC/gfVdkW2MwVMGDBgfouW8bFixZcIcUvDKG/GPGefvGCpUqVMca5++f0Q+fvn9EPj//xAAhEQACAQQDAQEBAAAAAAAAAAAAARECEBIxITBBIAMTgf/aAAgBAgEBPwGtdLUXr6KuORuUSSN2SP02KztKqRU71iMityySSSUSSrSVEGKMUYoxRijFGKMUQQPgWul2YtdNWreC6atHNlrpq0Pdlrpq0fzstdNWjJWXTVq6XR/RD18SyWSyWSzk5MbckdT2K2SF0PdsEfpSkUkmRkZEkk3/ANHFlyYMwZizFj+sSlfNa+fLSZmZmZmVt38t78+DcFN/PvwqFb//xAAjEAABAwUAAgIDAAAAAAAAAAABADFAEBEgITBQYQIiEkFx/9oACAEBAAY/AuX1CbO3b8a+87cLhbwurHRVyrsv7kOT1Gqfb9U+N4YwGbYb57V4Jw0FvHS1zdW5On4NB3R4u2j+kcrK572o0YxzHMcxzHMR09CmjHL3BMc11EMc0utxDBZNRk1Dk4Tp06dOnTp06er1veQ1bxDhaggnC6Ed4Rl68M/DfFuNs28IcNlPxZNRsjX2YhjmOeZ8T//EACkQAAIBAwQBBAMBAAMAAAAAAAABERAhMUFRYXEwIIGhsUCR8NHB4fH/2gAIAQEAAT8hmQ1A1i9bduJCdgW0Oz9TUt+/UnwNZoL7DaWXHonCxqYkW0FCeWZq2gnUPKrlwQD4W2P8Xp+g1jkwyYTAZ9TcKR1jLdyUVBoK0gS9fBbC+2FR7tmYqGhtySNGglb0+kzZgMjVgicYR7ATkyDuDCMi02awxcuNCcwQ5FgZMEgS5P2OJfNi2smI8iz7TUO+5PDIemDJ0Wz5G5RPxVaEjwthYGXiEvaSCyq9xGws7CsNRDmnCDJ9iQS1OToydjQxaHhictayE054JF2CNj60Z74Z/QJK928jtFhpSXqaQWbGsWTA0mTo+QLQcIrFqUa8rFLFIVWKrdxQEizDX0H6S67jYcjcivkQNLIoRfArEC2xDanrTZhOBz/6Gc/QwNpOYoL0f1LbA5COxHY6nQ6nU6nU6nU6nU6nUcLoIs1H9axw/AbNKCE4Fga3uiEi2MdEGvIlLgahxROyVZSLAkQywUUTMloHd+NJBprUkGoitQk+0wU1nhFi2gnjc0uMlf0F95MM+iknDHgE4Ze58acORuXPpCbwfSYhJE4tR/gHIFlI+mmwg34Ilx9FloN29GIQTGifPjQNNBSWOjUCY158KLVIWfYYSRmCR+NJleA10oxEUZH00rnAxwFUuMeVW3yNRs6YiELAspn01JtDeBwx+fEaImIehoNjGXZaGzcjZuWZH55YVvk2DsCdyyXofnk72XBPApkgbCe4n4Q26H7garyIEeUNEsJiR+CNF0aU77jJpxgauiAYyO3h5ZBrL1XNLxRUxLFAsOhq1iXEaGQogbNSiAGbBtsG60E9hPYT2HUdR/cEf/ByIblEoQyejg6DoL8CJpORJwjYoz/wTlY6yR1nCqnsPYew6IgQI4ECBGwvOBQp6DhGodxHZmQsL0BTpgggggggggggW9A0NLpfsTWkvcx8CUehz+TISjA1A0GUPx50TLkM07Bv0MaJbIWEVECY/HoMh0E2GIRpjtS0cChCkTG5RgJRED8GVF2UlBY07UakrclbjUeRCY14MxHIVilENyG43dgkKGcDI2MktyWPNEjYySSSSRleRrVXJIbnCXwbSOauJ2WZL2pAkaZOZLnqQncabnI6jHrS7kLGpLKj/ABFDcYE4RSuOlp0RFaMnsT5/R3EdhyP5ajQHS5KFeGOI4UdR0HNIjFkQHUmskMssEDihtwSepbX0E7ozWQ7M9/oTIGUCloMjNEqqU0w3oUShQVuzVDmE3QpJoeXXWjMZGkTUnFjhH8mca/Z/JnB8n8ycfycXyKdKPmgS1jmyNADfo1FkncUULLEsTqqIbHEhpsRwJCOxBaIQKwiEGfRBI9fRqLJCM40NjeR1JZDJDVUPFad+JMxirNILt3IbohMz9jUJE+SVuNR1JobsfZXmMV6MjKiL/gWhPgkaz7pYuZiqQQLI8kULHsPPhvDEyYIe4zIln//aAAwDAQACAAMAAAAQ55J3/a5MF/EwPadORxgqboyDWMdD6GqUg8b9Z1ZliHbWzVNwnWbtBxxgD99/AqvA8scoJZCCpKg+og889xTOjmOyEg0CS2rM4wY6AAAGCWWDWUYksWCiCfeySon6yCCCO+2Pn7cICOe+q6Cy9828+6ij5LFO1ItBCymeg14wOnQeO088gEc+/Fg/Fs0+8oUw7nNbDpXDDD0xUDlnxfqYYyf8eGu33qBbIPBxhdQMbHUDn1l8FAb7Ly+OpO2D/wDAgwQDDPbVAP/EACARAAMAAwADAQEBAQAAAAAAAAABERAhMSAwQVFxgZH/2gAIAQMBAT8QdtQZc3KUK8iuUfMIY1xmhHhRAtGtHAW1hYpzRHbyaD29FwRpGGIr8KKKKKZWLGnpqqigdCOME9M7fTvFfnpm9OvWFtiJ89ccjV4p6j1gbvpHXhR9+ojD848SyRYTO+XgJPMNQqVFQkhtd/zFL5Lg7REd/wCGih881wqxbhoS4oMrPSKaKQr8O/BUY3CcEmJOiL6MNEIjWDVopct8yubW8P6P6L/T+zVwbZpPA+HxYr8CJ0+cQgYlfJ9nyU//xAAfEQADAAICAwEBAAAAAAAAAAAAAREQITFRIDBBoXH/2gAIAQIBAT8QQnRceEOMbsG8vAuMIXOHxi1gnsbYOkYlUQaHa1Gw3zDQJi5FnZDJLZFF0QkJ7JxSMLokaoStV+koAHCEkEehwCfoWJib6N0cGF6DeHBYXoKG3wcGF6DmG6hagvSQyqQeIQXoFPnCuLYvTR9D6Ea7OPJuYHtlxv55LrTT/A25CdChLZ9npIgxolHTbfpN94nFT2NBlYF4O9ulFfgeJyJ6EqZBYqk4JiJifSiDIiYpbaJTa+lfeaekaOEdE9fpHQ06/SGrBJCV+Fcn1lDFzGIofWKUIevHWh8nFkP/xAAoEAEAAgICAQMDBQEBAAAAAAABABEhMUFREGFxkaGx8CAwgdHx4cH/2gAIAQEAAT8QNkM8nces+sOfdBKlSpUqNBbgIqQ+5XlQ6lAnrZuVKlRQ2hHIKSDMry6ZYIOfdFRoWnEwpgcM0p7mFJZkleMy0MsltIDViXXd5PbBFZAC2ODiM22p8MqgNXKDbfp3GFoW2tMqbtlW3rqD5SDH8bm/vmMZOy7fhNqwZV+0Eda9PFx0LlGwWrGyDaCwuTsiRKEeWXK6nfvKBNZPeZEYKx1qUUQ9PWClHcTqPpcQJtCFFavUq4fMC2oaH43PrZTvR7C6mRFtZFLloIuIXx1BAiJH8MzOx7n2g6+k7JlpGolC9xsVFvBG2C5gbmqaMKkJiesMAteXZMivQfWCgHV54lznDSZZoX+YKMP3yhr83LjUzcdArXLCMC11mWVZpsleX/UW47YgkHioIG1uoFt+Kh2hQ3RdSoc1th8FkO5kG1qM7WXFoz/8lW0Cg4iKCrFV6wcxjuf2kElkgJjRZADRMQruH83cxfpfeUDhgpjzj0xQYUZ7YoB2p94JOwpXftNgLhjwq2NDmN0N1ic5y8CVSLF0lR7qqBpTZu+4VA1ZAuGfvTb3Q4+8UvPuga6f9TM/VHauyDS74Zqx6gzAEt25gh2uoJB4YbG5RwZ8pVuv/srcbcQAdPlCsAbtXmCIOsQgEjr+8owN9S/nMHCmWBKV6RBo5K1LLtZbqVBV9kZzv+IpslyC1FemV7SvTLgg843OgPaCgDE5IGl2qekozL1lnRcGnjX+dxHrbzcAUiP+CeslYp/iV/xK/wCJWa/5lf8APj/OvH+dSvmqUxZgbASmqULcVOZr/O4bJ2SncuRJUqVKlSvFeKlSpXgFjCsS1dYb/k/eGgsAFMf3n0Hi8iDUf0X+ur7Mu9q8K5HA+srg1eJr/n7wbJmfBxChyHh6ANMq2w0Rqrtf01+kFQNsckoHuMBgvcThlD4LcOZsPA9y7lMfnMxv4IIlkudXJKq7cO5ke4n7JhuDS0WHIVDHLcfEZ+RXUzhMPM0fncOHtGqYqTqJcTIXMqJ+yxjiWHZ/RJpnv7wQXNP53PooAxuOrRyeK5jH92algfaLiWO5p9/3mv2nCy7JKcM0jvw/svhmkFyil1iEtsubhLCJfXvPoJTkl+Gc5OjHf781e8Y7EqxNDFbnUckuWS8p8XMXH6n9gfcgp1WUFfm469uASyASIqZFQZj+1vAlJRa84xg4hjO5p98NEOoN6pcOK3ESnDFj+1eczlLRy8EfGzHIuXVG2a/f95p9oXeN8QSSChsdCQx/dZ9VPsQVhwcRAvZM/amCxD6TIdP2loMy6Tb976iHYQzCtHuzxLBa0Ve5X76wjLClWJT4Gv331Eqmo27O5QZgv2myLrRE1gncwWTc1L/bXz9ZFxtpCgDAunZE24JUEAE3EmqZplhLFk2eXzf7P10D40cS1ul2RIXYYKC31xEzLJQxwgtHzf6bv64iVpMuIBrSBnpPln5DCPoaJ9d4q5OmyAYPUQrAKavMC0BWdxJf3I0p+rEH9s/6zPxWf4bP8Jlv+TLf8mU6eBP/ADGKFmK1AI7Vx+UZ+UYC0l4CAIWzkgCxgmgWTZEtKPR95ybjFoE0Au0lhqA2wIdHwim4X1JfUntiusV1ipPQJ6BPQj0CekT0kaAfhEl05M6l8Ry9ZcpDOSIQqYZrqHY9PA9ETQijZKysrKysrKysrKRMoEHwP2gFY4gxHXW0BQVrEKEFGA9wAbas16ytrd2nzLK0NS9LEagKX9dSpUSap9E/acfaKhqbSxXtTKmv7Jf9UP5ndm33ms0siGJkwLiJ+ztAszmKV0O/AooyY2cSq9e/KGUTSOpQ3B8FynjeNiCn9bNEfwf+TCf+pmoGqlrmvVEJY3OEOp8w6nzBOT5libjBZIi9y4hJHDL/AEs1RBg28TdN1L5u4/MRofeXA27mXvD/AJ0P+RA2vhMG2Jtll03BHLETbG3uW7lpbuW7lu4LDdzBbT7RptCeg+YpAUBElA+hLQHPREaNnXhW9SxUIbC3mLxEOM38ynLIE3+ZY4hbtlu2CrgGJ73xPd+I8lBzEScirOYH18SniLHXz/yPSCn1I9tHtcrNyoZgIhA3PS5hSBP4Jc4R/EG3b2hBlT3j1yBoB/Er3Ce/pAttfOqgp8OrZ1HfQXMp8A/MTsIu7UcmyuIA3b5iXn8xTjXzDB0DMuBYiK9UjtQdjPYsU4Jcco2MGlc8RjB7j2Rv/fK9/Lz7XMkC4YYToUsI6uZlwR3HgGXfMu+Yql+4huaG24zVbmXi4we8Ai89T8y4KfeULr9Bn+14YqClmz7wfPDk+pKDbBD1Xpnb8jPRfLxynhFbg/KKcHynLAoukPAbUh4HvEUOtt3AItGdd51eCItqr5xHSbpcL3M0ZptZYYvBMim3X8T8RAPXxO2EYcUfEr0+Ip0fEOcP8S9Zg9IdguWJxcz5rOAEQAbfEES5Xh0hth3KDR8QGvjEGx0ThuvtFOot4ZbwzuJT14NwHrKC9pmnqTMqNWgOGP5p9DDUs7PmI7JYtifMQoD1MV180az5qIFfSIrwxEdwoq4QPrCdEuWQkO85+4zf58fVz6OGpUqCRFS4HFTc9YXFriegly/Rl+8v3ly5cQbxCww7B9YB3EIk+lIa8GDAuCgsN65LjoQMfTzcHxcuXBeGIxKbn1kzDtLdzUehKOZ//9k=") center center/cover no-repeat;transition:opacity .45s ease,visibility .45s ease}
+#startupSplash:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,35,29,.02),rgba(5,35,29,.18))}
+#startupSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-title{position:relative;margin:0;padding:12px 24px;border-radius:18px;background:rgba(255,255,255,.88);color:#14563f;font-weight:900;font-size:clamp(23px,6vw,30px);box-shadow:0 5px 20px rgba(0,0,0,.18)}to{transform:scale(1.02)}}
 
+/* Safe layout: move the complete interface down by about 60% of a main button's height.
+   Keep the Android navigation bar visible and reserve space above/below system bars. */
+html,body{min-height:100%;min-height:100dvh}
+body{padding:0}
+#app{
+  min-height:100vh;
+  min-height:100dvh;
+  padding-top:calc(max(14px,env(safe-area-inset-top, 0px)) + 46px);
+  padding-bottom:max(18px,env(safe-area-inset-bottom, 0px));
+}
+.top{flex-shrink:0}
+.top-teacher{top:2px;max-height:calc(100% - 4px)}
+
+
+/* Shift the complete app layout down by 7 mm (about 26.5 CSS px), including home and short screens. */
+#app{padding-top:calc(14px + 26.5px) !important}
+#app.on-home{padding-top:calc(8px + 26.5px) !important}
+@media(max-height:600px){#app{padding-top:calc(7px + 26.5px) !important}}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -1002,8 +997,14 @@ function speak(text){
   // در APK از موتور بومی اندروید برای هر دو زبان استفاده می‌کنیم؛
   // Web Speech API در بعضی WebViewها صدای انگلیسی را بارگذاری نمی‌کند.
   if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
-    const ready=nativeVoiceListPromise||Promise.resolve(nativeVoicesCache);
-    ready.then(()=>speakWithNativeTTS(text)).catch(()=>speakInBrowser(text));
+    // دریافت فهرست صداها فقط هنگام اولین پخش؛ اجرای اولیه برنامه سبک‌تر می‌شود.
+    if(!nativeVoiceListPromise){
+      nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
+        nativeVoicesCache=r.voices||[];
+        return nativeVoicesCache;
+      }).catch(()=>[]);
+    }
+    nativeVoiceListPromise.then(()=>speakWithNativeTTS(text)).catch(()=>speakInBrowser(text));
     return;
   }
   speakInBrowser(text);
@@ -2424,24 +2425,11 @@ function initNativeStatusBar(){
     }
   }catch(e){}
 }
-async function hideStartupSplash(){
-  // First let the home screen paint, then release Android's native splash.
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  try{
-    if(window.NativeSplashScreen && window.Capacitor?.isNativePlatform?.()){
-      await window.NativeSplashScreen.hide();
-    }
-  }catch(e){}
+function hideStartupSplash(){
   const el=document.getElementById('startupSplash');
-  if(el)setTimeout(()=>el.classList.add('hide'),100);
+  if(el)setTimeout(()=>el.classList.add('hide'),900);
 }
 initNativeStatusBar();
 if(document.readyState==='complete')hideStartupSplash();
 else window.addEventListener('load',hideStartupSplash,{once:true});
-if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
-  nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
-    nativeVoicesCache=r.voices||[];
-    return nativeVoicesCache;
-  }).catch(()=>[]);
-}
 </script></body></html>
