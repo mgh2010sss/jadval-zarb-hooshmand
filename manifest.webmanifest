@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "جدول ضرب هوشمند",
+  "short_name": "جدول ضرب",
+  "description": "آموزش تصویری، تمرین و آزمون جدول ضرب",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d9f4e4",
+  "theme_color": "#176a50",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
