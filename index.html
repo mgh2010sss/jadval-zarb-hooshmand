@@ -377,7 +377,13 @@ html[lang="en"] .question .qm{transform:none}
 /* Keep the HTML splash visible while the native WebView finishes its first render. */
 /* Keep app content inside the safe display area; never pull screens under the notch. */
 #startupSplash{
+  position:fixed;
+  inset:0;
+  z-index:99999;
   display:flex!important;
+  overflow:hidden;
+  padding:0;
+  transition:opacity .18s ease,visibility .18s ease;
   opacity:1;
   visibility:visible;
   pointer-events:auto;
