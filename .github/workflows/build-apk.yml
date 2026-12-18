@@ -40,6 +40,7 @@ jobs:
           cp app-icon.png www/
           mkdir -p resources
           cp app-icon.png resources/icon.png
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 @capacitor/splash-screen@7 esbuild @capacitor/assets sharp
           # Create a high-resolution splash artwork with the app icon enlarged.
           node --input-type=module - <<'NODE'
           import sharp from 'sharp';
@@ -75,7 +76,6 @@ jobs:
             }
           }
           EOF
-          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 @capacitor/splash-screen@7 esbuild @capacitor/assets sharp
           npx esbuild native-tts-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-tts.js
           npx cap add android
           npx capacitor-assets generate --android
