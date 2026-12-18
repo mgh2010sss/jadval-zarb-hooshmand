@@ -59,7 +59,7 @@ jobs:
             "bundledWebRuntime": false
           }
           EOF
-          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 esbuild @capacitor/assets
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 @capacitor/splash-screen@7 esbuild @capacitor/assets
           npx esbuild native-tts-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-tts.js
           npx cap add android
           npx capacitor-assets generate --android
