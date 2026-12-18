@@ -8,6 +8,8 @@ on:
       - "index.html"
       - "native-tts-entry.js"
       - "manifest.webmanifest"
+      - "assets/**"
+      - "service-worker.js"
       - "app-icon.png"
       - ".github/workflows/build-apk.yml"
 
@@ -38,6 +40,9 @@ jobs:
           cp index.html www/
           cp manifest.webmanifest www/
           cp app-icon.png www/
+          mkdir -p www/assets
+          cp -R assets/. www/assets/
+          cp service-worker.js www/
           mkdir -p resources
           cp app-icon.png resources/icon.png
           cat > package.json <<'EOF'
