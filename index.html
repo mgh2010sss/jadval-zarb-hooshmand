@@ -118,7 +118,7 @@ html[lang="en"] .question .qm{transform:none}
 .key{height:60px;border-radius:12px;background:linear-gradient(#fff,#e2e8f0);border:2px solid #cbd5e1;font-size:28px;font-weight:bold;color:#334155;box-shadow:0 4px 0 #94a3b8;display:flex;align-items:center;justify-content:center}
 .key:active{transform:translateY(4px);box-shadow:0 0 0 #94a3b8}
 .key.del{background:linear-gradient(#ffd0df,#ff91b3);color:#812d50;box-shadow:0 4px 0 #d96b91}
-.key.submit{grid-column:1/-1;background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}
+.key.submit{grid-column:auto;background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}
 
 .feedback{min-height:34px;text-align:center;font-size:21px;font-weight:900}
 .score{font-size:clamp(34px,9vw,54px);font-weight:1000;direction:ltr;color:#176a50;margin:8px 0 4px}
@@ -439,7 +439,6 @@ body{padding:0}
     <div class="section-title" id="chooseTitle">جدول مورد نظر را انتخاب کن</div>
     <div class="tables" id="learnTables"></div>
   </div>
-  <div class="lockednote" id="learnNote">همه جدول‌های ۱ تا ۱۰ در این نسخه برای بررسی آزاد هستند.</div>
 </section>
 
 <section id="lesson" class="screen">
@@ -468,7 +467,6 @@ body{padding:0}
     <div class="section-title" id="practiceTitle">کدام جدول را می‌خواهی تمرین کنی؟</div>
     <div class="tables" id="practiceTables"></div>
   </div>
-  <div class="lockednote" id="practiceNote">یک جدول را انتخاب کن؛ ۱۰ سؤال فقط از همان جدول برایت نمایش داده می‌شود.</div>
 </section>
 
 <section id="practiceRun" class="screen">
@@ -627,7 +625,6 @@ body{padding:0}
         <button class="key">7</button><button class="key">8</button><button class="key">9</button>
         <button class="key del" id="keyDel">⌫</button>
         <button class="key">0</button>
-        
         <button class="key submit" id="keySubmit">ثبت</button>
       </div>
     </div>
@@ -2044,10 +2041,8 @@ function setLang(v){
   $('#btnWhichGame').textContent=v==='fa'?'🔍 کدام درست است؟':v==='ar'?'🔍 أيّها صحيح؟':'🔍 Which is correct?';
 
   $('#chooseTitle').textContent=v==='fa'?'جدول مورد نظر را انتخاب کن':v==='ar'?'اختر جدول الضرب':'Choose a multiplication table';
-  $('#learnNote').textContent=v==='fa'?'همه جدول‌های ۱ تا ۱۰ در این نسخه برای بررسی آزاد هستند.':v==='ar'?'جميع جداول الضرب من ١ إلى ١٠ متاحة في هذه النسخة.':'All tables 1 to 10 are free to explore in this version.';
   $('#lessonHint').textContent=v==='fa'?'به تصویرها نگاه کن و با هم بشماریم.':v==='ar'?'انظر إلى الصور ولنعدّ معاً.':"Look at the pictures and let's count together.";
   $('#practiceTitle').textContent=v==='fa'?'کدام جدول را می‌خواهی تمرین کنی؟':v==='ar'?'أي جدول تريد أن تتدرّب عليه؟':'Which table do you want to practice?';
-  $('#practiceNote').textContent=v==='fa'?'یک جدول را انتخاب کن؛ ۱۰ سؤال فقط از همان جدول برایت نمایش داده می‌شود.':v==='ar'?'اختر جدولاً؛ ستظهر لك ١٠ أسئلة من الجدول نفسه.':'Choose a table; 10 questions from that table will be shown.';
   $('#practiceDoneTitle').textContent=v==='fa'?'تمرین تمام شد 🌟':v==='ar'?'انتهى التدريب 🌟':'Practice finished 🌟';
   $('#practiceDoneText').textContent=v==='fa'?'۱۰ سؤال از جدول انتخابی را پاسخ دادی.':v==='ar'?'لقد أجبت عن ١٠ أسئلة من الجدول الذي اخترته.':'You answered 10 questions from the chosen table.';
   $('#practiceAgain').textContent=v==='fa'?'انتخاب جدول دیگر':v==='ar'?'اختر جدولاً آخر':'Choose another table';
@@ -2074,7 +2069,7 @@ function setLang(v){
   $('#lvEasy').textContent=v==='fa'?'🌱 آسان — ۲۴ سؤال':v==='ar'?'🌱 سهل — ٢٤ سؤالاً':'🌱 Easy — 24 questions';
   $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۳۲ سؤال':v==='ar'?'🧠 متوسط — ٣٢ سؤالاً':'🧠 Medium — 32 questions';
   $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':v==='ar'?'🔥 صعب — ٤٠ سؤالاً':'🔥 Hard — 40 questions';
-  $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون شفاهی/کتبی':v==='ar'?'⌨️ اختبار كتابي':'⌨️ Written Quiz';
+  $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':v==='ar'?'⌨️ اختبار كتابي':'⌨️ Written Quiz';
   $('#lvDuel').textContent=v==='fa'?'⚔️ مسابقه دو نفره':v==='ar'?'⚔️ منافسة لاعبين':'⚔️ Two-Player Duel';
   $('#quizDoneTitle').textContent=v==='fa'?'آزمون تمام شد':v==='ar'?'انتهى الاختبار':'Quiz finished';
   $('#quizAgain').textContent=v==='fa'?'🔁 دوباره همین سطح':v==='ar'?'🔁 أعد المستوى نفسه':'🔁 Play again';
