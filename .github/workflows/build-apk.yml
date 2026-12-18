@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "native-tts-entry.js"
       - "manifest.webmanifest"
       - "app-icon.png"
       - ".github/workflows/build-apk.yml"
