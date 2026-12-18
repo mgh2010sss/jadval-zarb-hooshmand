@@ -2122,11 +2122,11 @@ function setLang(v){
   $('#btnSupport').textContent=v==='fa'?'💚 حمایت از ما':v==='ar'?'💚 ادعمنا':'💚 Support Us';
   $('#supportTitle').textContent=v==='fa'?'💚 حمایت از ما':v==='ar'?'💚 ادعمنا':'💚 Support Us';
   $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':v==='ar'?'تطبيق جدول الضرب الذكي مجاني وبدون إعلانات. إذا ساعدك التطبيق على التعلّم وترغب في المساهمة في تطويره، يمكنك دعمنا بشكل اختياري تماماً. سيظل استخدام التطبيق مجانياً دائماً.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
-  $('#support100').textContent=v==='fa'?'۲۰۰ هزار تومان':v==='ar'?'٢٠٠ ألف تومان':'200,000 Toman';
-  $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان':'300,000 Toman';
-  $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان':'500,000 Toman';
-  $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Custom amount';
-  $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':v==='ar'?'الدعم اختياري تماماً ولا تعتمد أي ميزة في التطبيق على الدفع.':'Support is entirely optional; no app feature depends on payment.';
+  $('#support100').textContent=v==='fa'?'۲۰۰ هزار تومان':v==='ar'?'٢٠٠ ألف تومان':'$3';
+  $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان':'$5';
+  $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان':'$7';
+  $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Other Amount';
+  $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':v==='ar'?'الدعم اختياري تماماً ولا تعتمد أي ميزة في التطبيق على الدفع.':'Every contribution makes a difference. Thank you for supporting free education.';
 
   $('#gamesPickTitle').textContent=v==='fa'?'یک بازی انتخاب کن':v==='ar'?'اختر لعبة':'Choose a game';
   $('#btnTargetGame').textContent=v==='fa'?'🎯 عدد هدف':v==='ar'?'🎯 الرقم الهدف':'🎯 Target Number';
@@ -2321,11 +2321,14 @@ function setSound(on){
 }
 $('#soundOnBtn').onclick=()=>setSound(true);
 $('#soundOffBtn').onclick=()=>setSound(false);
-const SUPPORT_URL='https://idpay.ir/meysamiii';
-$('#support100').onclick=()=>window.open(SUPPORT_URL+'?amount=2000000','_blank');
-$('#support200').onclick=()=>window.open(SUPPORT_URL+'?amount=3000000','_blank');
-$('#support300').onclick=()=>window.open(SUPPORT_URL+'?amount=5000000','_blank');
-$('#supportCustom').onclick=()=>window.open(SUPPORT_URL,'_blank');
+function supportPaymentUnavailable(){
+  const msg=lang==='fa'?'درگاه پرداخت حمایت هنوز فعال نشده است.':lang==='ar'?'خدمة الدفع للدعم غير متاحة حالياً.':'Support payments are not available yet.';
+  toast(msg);
+}
+$('#support100').onclick=supportPaymentUnavailable;
+$('#support200').onclick=supportPaymentUnavailable;
+$('#support300').onclick=supportPaymentUnavailable;
+$('#supportCustom').onclick=supportPaymentUnavailable;
 
 $('#btnRate').onclick=()=>{
   if(APP_LINKS.rate)window.open(APP_LINKS.rate,'_blank');
