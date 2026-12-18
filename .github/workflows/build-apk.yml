@@ -110,6 +110,24 @@ jobs:
           }
           EOF
 
+      - name: Prepare standalone HTML download
+        run: |
+          node --input-type=module - <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises';
+          const html = await readFile('index.html', 'utf8');
+          const icon = (await readFile('app-icon.png')).toString('base64');
+          const standalone = html.replaceAll('app-icon.png', 'data:image/png;base64,' + icon);
+          await writeFile('jadval-zarb-hooshmand.html', standalone);
+          NODE
+
+      - name: Upload standalone HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: jadval-zarb-hooshmand-html
+          path: jadval-zarb-hooshmand.html
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Build debug APK
         run: |
           cd android
