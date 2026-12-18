@@ -119,8 +119,7 @@ html[lang="en"] .question .qm{transform:none}
 .key:active{transform:translateY(4px);box-shadow:0 0 0 #94a3b8}
 .key.del{background:linear-gradient(#ffd0df,#ff91b3);color:#812d50;box-shadow:0 4px 0 #d96b91}
 .key.submit{grid-column:1/-1;background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}
-.key.mic-key{background:linear-gradient(#ffe47a,#ffbd45);color:#754500;box-shadow:0 4px 0 #d69a32;font-size:24px}
-.key.mic-key.listening{animation:pulse 1.5s infinite;background:linear-gradient(#ff8ca8,#ff5c8a);box-shadow:0 4px 0 #c23b36,0 0 20px rgba(255,92,138,0.6);color:white}
+
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 
 .feedback{min-height:34px;text-align:center;font-size:21px;font-weight:900}
@@ -611,7 +610,7 @@ body{padding:0}
       <button class="mainbtn practice" data-level="easy" id="lvEasy">🌱 آسان — ۲۴ سؤال</button>
       <button class="mainbtn" style="background:linear-gradient(#d9caff,#a98bea);color:#493078;box-shadow:0 7px 0 rgba(0,0,0,.15),0 12px 18px #9cbeb0;" data-level="medium" id="lvMedium">🧠 متوسط — ۳۲ سؤال</button>
       <button class="mainbtn quiz" data-level="hard" id="lvHard">🔥 سخت — ۴۰ سؤال</button>
-      <button class="mainbtn" style="background:linear-gradient(#ffe47a,#ffbd45);color:#754500;box-shadow:0 7px 0 #d69a32,0 12px 18px #9cbeb0;" data-level="typing" id="lvTyping">⌨️ آزمون شفاهی/کتبی</button>
+      <button class="mainbtn" style="background:linear-gradient(#ffe47a,#ffbd45);color:#754500;box-shadow:0 7px 0 #d69a32,0 12px 18px #9cbeb0;" data-level="typing" id="lvTyping">⌨️ آزمون کتبی</button>
       <button class="mainbtn" style="background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 7px 0 #a83b37,0 12px 18px #9cbeb0;" id="lvDuel">⚔️ مسابقه دو نفره</button>
     </div>
   </div>
@@ -630,7 +629,6 @@ body{padding:0}
         <button class="key">7</button><button class="key">8</button><button class="key">9</button>
         <button class="key del" id="keyDel">⌫</button>
         <button class="key">0</button>
-        <button class="key mic-key" id="micBtn" title="پاسخ صوتی">🎤</button>
         <button class="key submit" id="keySubmit">ثبت</button>
       </div>
     </div>
@@ -1880,7 +1878,7 @@ function renderQuizQuestion(){
   }
 }
 function updateInputDisplay(){$('#inputDisplay').textContent=countLabel(typedAnswer);}
-document.querySelectorAll('.keypad .key:not(.del):not(.submit):not(.mic-key)').forEach(btn=>{
+document.querySelectorAll('.keypad .key:not(.del):not(.submit):').forEach(btn=>{
   btn.onclick=()=>{
     if(quizLocked)return;
     if(typedAnswer.length<3){typedAnswer+=btn.dataset.d;updateInputDisplay();}
@@ -1908,97 +1906,7 @@ function submitTypingAnswer(){
   later(renderQuizQuestion,ADVANCE_DELAY);
 }
 
-/* ============ تشخیص صدا برای پاسخ شفاهی ============ */
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-const micButton=$('#micBtn');
-function micMessage(message){
-  $('#quizFeedback').textContent=message;
-  $('#quizFeedback').style.color='#c23b36';
-}
-if(SpeechRecognition){
-  recognition=new SpeechRecognition();
-  recognition.continuous=false;
-  recognition.interimResults=false;
-  recognition.maxAlternatives=3;
-
-  micButton.onclick=()=>{
-    if(quizLocked)return;
-    try{
-      recognition.lang=lang==='fa'?'fa-IR':lang==='ar'?'ar-SA':'en-US';
-      recognition.start();
-      micButton.classList.add('listening');
-      $('#quizFeedback').textContent=lang==='fa'?'گوش می‌کنم؛ جواب را بگو.':lang==='ar'?'أنا أستمع؛ قل الإجابة.':'Listening… say the answer.';
-      $('#quizFeedback').style.color='#176a50';
-    }catch(e){
-      micButton.classList.remove('listening');
-      micMessage(lang==='fa'?'میکروفن آماده نیست؛ دوباره روی دکمه بزن.':lang==='ar'?'الميكروفون غير جاهز؛ اضغط الزر مرة أخرى.':'Microphone is not ready; tap the button again.');
-    }
-  };
-
-  recognition.onresult=(event)=>{
-    micButton.classList.remove('listening');
-    if(quizLocked||quizMode!=='typing'||!$('#quiz').classList.contains('active'))return;
-    let val=null;
-    for(let ri=0;ri<event.results.length;ri++){
-      const result=event.results[ri];
-      for(let ai=0;ai<result.length;ai++){
-        val=parseSpokenAnswer(result[ai].transcript);
-        if(val!==null&&val>0)break;
-      }
-      if(val!==null&&val>0)break;
-    }
-    if(val!==null&&val>0){
-      typedAnswer=String(val);
-      updateInputDisplay();
-      submitTypingAnswer();
-    }else{
-      micMessage(lang==='fa'?'متوجه نشدم؛ عدد را دوباره بگو.':lang==='ar'?'لم أفهم؛ قل الرقم مرة أخرى.':'Didn’t catch that; say the number again.');
-    }
-  };
-  recognition.onerror=(event)=>{
-    micButton.classList.remove('listening');
-    if(event.error==='aborted')return;
-    const errorCode=event.error||'unknown';
-    const messages={
-      fa:{
-        'not-allowed':'Chrome یا سرویس تشخیص گفتار اجازهٔ شروع شنیدن را نداده است؛ این خطا لزوماً به معنی خاموش‌بودن مجوز میکروفن نیست. مجوز همین سایت و دسترسی میکروفن گوشی را بررسی کن و اگر فایل را مستقیم باز کرده‌ای، آن را از یک نشانی امن (HTTPS) اجرا کن.',
-        'service-not-allowed':'سرویس تشخیص گفتار در این مرورگر یا برای این صفحه مجاز نیست. با Chrome به‌روز و اتصال اینترنت امتحان کن.',
-        'audio-capture':'میکروفن در دسترس نیست یا توسط برنامهٔ دیگری استفاده می‌شود. اتصال و دسترسی میکروفن گوشی را بررسی کن.',
-        'network':'ارتباط با سرویس تشخیص گفتار برقرار نشد. اتصال اینترنت را بررسی و دوباره تلاش کن.',
-        'no-speech':'صدایی دریافت نشد؛ نزدیک‌تر و واضح‌تر پاسخ بده.',
-        'language-not-supported':'تشخیص گفتار برای این زبان در سرویس فعلی پشتیبانی نمی‌شود.',
-        'default':'تشخیص گفتار با خطا روبه‌رو شد. دوباره تلاش کن.'
-      },
-      ar:{
-        'not-allowed':'لم يسمح Chrome أو خدمة التعرّف على الكلام ببدء الاستماع؛ وهذا لا يعني بالضرورة أن إذن الميكروفون معطّل. تحقّق من إذن هذا الموقع وإذن الميكروفون في الهاتف، وإذا فتحت الملف مباشرةً فجرّبه عبر اتصال آمن (HTTPS).',
-        'service-not-allowed':'خدمة التعرّف على الكلام غير مسموح بها في هذا المتصفح أو لهذه الصفحة. جرّب Chrome محدّثاً مع اتصال بالإنترنت.',
-        'audio-capture':'الميكروفون غير متاح أو تستخدمه تطبيقات أخرى. تحقّق من اتصال الميكروفون وإذنه في الهاتف.',
-        'network':'تعذّر الاتصال بخدمة التعرّف على الكلام. تحقّق من الإنترنت ثم حاول مجدداً.',
-        'no-speech':'لم يتم التقاط صوت؛ أجب بوضوح وبصوت أقرب.',
-        'language-not-supported':'لغة التعرّف على الكلام غير مدعومة في الخدمة الحالية.',
-        'default':'حدث خطأ في التعرّف على الكلام. حاول مجدداً.'
-      },
-      en:{
-        'not-allowed':'Chrome or the speech-recognition service did not allow listening to start. This does not necessarily mean microphone permission is off. Check this site’s permission and your phone’s microphone access; if you opened the file directly, try serving it over HTTPS.',
-        'service-not-allowed':'Speech recognition is not permitted for this page or browser. Try an up-to-date Chrome browser with an internet connection.',
-        'audio-capture':'The microphone is unavailable or being used by another app. Check your phone’s microphone access.',
-        'network':'Could not connect to the speech-recognition service. Check your internet connection and try again.',
-        'no-speech':'No speech was detected. Please speak clearly and try again.',
-        'language-not-supported':'Speech recognition for this language is not supported by the current service.',
-        'default':'Speech recognition failed. Please try again.'
-      }
-    };
-    const locale=lang==='fa'?'fa':lang==='ar'?'ar':'en';
-    micMessage(messages[locale][errorCode]||messages[locale].default);
-  };
-  recognition.onend=()=>micButton.classList.remove('listening');
-}else{
-  micButton.onclick=()=>micMessage(lang==='fa'
-    ?'تشخیص گفتار در این مرورگر در دسترس نیست. مرورگر Chrome را به‌روز کن.'
-    :lang==='ar'?'التعرّف على الكلام غير متاح في هذا المتصفح. حدّث Chrome.'
-    :'Speech recognition is unavailable in this browser. Please update Chrome.');
-}
-
+/* Written-only quiz: answers are entered with the on-screen keypad. */
 function answerQuiz(btn,v,correct){
   if(quizLocked)return;
   quizLocked=true;
@@ -2190,7 +2098,7 @@ function setLang(v){
   $('#lvEasy').textContent=v==='fa'?'🌱 آسان — ۲۴ سؤال':v==='ar'?'🌱 سهل — ٢٤ سؤالاً':'🌱 Easy — 24 questions';
   $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۳۲ سؤال':v==='ar'?'🧠 متوسط — ٣٢ سؤالاً':'🧠 Medium — 32 questions';
   $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':v==='ar'?'🔥 صعب — ٤٠ سؤالاً':'🔥 Hard — 40 questions';
-  $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون شفاهی/کتبی':v==='ar'?'⌨️ اختبار شفهي/كتابي':'⌨️ Oral/Written Quiz';
+  $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':v==='ar'?'⌨️ اختبار كتابي':'⌨️ Written Quiz';
   $('#lvDuel').textContent=v==='fa'?'⚔️ مسابقه دو نفره':v==='ar'?'⚔️ منافسة لاعبين':'⚔️ Two-Player Duel';
   $('#quizDoneTitle').textContent=v==='fa'?'آزمون تمام شد':v==='ar'?'انتهى الاختبار':'Quiz finished';
   $('#quizAgain').textContent=v==='fa'?'🔁 دوباره همین سطح':v==='ar'?'🔁 أعد المستوى نفسه':'🔁 Play again';
@@ -2275,7 +2183,7 @@ const SET_TXT={
     aboutSum:'ℹ️ دربارهٔ ما',helpSum:'❓ راهنما',privacySum:'🔒 حریم خصوصی',
     about:'«جدول ضرب هوشمند» برای یادگیری جدول ضرب ۱ تا ۱۰ ساخته شده است: اول با تصویر یاد می‌گیری، بعد تمرین می‌کنی و در آخر با بازی و آزمون خودت را امتحان می‌کنی. برنامه بدون تبلیغات است.',
     help:'دانش‌آموز عزیز، اگر می‌خواهی خوب یاد بگیری؛\n اول بخش «آموزش» را کامل ببین؛ سپس بخش «تمرین» را کامل انجام بده و در پایان به بخش «بازی» و «آزمون» برو تا نتیجهٔ بهتری بگیری.',
-    privacy:'برنامه حساب کاربری ندارد و اطلاعات شخصی تو را نمی‌گیرد. فقط زبان، شخصیت معلم و روشن یا خاموش بودن صدا روی همین دستگاه ذخیره می‌شود. اگر در آزمون شفاهی از میکروفن استفاده کنی، صدا ممکن است توسط سرویس تشخیص گفتار مرورگر یا دستگاه پردازش شود. این متن خلاصه است و برای انتشار در مارکت‌ها باید متن رسمی حریم خصوصی هم نوشته شود.',
+    privacy:'برنامه حساب کاربری ندارد و اطلاعات شخصی تو را نمی‌گیرد. فقط زبان، شخصیت معلم و روشن یا خاموش بودن صدا روی همین دستگاه ذخیره می‌شود. این متن خلاصه است و برای انتشار در مارکت‌ها باید متن رسمی حریم خصوصی هم نوشته شود.',
     version:'نسخهٔ ',
     rateNo:'امتیازدهی بعد از انتشار برنامه در بازار یا مایکت فعال می‌شود.',
     contactNo:'راه ارتباطی هنوز ثبت نشده است.',
@@ -2289,8 +2197,8 @@ const SET_TXT={
     rate:'Rate us',share:'Share with friends',contact:'Contact us / send feedback',
     aboutSum:'ℹ️ About us',helpSum:'❓ Help',privacySum:'🔒 Privacy',
     about:'"Smart Multiplication Table" helps kids learn the times tables from 1 to 10: first you learn with pictures, then you practice, and finally you test yourself with games and quizzes. The app has no ads.',
-    help:'Dear student, if you want to learn well, first watch the whole "Learn" section; then finish all of "Practice"; and at the end go to "Games" and "Quiz" to get an even better result.\n\nIf you get an answer wrong, don\'t worry; mistakes are part of learning. A little practice every day helps you memorize the times tables faster.\n\nLearn: pick a table and use the ‹ and › buttons to see the examples. Practice: 10 questions from the table you choose. Games: Target Number, Memory, "Which is correct?", "Drag & Drop" and "True or False?". Quiz: Easy, Medium, Hard, Oral/Written and a Two-Player Duel. In the Oral/Written quiz you can tap 🎤 and say the number.',
-    privacy:'The app has no accounts and does not collect personal information. Only your language, teacher and sound on/off choice are saved on this device. If you use the microphone in the oral quiz, the audio may be processed by the speech recognition service of your browser or device. This is a short summary; an official privacy policy is also needed before publishing in app stores.',
+    help:'Dear student, if you want to learn well, first watch the whole Learn section; then finish Practice; and at the end try Games and Quiz.\n\nLearn: pick a table and use the ‹ and › buttons to see examples. Practice: answer questions from the table you choose. Games: Target Number, Memory, Which is correct?, Drag & Drop and True or False. Quiz: Easy, Medium, Hard, Written Quiz and a Two-Player Duel.',
+    privacy:'The app has no accounts and does not collect personal information. Only your language, teacher and sound on/off choice are saved on this device. This is a short summary; an official privacy policy is also needed before publishing in app stores.',
     version:'Version ',
     rateNo:'Rating will be available after the app is published in an app store.',
     contactNo:'No contact link has been set yet.',
