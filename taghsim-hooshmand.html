@@ -695,7 +695,7 @@ body{padding:0}
 <section id="support" class="screen">
   <div class="panel center" style="padding:24px">
     <div class="section-title" id="supportTitle">❤️ حمایت از ما</div>
-    <p id="supportIntro" style="font-size:16px;line-height:2;text-align:justify;text-justify:inter-word;margin:8px 0 18px">جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.</p>
+    <p id="supportIntro" style="font-size:16px;line-height:2;text-align:justify;text-justify:inter-word;margin:8px 0 18px">تقسیم هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.</p>
     <div style="display:grid;grid-template-columns:1fr;gap:13px">
       <button class="support-option" id="support100">۱۰۰ هزار تومان</button>
       <button class="support-option" id="support200">۲۰۰ هزار تومان</button>
@@ -2586,10 +2586,16 @@ function setLang(v){
  $('#back').textContent=v==='fa'?'بازگشت':'Back';$('#btnLearn').textContent=v==='fa'?'📚 آموزش':'📚 Learn';$('#btnPractice').textContent=v==='fa'?'🌟 تمرین':'🌟 Practice';$('#btnGames').textContent=v==='fa'?'🎮 بازی':'🎮 Games';
  $('#btnQuiz').querySelector('span').textContent=v==='fa'?'آزمون':'Quiz';$('#btnSettings').querySelector('span').textContent=v==='fa'?'تنظیمات':'Settings';
  $('#btnSupport').textContent=v==='fa'?'💚 حمایت از ما':'💚 Support us';$('#supportTitle').textContent=v==='fa'?'💚 حمایت از ما':'💚 Support us';
- $('#supportIntro').textContent=v==='fa'?'تقسیم هوشمند بدون تبلیغات طراحی شده است. امکانات پرداخت در این نسخه فعال نیست.':'Smart Division is ad-free. Payment options are not enabled in this version.';
- ['support100','support200','support300','supportCustom'].forEach(id=>{const el=$('#'+id);if(el){el.textContent=v==='fa'?'فعلاً فعال نیست':'Not available yet';el.disabled=true}});
- $('#supportCardLabel').textContent=v==='fa'?'پرداخت':'Payment';$('#supportCardNumber').textContent=v==='fa'?'در این نسخه فعال نیست':'Not enabled in this version';$('#supportCardOwner').textContent='';
- $('#copySupportCard').textContent=v==='fa'?'غیرفعال':'Disabled';$('#copySupportCard').disabled=true;$('#supportFoot').textContent=v==='fa'?'این بخش در نسخه اول غیرفعال است.':'This section is disabled in version 1.';
+ $('#supportIntro').textContent=v==='fa'?'تقسیم هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':'Smart Division is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
+ $('#support100').textContent=v==='fa'?'۱۰۰ هزار تومان':'100,000 toman';$('#support100').disabled=false;
+ $('#support200').textContent=v==='fa'?'۲۰۰ هزار تومان':'200,000 toman';$('#support200').disabled=false;
+ $('#support300').textContent=v==='fa'?'۳۰۰ هزار تومان':'300,000 toman';$('#support300').disabled=false;
+ $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':'Other Amount';$('#supportCustom').disabled=false;
+ $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':'Card Number';
+ $('#supportCardNumber').textContent='6037-9973-7947-0066';
+ $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':'Account holder: Meysam Ghazi Mohseni';
+ $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':'📋 Copy card number';$('#copySupportCard').disabled=false;
+ $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':'Support is entirely optional; no app feature depends on payment.';
  $('#gamesPickTitle').textContent=v==='fa'?'یک بازی انتخاب کن':'Choose a game';$('#chooseTitle').textContent=v==='fa'?'مقسوم‌علیه را انتخاب کن':'Choose a divisor';
  $('#lessonHint').textContent=v==='fa'?'به تصویرها نگاه کن و تقسیم را ببین.':'Look at the pictures and see how division works.';
  $('#practiceTitle').textContent=v==='fa'?'کدام مقسوم‌علیه را تمرین می‌کنی؟':'Choose a divisor to practice';
@@ -2611,14 +2617,36 @@ function setLang(v){
  if($('#whichGame').classList.contains('active')&&whichOptions.length)renderWhichGrid();if($('#matchGame').classList.contains('active')&&matchItems.length)renderMatch();if($('#tfGame').classList.contains('active'))tfApplyLang();
  if($('#targetGame').classList.contains('active')&&targetCurrentTarget)updateTargetMeter();
 }
-function showSupportCard(){toast(lang==='fa'?'حمایت مالی در این نسخه فعال نیست.':'Financial support is not enabled in this version.')}
-$('#copySupportCard').onclick=()=>toast(lang==='fa'?'این بخش غیرفعال است.':'This section is disabled.');
+function showSupportCard(button){
+  const box=$('#supportCardBox');
+  document.querySelectorAll('.support-option').forEach(option=>option.classList.remove('selected'));
+  button.classList.add('selected');
+  button.insertAdjacentElement('afterend',box);
+  box.style.display='block';
+}
+$('#support100').onclick=()=>showSupportCard($('#support100'));
+$('#support200').onclick=()=>showSupportCard($('#support200'));
+$('#support300').onclick=()=>showSupportCard($('#support300'));
+$('#supportCustom').onclick=()=>showSupportCard($('#supportCustom'));
+$('#copySupportCard').onclick=async()=>{
+  try{
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText('6037997379470066');}
+    else{
+      const field=document.createElement('textarea');
+      field.value='6037997379470066';field.style.position='fixed';field.style.opacity='0';
+      document.body.appendChild(field);field.select();
+      const ok=document.execCommand('copy');field.remove();
+      if(!ok)throw new Error('copy failed');
+    }
+    toast(lang==='fa'?'شماره کارت کپی شد.':'Card number copied.');
+  }catch(e){
+    toast(lang==='fa'?'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.':'Automatic copy failed; please select the card number manually.');
+  }
+};
 $('#btnRate').onclick=()=>toast(lang==='fa'?'امتیازدهی پس از انتشار فعال می‌شود.':'Rating will be available after release.');
 $('#btnContact').onclick=()=>toast(lang==='fa'?'راه ارتباطی در نسخه بعد اضافه می‌شود.':'Contact details will be added in a later version.');
 if(typeof APP_LINKS!=='undefined'){APP_LINKS.rate='';APP_LINKS.contact='';APP_LINKS.share=''}
-$('#supportCardNumber').textContent='در این نسخه فعال نیست';$('#supportCardOwner').textContent='';
-document.querySelectorAll('.support-option').forEach(b=>{b.disabled=true;b.textContent='فعلاً فعال نیست'});
 $('#developerName').textContent='توسعه‌دهنده: تیم تقسیم هوشمند';
-/* END SMART DIVISION V1 */
+/* END SMART DIVISION V1 — support enabled */
 
 </script></body></html>
