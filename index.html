@@ -99,7 +99,7 @@
 .arrow{flex:1;height:70px;border-radius:20px;font-size:45px;font-weight:900;border:4px solid #fff;transition:.12s;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 2px rgba(255,255,255,0.5)}
 .next-btn{background:linear-gradient(#a8edcf,#54c995);box-shadow:0 7px 0 #36a979,0 12px 18px rgba(0,0,0,.15);color:#075b3c}
 .prev-btn{background:linear-gradient(#bceaff,#65c8f2);box-shadow:0 7px 0 #369bc8,0 12px 18px rgba(0,0,0,.15);color:#075275}
-.arrow:active{transform:translateY(6px)}
+.arrow{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}.arrow:active{transform:translateY(5px) scale(.97);filter:brightness(.97)}.arrow.lesson-tap{animation:lessonArrowTap .24s ease}@keyframes lessonArrowTap{0%{transform:scale(1)}45%{transform:scale(.94);filter:brightness(1.08)}100%{transform:scale(1)}}
 .next-btn:active{box-shadow:0 1px 0 #36a979}
 .prev-btn:active{box-shadow:0 1px 0 #369bc8}
 
@@ -416,6 +416,14 @@ body{padding:0}
 #app.on-home{padding-top:calc(8px + 26.5px) !important}
 @media(max-height:600px){#app{padding-top:calc(7px + 26.5px) !important}}
 .exit-modal{position:fixed;inset:0;z-index:2000;background:#10251dcc;display:flex;align-items:center;justify-content:center;padding:18px}.exit-modal[hidden]{display:none}.exit-rate-card{width:min(100%,440px);background:#fff;border:3px solid #fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 14px 40px #0005;color:#183b35}.exit-rate-icon{font-size:38px}.exit-rate-card h2{font-size:clamp(21px,5vw,25px);margin:7px 0 10px;color:#176a50}.exit-rate-card p{font-size:16px;line-height:1.8;margin:0 0 14px}.exit-stars{display:flex;justify-content:center;gap:5px;direction:ltr;margin:12px 0 20px;padding:8px 2px;border-radius:18px;background:transparent;box-shadow:none}.exit-stars button{position:relative;flex:1 1 0;max-width:76px;min-width:0;height:76px;padding:0;background:transparent;color:#e3e5e8;border:0;border-radius:0;font-size:68px;line-height:1;display:grid;place-items:center;box-shadow:none;text-shadow:none;-webkit-tap-highlight-color:transparent}.exit-stars button small{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);display:grid;place-items:center;background:transparent;font-size:16px;font-weight:900;color:#858b91;text-shadow:none;line-height:1;box-shadow:none;pointer-events:none}.exit-stars button.selected{background:transparent;color:#ffc928;border:0;box-shadow:none;text-shadow:0 1px 0 #e2a400}.exit-stars button.selected small{color:#805600;background:transparent}.exit-rate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}#exitRateSubmit{grid-column:1/-1}.exit-rate-actions button{min-height:54px;border-radius:14px;font-size:16px;font-weight:900;padding:8px}#exitRateSubmit{background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}#exitRateReturn{background:linear-gradient(#bceaff,#65c8f2);color:#075275;box-shadow:0 4px 0 #369bc8}#exitRateCancel{background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 4px 0 #a83b37}
+
+/* پایان تمرین/بازی: بازخورد تصویری کوتاه و ملایم */
+.outcome-flash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;background:rgba(20,35,30,.10);animation:outcomeFade 1.65s ease forwards}
+.outcome-burst{font-size:clamp(82px,25vw,150px);filter:drop-shadow(0 8px 14px #183b3555);animation:outcomePop 1.5s cubic-bezier(.2,.8,.25,1) forwards}
+.outcome-caption{position:absolute;top:calc(50% + 95px);padding:10px 20px;border-radius:18px;background:#ffffffed;color:#176a50;font-size:clamp(20px,5vw,28px);font-weight:900;box-shadow:0 5px 16px #183b3530;animation:outcomePop 1.4s ease forwards}
+.outcome-flash.fail .outcome-caption{color:#9a4141}
+@keyframes outcomePop{0%{opacity:0;transform:scale(.35) rotate(-12deg)}35%{opacity:1;transform:scale(1.12) rotate(5deg)}65%{transform:scale(.96) rotate(-2deg)}100%{opacity:0;transform:scale(1.2) translateY(-18px)}}
+@keyframes outcomeFade{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -749,7 +757,7 @@ body{padding:0}
 <script>
 const $=s=>document.querySelector(s);
 let lang='fa', teacher='girl', table=2, step=0;
-let practiceTable=2, practiceNum=0, practiceLocked=false;
+let practiceTable=2, practiceNum=0, practiceLocked=false, practiceCorrect=0;
 let quizLevel='easy', quizList=[], quizIndex=0, quizScore=0, quizLocked=false;
 let quizMode='choices';
 let typedAnswer='';
@@ -1143,8 +1151,9 @@ function renderLesson(){
   speak($('#lessonHint').textContent);
 }
 
-$('#prev').onclick=()=>{step=(step+9)%10;renderLesson()};
-$('#next').onclick=()=>{step=(step+1)%10;renderLesson()};
+function lessonArrowAction(button,delta){button.classList.remove('lesson-tap');void button.offsetWidth;button.classList.add('lesson-tap');playLessonNavigationEffect();step=(step+delta+10)%10;renderLesson();}
+$('#prev').onclick=()=>lessonArrowAction($('#prev'),-1);
+$('#next').onclick=()=>lessonArrowAction($('#next'),1);
 
 $('#btnQuickReview').onclick=()=>{
   $('#qrEq').innerHTML=`<span class="ans" style="font-size:clamp(40px,10vw,70px);">${lang==='fa'?'مرور سریع':lang==='ar'?'مراجعة سريعة':'Quick Review'}</span>`;
@@ -1171,10 +1180,10 @@ function makeChoices(answer,spread){
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 
 /* ============ تمرین ============ */
-function renderPracticeTables(){let root=$('#practiceTables');root.innerHTML='';for(let i=1;i<=10;i++){let b=document.createElement('button');b.className='tablebtn';b.textContent=countLabel(i);b.onclick=()=>{practiceTable=i;practiceNum=0;practiceLocked=false;show('practiceRun');nextPracticeQuestion()};root.append(b)}}
+function renderPracticeTables(){let root=$('#practiceTables');root.innerHTML='';for(let i=1;i<=10;i++){let b=document.createElement('button');b.className='tablebtn';b.textContent=countLabel(i);b.onclick=()=>{practiceTable=i;practiceNum=0;practiceCorrect=0;practiceLocked=false;show('practiceRun');nextPracticeQuestion()};root.append(b)}}
 function nextPracticeQuestion(){
   if(!$('#practiceRun').classList.contains('active')) return;
-  if(practiceNum>=10){show('practiceDone');return}
+  if(practiceNum>=10){show('practiceDone');showOutcomeEffect(practiceCorrect>=7,'practice');return}
   practiceLocked=false;practiceNum++;
   const a=practiceTable,b=practiceNum,answer=a*b;
   $('#practiceMeter').textContent=lang==='fa'?`سؤال ${countLabel(practiceNum)} از ۱۰`:lang==='ar'?`السؤال ${countLabel(practiceNum)} من ١٠`:`Question ${practiceNum} of 10`;
@@ -1192,6 +1201,7 @@ function nextPracticeQuestion(){
 function answerPractice(btn,v,correct){
   if(practiceLocked)return;
   if(v===correct){
+    practiceCorrect++;
     practiceLocked=true;
     document.querySelectorAll('#practiceAnswers .choice').forEach(x=>x.disabled=true);
     btn.classList.add('correct');
@@ -1347,6 +1357,7 @@ function finishTargetGame(){
   $('#targetScore').textContent=stars;
   $('#targetStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(targetWrongCount)}</b>`:lang==='ar'?`الأخطاء: <b>${countLabel(targetWrongCount)}</b>`:`Mistakes: <b>${targetWrongCount}</b>`;
   show('targetDone');
+  showOutcomeEffect(targetWrongCount<=3,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
 }
 $('#targetAgain').onclick=startTargetGame;
@@ -1474,6 +1485,7 @@ function finishMemoryGame(){
     : `Table ${memoryTable} • Moves: <b>${memoryMoves}</b> • Time: <b>${memorySeconds}s</b>`;
   if(!$('#memoryGame').classList.contains('active')) return;  // ← محافظ
   show('memoryDone');
+  showOutcomeEffect(memoryMoves<=idealMoves+3,'game');
   speak(lang==='fa'?'آفرین! همه جفت‌ها را پیدا کردی!':lang==='ar'?'أحسنت! لقد وجدت جميع الأزواج!':'Great job! You found all the pairs!');
 }
 $('#memoryAgain').onclick=startMemoryGame;
@@ -1584,6 +1596,7 @@ function finishWhichGame(){
     ? `اشتباه: <b>${countLabel(whichWrongCount)}</b>`
     :lang==='ar'?`الأخطاء: <b>${countLabel(whichWrongCount)}</b>`:`Mistakes: <b>${whichWrongCount}</b>`;
   show('whichDone');
+  showOutcomeEffect(whichWrongCount<=3,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
 }
 $('#whichAgain').onclick=startWhichGame;
@@ -1659,6 +1672,7 @@ function finishTFGame(){
   $('#tfScore').textContent=stars;
   $('#tfStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(tfWrong)}</b>`:lang==='ar'?`الأخطاء: <b>${countLabel(tfWrong)}</b>`:`Mistakes: <b>${tfWrong}</b>`;
   show('tfDone');
+  showOutcomeEffect(tfWrong<=2,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
 }
 $('#tfTrue').onclick=()=>answerTF(true);
@@ -1813,6 +1827,7 @@ function finishMatchGame(){
   $('#matchScore').textContent=stars;
   $('#matchStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(matchMistakes)}</b>`:lang==='ar'?`الأخطاء: <b>${countLabel(matchMistakes)}</b>`:`Mistakes: <b>${matchMistakes}</b>`;
   show('matchDone');
+  showOutcomeEffect(matchMistakes<=2,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
 }
 $('#matchAgain').onclick=startMatchGame;
@@ -1931,6 +1946,7 @@ function answerQuiz(btn,v,correct){
 function finishQuiz(){
   $('#quizScore').textContent=countLabel(quizScore)+' / '+countLabel(quizList.length);
   show('quizDone');
+  if(!isReviewing)showOutcomeEffect(quizScore>=quizList.length*0.7,'quiz');
   speak(quizScore>=quizList.length*0.7?praise():(lang==='fa'?'باز هم تمرین کن!':lang==='ar'?'واصل التدريب!':'Keep practicing!'));
   if(wrongAnswers.length>0&&!isReviewing){
     $('#quizReviewBtn').style.display='flex';
@@ -2026,6 +2042,7 @@ function finishDuel(){
   else winnerText=lang==='fa'?'🤝 مساوی شد!':lang==='ar'?'🤝 تعادل!':'🤝 It\'s a Tie!';
   $('#duelWinnerText').textContent=winnerText;
   show('duelDone');
+  showOutcomeEffect(duelP1Score===duelP2Score||duelP1Score>duelP2Score||duelP2Score>duelP1Score,'duel');
   speak(winnerText);
 }
 
@@ -2243,8 +2260,8 @@ function updateExitRatingLabels(){
 }
 function applySettingsLang(){
   updateExitRatingLabels();
-  $('#exitRateTitle').textContent=lang==='fa'?'نظرت به ما کمک می‌کند بهتر شویم!':'Your feedback helps us improve!';
-  $('#exitRateText').textContent=lang==='fa'?'اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.':'If you find this app useful, your rating will help us improve it with even greater motivation.';
+  $('#exitRateTitle').textContent=lang==='fa'?'نظرت به ما کمک می‌کند بهتر شویم.':'Your feedback helps us improve!';
+  $('#exitRateText').textContent=lang==='fa'?'اگر این برنامه برایت مفید بوده، با دادن امتیاز به ما کمک کن تا با انگیزه بیشتر آن را بهبود ببخشیم.':'If this app has been helpful, please rate it and help us improve it with even greater motivation.';
   $('#exitRateSubmit').textContent=lang==='fa'?'ثبت امتیاز':'Submit rating';$('#exitRateCancel').textContent=lang==='fa'?'لغو':'Cancel';
   const t=SET_TXT[lang];
   $('#soundLabel').textContent=t.sound;
@@ -2355,6 +2372,30 @@ const fitObs=new MutationObserver(recs=>{
   const el=$(sel);if(el)fitObs.observe(el,{childList:true,subtree:true,characterData:true});
 });
 window.addEventListener('resize',fitAll);
+
+
+function playLessonNavigationEffect(){
+  if(!soundOn)return;
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+    if(!feedbackAudioContext){feedbackAudioContext=new Ctx();feedbackMaster=feedbackAudioContext.createGain();feedbackMaster.gain.value=.18;feedbackMaster.connect(feedbackAudioContext.destination);}
+    const ctx=feedbackAudioContext;if(ctx.state==='suspended')ctx.resume();
+    const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(660,t);osc.frequency.exponentialRampToValueAtTime(880,t+.09);
+    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.12,t+.018);gain.gain.exponentialRampToValueAtTime(.0001,t+.14);
+    osc.connect(gain);gain.connect(feedbackMaster);osc.start(t);osc.stop(t+.16);
+  }catch(e){}
+}
+function showOutcomeEffect(success,kind){
+  const old=document.querySelector('.outcome-flash');if(old)old.remove();
+  const el=document.createElement('div');el.className='outcome-flash'+(success?'':' fail');el.setAttribute('aria-hidden','true');
+  const icon=document.createElement('div');icon.className='outcome-burst';icon.textContent=success?'🏆✨':'💪🌱';
+  const caption=document.createElement('div');caption.className='outcome-caption';
+  caption.textContent=lang==='fa'?(success?'آفرین! موفق شدی':'تلاش خوبی بود؛ دوباره تمرین کن'):(success?'Great job! You did it!':'Good effort! Keep practicing.');
+  el.append(icon,caption);document.body.appendChild(el);
+  if(soundOn)playFeedbackEffect(!!success);
+  window.setTimeout(()=>el.remove(),1750);
+}
 
 /* ============ راه‌اندازی اولیه ============ */
 document.querySelectorAll('.keypad .key').forEach(k=>{const t=k.textContent.trim();if(/^\d$/.test(t))k.dataset.d=t;});
