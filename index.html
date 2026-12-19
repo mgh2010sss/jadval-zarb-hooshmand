@@ -1134,12 +1134,33 @@ $('#back').onclick=()=>{const cur=document.querySelector('.screen.active');if(cu
 let selectedExitRating=0,exitDialogOpen=false;
 function requestExit(){if(exitDialogOpen)return;exitDialogOpen=true;selectedExitRating=0;document.querySelectorAll('#exitStars button').forEach(b=>b.classList.remove('selected'));$('#exitRateModal').hidden=false}
 function closeExitDialog(){ $('#exitRateModal').hidden=true;exitDialogOpen=false;try{const app=window.NativeApp||window.Capacitor?.Plugins?.App;if(app?.exitApp){app.exitApp();return}}catch(e){}try{window.close()}catch(e){}show('home') }
-function handleSystemBack(){if(exitDialogOpen){closeExitDialog();return}const cur=document.querySelector('.screen.active');if(cur&&cur.id!=='home'){show(backMap[cur.id]||'home');return}requestExit()}
+let lastSystemBackAt=0;
+function handleSystemBack(){
+  const now=Date.now();
+  if(now-lastSystemBackAt<350)return; // جلوگیری از اجرای دوباره یک رویداد برگشت
+  lastSystemBackAt=now;
+  if(exitDialogOpen){closeExitDialog();return}
+  const cur=document.querySelector('.screen.active');
+  if(cur&&cur.id!=='home'){show(backMap[cur.id]||'home');return}
+  requestExit();
+}
 document.querySelectorAll('#exitStars button').forEach(b=>b.onclick=()=>{selectedExitRating=Number(b.dataset.rating)||0;document.querySelectorAll('#exitStars button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.rating)<=selectedExitRating))});
 $('#exitRateCancel').onclick=closeExitDialog;
 $('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}try{localStorage.setItem('smt_exit_rating',String(selectedExitRating))}catch(e){}if(APP_LINKS.rate){window.location.href=APP_LINKS.rate;return}$('#exitRateText').textContent=lang==='fa'?'امتیاز شما ثبت شد؛ لینک صفحهٔ برنامه در بازار یا مایکت هنوز ثبت نشده است. برای خروج، دکمهٔ «لغو» را بزنید.':'Your rating is saved, but the store listing URL is not configured. Tap Cancel to close the app.'};
-window.addEventListener('popstate',()=>{handleSystemBack();try{history.pushState({smt:true},'','#app')}catch(e){}});try{history.pushState({smt:true},'','#app')}catch(e){}
-document.addEventListener('backbutton',e=>{e.preventDefault?.();handleSystemBack()});try{const app=window.NativeApp||window.Capacitor?.Plugins?.App;if(app?.addListener)app.addListener('backButton',handleSystemBack)}catch(e){}
+function installSystemBackHandlers(){
+  try{history.pushState({smt:true},'','#app')}catch(e){}
+  try{
+    const app=window.NativeApp||window.Capacitor?.Plugins?.App;
+    if(app?.addListener&&!window.__smtBackListenerInstalled){
+      window.__smtBackListenerInstalled=true;
+      Promise.resolve(app.addListener('backButton',()=>handleSystemBack())).catch(()=>{window.__smtBackListenerInstalled=false});
+    }
+  }catch(e){}
+}
+window.addEventListener('popstate',()=>{handleSystemBack();try{history.pushState({smt:true},'','#app')}catch(e){}});
+document.addEventListener('backbutton',e=>{e.preventDefault?.();handleSystemBack()});
+installSystemBackHandlers();
+document.addEventListener('deviceready',installSystemBackHandlers,{once:true});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
   const id=b.dataset.go;show(id);
   if(id==='learn')renderTables();
@@ -1506,7 +1527,7 @@ function flipMemoryCard(idx){
         }
       },450);
     }else{
-      sayWrong();
+      // در بازی حافظه پاسخ‌های ناموفق پرتکرارند؛ افکت خطا عمداً پخش نمی‌شود.
       if(e1)e1.classList.add('wrong');
       if(e2)e2.classList.add('wrong');
       later(()=>{
