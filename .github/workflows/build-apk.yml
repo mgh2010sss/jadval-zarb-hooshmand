@@ -41,7 +41,7 @@ jobs:
           cp manifest.webmanifest www/
           cp app-icon.png www/
           mkdir -p www/assets
-          cp -R assets/. www/assets/
+          if [ -d assets ]; then cp -R assets/. www/assets/; fi
           cp service-worker.js www/
           mkdir -p resources
           cp app-icon.png resources/icon.png
