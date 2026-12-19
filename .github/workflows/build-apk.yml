@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'index.html'
+      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
@@ -103,6 +104,22 @@ jobs:
             }
           }
           EOF
+
+      - name: Use a Maven Central mirror to avoid rate limits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
+          for pattern in ('*.gradle', '*.gradle.kts'):
+              for path in Path('android').rglob(pattern):
+                  text = path.read_text()
+                  if pattern.endswith('.kts'):
+                      replacement = 'maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }'
+                  else:
+                      replacement = mirror
+                  text = text.replace('mavenCentral()', replacement)
+                  path.write_text(text)
+          PY
 
       - name: Build and verify signed APK
         run: |
