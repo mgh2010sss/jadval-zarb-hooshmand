@@ -718,6 +718,12 @@ body{padding:0}
         <button id="soundToggleBtn" class="sound-toggle on" type="button">خاموش کردن صدا</button>
       </div>
     </div>
+    <div class="settingrow">
+      <span id="feedbackSoundLabel">صدای تشویق و پاسخ اشتباه</span>
+      <div class="seg">
+        <button id="feedbackSoundToggleBtn" class="sound-toggle on" type="button">خاموش کردن صدای بازخورد</button>
+      </div>
+    </div>
     <div class="setlist">
       <button class="setbtn" id="btnRate"><span class="ic">⭐</span><span id="rateTxt"></span></button>
       <button class="setbtn" id="btnShare"><span class="ic">📤</span><span id="shareTxt"></span></button>
@@ -742,6 +748,7 @@ let typedAnswer='';
 let wrongAnswers=[];
 let isReviewing=false;
 let soundOn=true;
+let feedbackSoundOn=true;
 let memoryPlaying=false;
 
 const ADVANCE_DELAY=1000;
@@ -825,6 +832,7 @@ function saveSettings(){
     localStorage.setItem('vm_lang', lang);
     localStorage.setItem('vm_teacher', teacher);
     localStorage.setItem('vm_sound', soundOn?'1':'0');
+    localStorage.setItem('vm_feedback_sound', feedbackSoundOn?'1':'0');
   }catch(e){}
 }
 function loadSettings(){
@@ -834,6 +842,7 @@ function loadSettings(){
     if(l === 'fa' || l === 'en') lang = l;
     if(t === 'girl' || t === 'boy') teacher = t;
     if(localStorage.getItem('vm_sound') === '0') soundOn = false;
+    if(localStorage.getItem('vm_feedback_sound') === '0') feedbackSoundOn = false;
   }catch(e){}
 }
 
@@ -976,8 +985,8 @@ function speakWithNativeTTS(text){
   });
 }
 function speakEnglishFeedback(text){
+  if(!soundOn||!feedbackSoundOn||!text)return;
   stopVoice();
-  if(!soundOn||!text)return;
   if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
     if(!nativeVoiceListPromise){
       nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
@@ -2182,7 +2191,7 @@ const APP_VERSION='4.5.14';
 const APP_LINKS={rate:'',share:'',contact:'mailto:mgh2010sss@gmail.com'};
 const SET_TXT={
   fa:{
-    sound:'صدای برنامه',on:'روشن',off:'خاموش',
+    sound:'صدای برنامه',feedbackSound:'صدای تشویق و پاسخ اشتباه',on:'روشن',off:'خاموش',
     rate:'به ما امتیاز بدهید',share:'معرفی به دوستان',contact:'ارتباط با ما و ارسال پیشنهاد',
     aboutSum:'ℹ️ دربارهٔ ما',helpSum:'❓ راهنما',privacySum:'🔒 حریم خصوصی',
     about:'«جدول ضرب هوشمند» برای یادگیری جدول ضرب ۱ تا ۱۰ ساخته شده است: اول با تصویر یاد می‌گیری، بعد تمرین می‌کنی و در آخر با بازی و آزمون خودت را امتحان می‌کنی. برنامه بدون تبلیغات است.',
@@ -2194,10 +2203,11 @@ const SET_TXT={
     shareText:'با «جدول ضرب هوشمند» جدول ضرب را با تصویر و بازی یاد بگیر! 🎓',
     shareCopied:'متن معرفی کپی شد؛ برای دوستانت بفرست.',
     shareFail:'اشتراک‌گذاری در این مرورگر ممکن نیست.',
-    soundOnMsg:'صدا روشن شد.',soundOffMsg:'صدا خاموش شد.'
+    soundOnMsg:'صدا روشن شد.',soundOffMsg:'صدا خاموش شد.',
+    feedbackSoundOnMsg:'صدای بازخورد روشن شد.',feedbackSoundOffMsg:'صدای بازخورد خاموش شد.'
   },
   en:{
-    sound:'App sound',on:'On',off:'Off',
+    sound:'App sound',feedbackSound:'Correct / incorrect answer sounds',on:'On',off:'Off',
     rate:'Rate us',share:'Share with friends',contact:'Contact us / send feedback',
     aboutSum:'ℹ️ About us',helpSum:'❓ Help',privacySum:'🔒 Privacy',
     about:'"Smart Multiplication Table" helps kids learn the times tables from 1 to 10: first you learn with pictures, then you practice, and finally you test yourself with games and quizzes. The app has no ads.',
@@ -2209,10 +2219,11 @@ const SET_TXT={
     shareText:'Learn the times tables with pictures and games in "Smart Multiplication Table"! 🎓',
     shareCopied:'Share text copied; send it to your friends.',
     shareFail:'Sharing is not available in this browser.',
-    soundOnMsg:'Sound is on.',soundOffMsg:'Sound is off.'
+    soundOnMsg:'Sound is on.',soundOffMsg:'Sound is off.',
+    feedbackSoundOnMsg:'Feedback sounds are on.',feedbackSoundOffMsg:'Feedback sounds are off.'
   }
   ,ar:{
-    sound:'صوت التطبيق',on:'تشغيل',off:'إيقاف',
+    sound:'صوت التطبيق',feedbackSound:'أصوات التشجيع والإجابة الخاطئة',on:'تشغيل',off:'إيقاف',
     rate:'قيّم التطبيق',share:'شارك مع الأصدقاء',contact:'اتصل بنا / أرسل اقتراحاً',
     aboutSum:'ℹ️ من نحن',helpSum:'❓ المساعدة',privacySum:'🔒 الخصوصية',
     about:'«جدول الضرب الذكي» يساعد الأطفال على تعلّم جداول الضرب من ١ إلى ١٠ بالصور والتدريب والألعاب والاختبارات. التطبيق خالٍ من الإعلانات.',
@@ -2220,7 +2231,8 @@ const SET_TXT={
     privacy:'لا يحتاج التطبيق إلى حساب ولا يجمع معلومات شخصية. يتم حفظ اللغة وشخصية المعلّم وإعداد الصوت على هذا الجهاز فقط. عند استخدام الميكروفون قد تتم معالجة الصوت بواسطة خدمة التعرّف على الكلام في المتصفح أو الجهاز.',
     version:'الإصدار ',rateNo:'سيتم تفعيل التقييم بعد نشر التطبيق في المتجر.',contactNo:'لم يتم إضافة وسيلة اتصال بعد.',
     shareText:'تعلّم جداول الضرب بالصور والألعاب مع «جدول الضرب الذكي»! 🎓',shareCopied:'تم نسخ نص المشاركة.',shareFail:'المشاركة غير متاحة في هذا المتصفح.',
-    soundOnMsg:'تم تشغيل الصوت.',soundOffMsg:'تم إيقاف الصوت.'
+    soundOnMsg:'تم تشغيل الصوت.',soundOffMsg:'تم إيقاف الصوت.',
+    feedbackSoundOnMsg:'تم تشغيل أصوات الردود.',feedbackSoundOffMsg:'تم إيقاف أصوات الردود.'
   }
 
 };
@@ -2235,6 +2247,10 @@ function applySettingsLang(){
   const t=SET_TXT[lang];
   $('#soundLabel').textContent=t.sound;
   $('#soundToggleBtn').textContent=soundOn?(lang==='fa'?'خاموش کردن صدا':'Turn sound off'):(lang==='fa'?'روشن کردن صدا':'Turn sound on');
+  $('#feedbackSoundLabel').textContent=t.feedbackSound;
+  $('#feedbackSoundToggleBtn').textContent=feedbackSoundOn
+    ?(lang==='fa'?'خاموش کردن صدای بازخورد':lang==='ar'?'إيقاف أصوات الردود':'Turn feedback sounds off')
+    :(lang==='fa'?'روشن کردن صدای بازخورد':lang==='ar'?'تشغيل أصوات الردود':'Turn feedback sounds on');
   $('#rateTxt').textContent=t.rate;
   $('#shareTxt').textContent=t.share;
   $('#contactTxt').textContent=t.contact;
@@ -2245,6 +2261,7 @@ function applySettingsLang(){
   $('#versionTxt').textContent=t.version+ver;
   $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی':lang==='ar'?'المطوّر: ميثم قاضي محسني':'Developer: Meysam Ghazi Mohseni';
   $('#soundToggleBtn').classList.toggle('on',soundOn);
+  $('#feedbackSoundToggleBtn').classList.toggle('on',feedbackSoundOn);
 }
 function setSound(on){
   soundOn=on;
@@ -2254,6 +2271,13 @@ function setSound(on){
   // روشن کردن صدا نباید پیام تشویقی پخش کند؛ واکنش صوتی فقط برای پاسخ‌هاست.
 }
 $('#soundToggleBtn').onclick=()=>setSound(!soundOn);
+function setFeedbackSound(on){
+  feedbackSoundOn=on;
+  saveSettings();
+  applySettingsLang();
+  toast(SET_TXT[lang][on?'feedbackSoundOnMsg':'feedbackSoundOffMsg']);
+}
+$('#feedbackSoundToggleBtn').onclick=()=>setFeedbackSound(!feedbackSoundOn);
 function showSupportCard(button,customAmount){
   const box=$('#supportCardBox');
   document.querySelectorAll('.support-option').forEach(option=>option.classList.remove('selected'));
