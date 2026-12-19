@@ -121,7 +121,7 @@ html[lang="en"] .question .qm{transform:none}
 
 .typing-area{display:none;flex-direction:column;align-items:center;gap:15px;width:100%;max-width:400px;margin:0 auto}
 .input-display{width:100%;height:80px;background:#fff;border:4px solid #141414;border-radius:15px;font-size:50px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 4px 8px rgba(0,0,0,0.1);color:#176a50}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;direction:ltr}
 .key{height:60px;border-radius:12px;background:linear-gradient(#fff,#e2e8f0);border:2px solid #cbd5e1;font-size:28px;font-weight:bold;color:#334155;box-shadow:0 4px 0 #94a3b8;display:flex;align-items:center;justify-content:center}
 .key:active{transform:translateY(4px);box-shadow:0 0 0 #94a3b8}
 .key.del{background:linear-gradient(#ffd0df,#ff91b3);color:#812d50;box-shadow:0 4px 0 #d96b91}
@@ -921,14 +921,13 @@ const VOICE_DATA={
   girl:{praise:'data:audio/mpeg;base64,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2c4HMynMqlESlQegoXapVchn5+d//Ehb//8VBZ2VVn/WjjD/82DEfx86/s5Gy0reDBAoGMZoRCFV2OBtTgDJ7e3ZUhgYRwAhAULrb/yDIob5YuDcJBOTG3/oKO4jIeb1//XaC4gA6YeYDaN9X8DUNcEEOUrC9jFEeE2Oaej9OPHisgubI/gvYCqjuWsUpZgiS0o3tTapYCqfW+Mf4pf3lxaDMITRc+HxtP//0VSBABk3gCMd8WLh66G2dK5MoC3/82LEkR96JsImyh7WFMRCULkzvV8+ZbjdaBVK2JP8+tJaxvHS0EAYZQgpRSgMQvtRQ1qqoONNvWc6bnzCcqhZFEojdboR1o3CRVjAUp4oxtcmGOzq4xFWrX7kyzNrI/VT+DqJmez3+eubYr7V15LT7cGHnWa68dkqgIB1ZywebvxB911luBRIQFIVgtBTXbvyyjlohAuD44upsyyS//NixKMfiiLC8sDfDQWKJqJ4ummtY/l+rWP+h0qrqlcOY46hBlSWEcKuCPF2RYDCKcc4NJ2EQliZFYpT3J+TpOm2oS8l0Ls5ZV073Vs2t9yWtbdv/becfNdPs6r/7Wpim651vzgFwAEtEATNS7HhpgDEATQtQ6HxIx6yDrouLczRcP6Uku9q521vW6QmGgswIJYa9TZvI6tBN5Rtv//zYMS0Hyp2rgDCHtn/KiUYjCkRGiOaJvD3Q9MEGmIHDTADQuC5gII/COgbZDPFkaIjkqj8TRdLhHE8k/60dX60PdkkUFLd1HCsidWx01UbBv1qJmQGMByq9SYbZGdyxeDL0MjMtdiKT6O7QUMmjQB7OpwQAEZI7wYAo1Xp9av69PNy5vNlWzO63nvm5n/dmTApVZwio1RXRMCSJv/zYsTGHxp2nYx44RGFpE4CNw/gAsAZQrIkojkQRJgcsiBNEmaE0VUTVKv/qT//ZS02romqD1ImJeNgaI+tmahhbOLViUcSdBLxQk+Joaj6IKKBNB7vFBRa1YFej33qbKOOm/FPLdzCewABRj4/jyqUQxq51vryOxv49v1yhOYLEzbriNa9b0hRoMCNvO/Wr2Inn7KwwRuklGESsA7/82LE2R/aboRWwaK8RyAERCVQA+haxSQF4Lo3VmCyqZMn0QZTpUvzLmL4U73VsbXXLb/wwEcqGKjmMokRViKWTEFNRTMuMTAwVVVVVVVVVVVV395TG4LnDOgUicQgGNNNciRRW0FJQnLTY4Bpa4TQLDmLQbJ1rgjAWDsYiEfiSXj9TWvunSdSu+c1BQCEPDUj7DC0tqTGuvDWGpqC//NixOkjAl5EAMvE/DOs8C1fa+VI277R6dWP/ls76SSSxVNbnnQ6HW//9/49TEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zYMTbGrFWBATDBpRVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ=='}
 };
 const voiceAudio=new Audio();
-function stopVoice(){
+function stopVoice(stopNative=true){
   try{voiceAudio.pause();voiceAudio.currentTime=0}catch(e){}
-  // Stop native speech in every language so Android TTS never remains queued.
-  try{
-    if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
-      window.NativeTTS.stop().catch(()=>{});
-    }
-  }catch(e){}
+  // فقط هنگام خاموش‌کردن صدا، موتور بومی متوقف می‌شود؛ هنگام گفتن جملهٔ بعدی
+  // خود موتور با queueStrategy=0 جملهٔ قبلی را بدون مکث جایگزین می‌کند.
+  if(stopNative){
+    try{if(window.NativeTTS && window.Capacitor?.isNativePlatform?.())window.NativeTTS.stop().catch(()=>{});}catch(e){}
+  }
 }
 function playVoice(kind,fallbackText){
   if(!soundOn)return;
@@ -963,53 +962,49 @@ if('speechSynthesis'in window){
 }
 let nativeVoiceListPromise=null;
 let nativeVoicesCache=[];
+function preloadNativeVoices(){
+  if(!window.NativeTTS||!window.Capacitor?.isNativePlatform?.())return;
+  if(!nativeVoiceListPromise){
+    nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
+      nativeVoicesCache=r?.voices||[];
+      return nativeVoicesCache;
+    }).catch(()=>[]);
+  }
+}
 function speakWithNativeTTS(text){
   const tts=window.NativeTTS;
   const locale='en-US';
-  const matches=nativeVoicesCache.map((v,i)=>({v,i})).filter(x=>(x.v.lang||'').toLowerCase().startsWith(locale.slice(0,2).toLowerCase()));
+  const matches=nativeVoicesCache.map((v,i)=>({v,i})).filter(x=>(x.v.lang||'').toLowerCase().startsWith('en'));
   const fem=v=>/female|woman|girl|zira|sara|samantha|susan|hazel|aria|jenny|dilara|parisa|layla|laila|fatima|maryam|noura|reem/i.test((v.name||'')+' '+(v.voiceURI||''));
   const masc=v=>/male|man|boy|david|mark|guy|daniel|alex|farid|babak|abdullah|hamed|omar|rami/i.test((v.name||'')+' '+(v.voiceURI||''));
   const preferred=matches.find(x=>fem(x.v))||matches.find(x=>!masc(x.v));
-  return tts.speak({
-    text:String(text),lang:locale,rate:.97,
-    pitch:1.10,volume:1,
-    ...(preferred?{voice:preferred.i}:{})
-  });
+  // Flush (0) replaces any previous utterance instead of waiting in a queue.
+  return tts.speak({text:String(text),lang:locale,rate:1.04,pitch:1.10,volume:1,queueStrategy:0,...(preferred?{voice:preferred.i}:{})});
+}
+function speakNativeOrFallback(text){
+  try{
+    const result=speakWithNativeTTS(text);
+    if(result&&typeof result.catch==='function')result.catch(()=>speakInBrowser(text));
+    return true;
+  }catch(e){return speakInBrowser(text)}
 }
 function speakEnglishFeedback(text){
   // بازخورد انگلیسی فقط در زبان انگلیسی پخش شود؛ بخش فارسی و عربی بی‌صدا هستند.
   if(!soundOn||!text||lang!=='en')return;
-  stopVoice();
+  stopVoice(false);
   if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
-    if(!nativeVoiceListPromise){
-      nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
-        nativeVoicesCache=r.voices||[];
-        return nativeVoicesCache;
-      }).catch(()=>[]);
-    }
-    nativeVoiceListPromise.then(()=>speakWithNativeTTS(text)).catch(()=>speakInBrowser(text));
+    speakNativeOrFallback(text);
     return;
   }
   speakInBrowser(text);
 }
 function speak(text){
-  stopVoice();
+  stopVoice(false);
   if(!soundOn||!text)return;
   // در نسخهٔ فعلی فقط صدای انگلیسی فعال است؛ رابط فارسی بی‌صدا می‌ماند.
   if(lang!=='en')return false;
-  // در APK از موتور بومی اندروید برای هر دو زبان استفاده می‌کنیم؛
-  // Web Speech API در بعضی WebViewها صدای انگلیسی را بارگذاری نمی‌کند.
-  if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
-    // دریافت فهرست صداها فقط هنگام اولین پخش؛ اجرای اولیه برنامه سبک‌تر می‌شود.
-    if(!nativeVoiceListPromise){
-      nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
-        nativeVoicesCache=r.voices||[];
-        return nativeVoicesCache;
-      }).catch(()=>[]);
-    }
-    nativeVoiceListPromise.then(()=>speakWithNativeTTS(text)).catch(()=>speakInBrowser(text));
-    return;
-  }
+  // در APK گفتار بدون انتظار برای دریافت فهرست صداها آغاز می‌شود.
+  if(window.NativeTTS && window.Capacitor?.isNativePlatform?.())return speakNativeOrFallback(text);
   speakInBrowser(text);
 }
 function speakInBrowser(text){
