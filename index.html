@@ -723,11 +723,11 @@ body{padding:0}
       </div>
     </div>
     <div class="setlist">
+      <details class="infobox"><summary id="helpSum"></summary><p id="helpText"></p></details>
       <button class="setbtn" id="btnRate"><span class="ic">⭐</span><span id="rateTxt"></span></button>
       <button class="setbtn" id="btnShare"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></span><span id="shareTxt"></span></button>
       <button class="setbtn" id="btnContact"><span class="ic">✉️</span><span id="contactTxt"></span></button>
       <details class="infobox"><summary id="aboutSum"></summary><p id="aboutText"></p></details>
-      <details class="infobox"><summary id="helpSum"></summary><p id="helpText"></p></details>
       <details class="infobox"><summary id="privacySum"></summary><p id="privacyText"></p></details>
     </div>
     <div id="setToast" role="status" aria-live="polite"></div>
@@ -735,7 +735,7 @@ body{padding:0}
     <p class="notice center" id="versionTxt"></p>
   </div>
 </section>
-<div id="exitRateModal" class="exit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="exitRateTitle"><div class="exit-rate-card"><div class="exit-rate-icon">⭐</div><h2 id="exitRateTitle">نظرت به ما کمک می‌کند بهتر شویم!</h2><p id="exitRateText">اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.</p><div class="exit-stars" id="exitStars" role="group"><button type="button" data-rating="1">★<small>۱</small></button><button type="button" data-rating="2">★<small>۲</small></button><button type="button" data-rating="3">★<small>۳</small></button><button type="button" data-rating="4">★<small>۴</small></button><button type="button" data-rating="5">★<small>۵</small></button></div><div class="exit-rate-actions"><button type="button" id="exitRateSubmit">ثبت امتیاز</button><button type="button" id="exitRateReturn">بازگشت به برنامه</button><button type="button" id="exitRateCancel">لغو</button></div></div></div>
+<div id="exitRateModal" class="exit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="exitRateTitle"><div class="exit-rate-card"><div class="exit-rate-icon">⭐</div><h2 id="exitRateTitle">نظرت به ما کمک می‌کند بهتر شویم!</h2><p id="exitRateText">اگر این برنامه برایت مفید بوده، با دادن امتیاز به ما کمک کن تا با انگیزه بیشتر آن را بهبود ببخشیم.</p><div class="exit-stars" id="exitStars" role="group"><button type="button" data-rating="1">★<small>۱</small></button><button type="button" data-rating="2">★<small>۲</small></button><button type="button" data-rating="3">★<small>۳</small></button><button type="button" data-rating="4">★<small>۴</small></button><button type="button" data-rating="5">★<small>۵</small></button></div><div class="exit-rate-actions"><button type="button" id="exitRateSubmit">ثبت امتیاز</button><button type="button" id="exitRateReturn">بازگشت به برنامه</button><button type="button" id="exitRateCancel">لغو</button></div></div></div>
 </main><script src="native-tts.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -2340,7 +2340,7 @@ function updateExitRatingLabels(){
 function applySettingsLang(){
   updateExitRatingLabels();
   $('#exitRateTitle').textContent=lang==='fa'?'نظرت به ما کمک می‌کند بهتر شویم!':'Your feedback helps us improve!';
-  $('#exitRateText').textContent=lang==='fa'?'اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.':'If this app has helped you learn multiplication, choose a rating to help us improve it.';
+  $('#exitRateText').textContent=lang==='fa'?'اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.':'If you find this app useful, your rating will help us improve it with even greater motivation.';
   $('#exitRateSubmit').textContent=lang==='fa'?'ثبت امتیاز':'Submit rating';$('#exitRateCancel').textContent=lang==='fa'?'لغو':'Cancel';
   const t=SET_TXT[lang];
   $('#soundLabel').textContent=t.sound;
