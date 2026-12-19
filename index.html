@@ -410,6 +410,7 @@ body{padding:0}
 #app{padding-top:calc(14px + 26.5px) !important}
 #app.on-home{padding-top:calc(8px + 26.5px) !important}
 @media(max-height:600px){#app{padding-top:calc(7px + 26.5px) !important}}
+.exit-modal{position:fixed;inset:0;z-index:2000;background:#10251dcc;display:flex;align-items:center;justify-content:center;padding:18px}.exit-modal[hidden]{display:none}.exit-rate-card{width:min(100%,440px);background:#fff;border:3px solid #fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 14px 40px #0005;color:#183b35}.exit-rate-icon{font-size:38px}.exit-rate-card h2{font-size:clamp(21px,5vw,25px);margin:7px 0 10px;color:#176a50}.exit-rate-card p{font-size:16px;line-height:1.8;margin:0 0 14px}.exit-stars{display:flex;justify-content:center;gap:7px;direction:ltr;margin:12px 0 20px}.exit-stars button{flex:1;max-width:62px;min-width:0;background:#f1f3f1;color:#aab2ad;border-radius:13px;padding:8px 2px;font-size:30px;line-height:1.1;border:2px solid #e1e9e3}.exit-stars button small{display:block;font-size:13px;font-weight:900;margin-top:3px}.exit-stars button.selected{background:#fff3c4;color:#e3a400;border-color:#efc94e}.exit-rate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exit-rate-actions button{min-height:54px;border-radius:14px;font-size:16px;font-weight:900;padding:8px}#exitRateSubmit{background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}#exitRateCancel{background:linear-gradient(#f2f2f2,#dfe5e1);color:#36534a;box-shadow:0 4px 0 #b8c5bd}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -738,7 +739,7 @@ body{padding:0}
     <p class="notice center" id="versionTxt"></p>
   </div>
 </section>
-<div id="rateNudge" hidden role="status"><span aria-hidden="true">⭐</span><span class="rate-copy" id="rateNudgeText"></span><button id="rateNudgeBtn" type="button"></button><button id="rateNudgeClose" class="rate-close" type="button" aria-label="Close">×</button></div>
+<div id="exitRateModal" class="exit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="exitRateTitle"><div class="exit-rate-card"><div class="exit-rate-icon">⭐</div><h2 id="exitRateTitle">نظرت به ما کمک می‌کند بهتر شویم!</h2><p id="exitRateText">اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.</p><div class="exit-stars" id="exitStars" role="group"><button type="button" data-rating="1">★<small>۱</small></button><button type="button" data-rating="2">★<small>۲</small></button><button type="button" data-rating="3">★<small>۳</small></button><button type="button" data-rating="4">★<small>۴</small></button><button type="button" data-rating="5">★<small>۵</small></button></div><div class="exit-rate-actions"><button type="button" id="exitRateSubmit">ثبت امتیاز</button><button type="button" id="exitRateCancel">لغو و خروج</button></div></div></div>
 </main><script src="native-tts.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -1058,37 +1059,10 @@ function startMemoryTimer(){
   memoryTimer=setInterval(()=>{memorySeconds++;updateMemoryStats();},1000);
 }
 
-const RATE_NUDGE_KEY='smt_rate_nudge_v1';
-function rateNudgeState(){
-  try{return JSON.parse(localStorage.getItem(RATE_NUDGE_KEY)||'{}')}catch(e){return {}}
-}
-function saveRateNudgeState(v){try{localStorage.setItem(RATE_NUDGE_KEY,JSON.stringify(v))}catch(e){}}
-function maybeShowRateNudge(screenId){
-  const el=$('#rateNudge');if(!el)return;
-  const safeScreens=['home','learn','practice','quizPick'];
-  const state=rateNudgeState(),now=Date.now();
-  if(!safeScreens.includes(screenId)){el.hidden=true;return}
-  if(!state.sessions){state.sessions=1;state.started=now;saveRateNudgeState(state)}
-  const lastSession=Number(sessionStorage.getItem('smt_rate_session')||0);
-  if(!lastSession){state.sessions=(state.sessions||1)+1;saveRateNudgeState(state);try{sessionStorage.setItem('smt_rate_session','1')}catch(e){}}
-  const eligible=(state.sessions||0)>=3 && now-(state.dismissed||0)>30*86400000 && now-(state.lastShown||0)>14*86400000;
-  const target=['home','learn','practice','quizPick'][(state.sessions||0)%4];
-  if(!eligible||screenId!==target){el.hidden=true;return}
-  $('#rateNudgeText').textContent=SET_TXT[lang].rateNudge;
-  $('#rateNudgeBtn').textContent=SET_TXT[lang].rateNudgeBtn;
-  el.hidden=false;
-  state.lastShown=now;saveRateNudgeState(state);
-}
-$('#rateNudgeBtn').onclick=()=>{
-  $('#rateNudge').hidden=true;
-  if(APP_LINKS.rate)window.open(APP_LINKS.rate,'_blank');
-  else toast(SET_TXT[lang].rateNo);
-};
-$('#rateNudgeClose').onclick=()=>{
-  const state=rateNudgeState();state.dismissed=Date.now();saveRateNudgeState(state);$('#rateNudge').hidden=true;
-};
 function show(id){
   const prev=document.querySelector('.screen.active');
+  if(prev&&prev.id==='settings'&&id!=='settings')document.querySelectorAll('#settings details').forEach(d=>d.open=false);
+  if(prev&&prev.id==='support'&&id!=='support')resetSupportDetails();
   if(prev && prev.id==='memoryGame' && id!=='memoryGame'){
     stopMemoryTimer();
   }
@@ -1100,10 +1074,18 @@ function show(id){
   if($('#topTeacher'))$('#topTeacher').hidden=id==='home';
   window.scrollTo(0,0);
   requestAnimationFrame(fitAll);
-  maybeShowRateNudge(id);
+  // Rating dialog is reserved for an exit attempt.
 }
 
-$('#back').onclick=()=>{const cur=document.querySelector('.screen.active');show(backMap[cur&&cur.id]||'home')};
+$('#back').onclick=()=>{const cur=document.querySelector('.screen.active');if(cur&&cur.id==='home'){requestExit();return}show(backMap[cur&&cur.id]||'home')};
+let selectedExitRating=0,exitDialogOpen=false;
+function requestExit(){if(exitDialogOpen)return;exitDialogOpen=true;selectedExitRating=0;document.querySelectorAll('#exitStars button').forEach(b=>b.classList.remove('selected'));$('#exitRateModal').hidden=false}
+function closeExitDialog(){ $('#exitRateModal').hidden=true;exitDialogOpen=false;try{const app=window.Capacitor?.Plugins?.App;if(app?.exitApp){app.exitApp();return}}catch(e){}try{window.close()}catch(e){}show('home') }
+document.querySelectorAll('#exitStars button').forEach(b=>b.onclick=()=>{selectedExitRating=Number(b.dataset.rating)||0;document.querySelectorAll('#exitStars button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.rating)<=selectedExitRating))});
+$('#exitRateCancel').onclick=closeExitDialog;
+$('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}try{localStorage.setItem('smt_exit_rating',String(selectedExitRating))}catch(e){}if(APP_LINKS.rate){window.location.href=APP_LINKS.rate;return}$('#exitRateText').textContent=lang==='fa'?'امتیاز شما ثبت شد؛ لینک صفحهٔ برنامه در بازار یا مایکت هنوز ثبت نشده است. برای خروج، دکمهٔ «لغو و خروج» را بزنید.':'Your rating is saved, but the store listing URL is not configured. Tap Cancel and exit.'};
+window.addEventListener('popstate',()=>{requestExit();try{history.pushState({smt:true},'','#app')}catch(e){}});try{history.pushState({smt:true},'','#app')}catch(e){}
+document.addEventListener('backbutton',e=>{e.preventDefault?.();requestExit()});try{const app=window.Capacitor?.Plugins?.App;if(app?.addListener)app.addListener('backButton',requestExit)}catch(e){}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
   const id=b.dataset.go;show(id);
   if(id==='learn')renderTables();
@@ -2275,6 +2257,9 @@ function renderInfoText(value,kind){
   return safe.replace(/(^|\\n)(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'$1<strong>$2</strong>');
 }
 function applySettingsLang(){
+  $('#exitRateTitle').textContent=lang==='fa'?'نظرت به ما کمک می‌کند بهتر شویم!':'Your feedback helps us improve!';
+  $('#exitRateText').textContent=lang==='fa'?'اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.':'If this app has helped you learn multiplication, choose a rating to help us improve it.';
+  $('#exitRateSubmit').textContent=lang==='fa'?'ثبت امتیاز':'Submit rating';$('#exitRateCancel').textContent=lang==='fa'?'لغو و خروج':'Cancel and exit';
   const t=SET_TXT[lang];
   $('#soundLabel').textContent=t.sound;
   $('#soundOnBtn').textContent=t.on;
@@ -2302,6 +2287,7 @@ function setSound(on){
 }
 $('#soundOnBtn').onclick=()=>setSound(true);
 $('#soundOffBtn').onclick=()=>setSound(false);
+function resetSupportDetails(){const box=$('#supportCardBox');if(box)box.style.display='none';document.querySelectorAll('.support-option').forEach(o=>o.classList.remove('selected'))}
 function showSupportCard(button,customAmount){
   const box=$('#supportCardBox');
   document.querySelectorAll('.support-option').forEach(option=>option.classList.remove('selected'));
