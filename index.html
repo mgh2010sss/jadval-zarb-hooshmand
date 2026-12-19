@@ -2062,13 +2062,6 @@ function setLang(v){
   $('#btnSupport').textContent=v==='fa'?'💚 حمایت از ما':v==='ar'?'💚 ادعمنا':'💚 Support Us';
   $('#supportTitle').textContent=v==='fa'?'💚 حمایت از ما':v==='ar'?'💚 ادعمنا':'💚 Support Us';
   $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':v==='ar'?'تطبيق جدول الضرب الذكي مجاني وبدون إعلانات. إذا ساعدك التطبيق على التعلّم وترغب في المساهمة في تطويره، يمكنك دعمنا بشكل اختياري تماماً. سيظل استخدام التطبيق مجانياً دائماً.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
-  $('#support100').textContent=v==='fa'?'۲۰۰ هزار تومان':v==='ar'?'٢٠٠ ألف تومان':'$3';
-  $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان':'$5';
-  $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان':'$7';
-  $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Other Amount';
-  $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':v==='ar'?'الدعم اختياري تماماً ولا تعتمد أي ميزة في التطبيق على الدفع.':'Every contribution makes a difference. Thank you for supporting free education.';
-
-  $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':v==='ar'?'تطبيق جدول الضرب الذكي مجاني وبدون إعلانات. إذا ساعدك التطبيق على التعلّم وترغب في المساهمة في تطويره، يمكنك دعمنا بشكل اختياري تماماً. سيظل استخدام التطبيق مجانياً دائماً.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
   $('#support100').textContent=v==='fa'?'۲۰۰ هزار تومان':v==='ar'?'٢٠٠ ألف تومان' :'200,000 toman';
   $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان' :'300,000 toman';
   $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان' :'500,000 toman';
@@ -2277,7 +2270,14 @@ function showSupportCard(button,customAmount){
 }
 $('#copySupportCard').onclick=async()=>{
   try{
-    await navigator.clipboard.writeText('6037997379470066');
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText('6037997379470066');}
+    else{
+      const field=document.createElement('textarea');
+      field.value='6037997379470066';field.style.position='fixed';field.style.opacity='0';
+      document.body.appendChild(field);field.select();
+      const ok=document.execCommand('copy');field.remove();
+      if(!ok)throw new Error('copy failed');
+    }
     toast(lang==='fa'?'شماره کارت کپی شد.':lang==='ar'?'تم نسخ رقم البطاقة.':'Card number copied.');
   }catch(e){
     toast(lang==='fa'?'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.':lang==='ar'?'تعذّر النسخ التلقائي؛ حدّد رقم البطاقة يدوياً.':'Automatic copy failed; please select the card number manually.');
@@ -2288,9 +2288,11 @@ $('#support200').onclick=()=>{ $('#customAmountEntry').style.display='none'; sho
 $('#support300').onclick=()=>{ $('#customAmountEntry').style.display='none'; showSupportCard($('#support300')); };
 $('#supportCustom').onclick=()=>{ $('#customAmountEntry').style.display='block'; $('#customSupportAmount').focus(); };
 $('#applyCustomSupport').onclick=()=>{
-  const value=Number($('#customSupportAmount').value);
+  const raw=String($('#customSupportAmount').value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,\s]/g,'');
+  const value=Number(raw);
   if(!Number.isFinite(value)||value<1000){toast(lang==='fa'?'مبلغ را حداقل ۱۰۰۰ تومان وارد کنید.':'Please enter at least 1,000 toman.');return;}
   const amount=lang==='fa'?value.toLocaleString('fa-IR')+' تومان':value.toLocaleString('en-US')+' toman';
+  $('#customAmountEntry').style.display='none';
   showSupportCard($('#supportCustom'),amount);
 };
 
