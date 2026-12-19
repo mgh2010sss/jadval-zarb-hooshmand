@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - 'taghsim-hooshmand.html'
-      - '.github/workflows/build-apk.yml'
+      - '.github/workflows/build-division-apk.yml'
 
 permissions:
   contents: read
