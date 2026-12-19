@@ -944,7 +944,66 @@ function playVoice(kind,fallbackText){
   }catch(e){speak(fallbackText)}
 }
 let feedbackAudioContext=null;
-function playFeedbackEffect(correct){if(!soundOn)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!feedbackAudioContext)feedbackAudioContext=new Ctx();const ctx=feedbackAudioContext;if(ctx.state==='suspended')ctx.resume().catch(()=>{});const now=ctx.currentTime;(correct?[740,990]:[330,190]).forEach((freq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=correct?'sine':'triangle';o.frequency.setValueAtTime(freq,now+i*.105);g.gain.setValueAtTime(.0001,now+i*.105);g.gain.exponentialRampToValueAtTime(correct?.13:.10,now+i*.105+.012);g.gain.exponentialRampToValueAtTime(.0001,now+i*.105+.16);o.connect(g);g.connect(ctx.destination);o.start(now+i*.105);o.stop(now+i*.105+.18)})}catch(e){}}
+let feedbackMaster=null;
+function playFeedbackEffect(correct){
+  if(!soundOn)return;
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    if(!feedbackAudioContext){
+      feedbackAudioContext=new Ctx();
+      feedbackMaster=feedbackAudioContext.createGain();
+      feedbackMaster.gain.value=.88;
+      feedbackMaster.connect(feedbackAudioContext.destination);
+    }
+    const ctx=feedbackAudioContext;
+    const play=()=>{
+      if(!soundOn)return;
+      const t=ctx.currentTime+.012;
+      const notes=correct
+        ?[{f:660,d:0,len:.22},{f:830,d:.105,len:.25},{f:1046.5,d:.215,len:.38}]
+        :[{f:294,d:0,len:.23},{f:196,d:.145,len:.31}];
+      notes.forEach((note,index)=>{
+        const start=t+note.d;
+        const fundamental=ctx.createOscillator();
+        const harmonic=ctx.createOscillator();
+        const amp=ctx.createGain();
+        const overtone=ctx.createGain();
+        const toneFilter=ctx.createBiquadFilter();
+        fundamental.type=correct?'sine':'triangle';
+        harmonic.type=correct?'triangle':'sawtooth';
+        fundamental.frequency.setValueAtTime(note.f,start);
+        fundamental.frequency.exponentialRampToValueAtTime(note.f*(correct?1.012:.94),start+note.len);
+        harmonic.frequency.setValueAtTime(note.f*2.01,start);
+        toneFilter.type='lowpass';
+        toneFilter.frequency.setValueAtTime(correct?3600:1250,start);
+        amp.gain.setValueAtTime(.0001,start);
+        amp.gain.exponentialRampToValueAtTime(correct?.34:.27,start+.018);
+        amp.gain.exponentialRampToValueAtTime(correct?.20:.0001,start+note.len*.42);
+        amp.gain.exponentialRampToValueAtTime(.0001,start+note.len);
+        overtone.gain.setValueAtTime(.0001,start);
+        overtone.gain.exponentialRampToValueAtTime(correct?.075:.035,start+.02);
+        overtone.gain.exponentialRampToValueAtTime(.0001,start+note.len*.72);
+        fundamental.connect(amp);amp.connect(toneFilter);toneFilter.connect(feedbackMaster);
+        harmonic.connect(overtone);overtone.connect(toneFilter);
+        fundamental.start(start);harmonic.start(start);
+        fundamental.stop(start+note.len+.025);harmonic.stop(start+note.len+.025);
+      });
+      if(correct){
+        // A short, quiet sparkle makes the success cue feel bright without masking speech.
+        const noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.11),ctx.sampleRate);
+        const data=noiseBuffer.getChannelData(0);
+        for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+        const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+        noise.buffer=noiseBuffer;filter.type='highpass';filter.frequency.value=4200;
+        gain.gain.setValueAtTime(.0001,t+.22);gain.gain.exponentialRampToValueAtTime(.045,t+.24);gain.gain.exponentialRampToValueAtTime(.0001,t+.34);
+        noise.connect(filter);filter.connect(gain);gain.connect(feedbackMaster);noise.start(t+.22);noise.stop(t+.35);
+      }
+    };
+    if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});
+    else play();
+  }catch(e){}
+}
 function sayPraise(){playFeedbackEffect(true)}
 function sayWrong(){playFeedbackEffect(false)}
 function announceMultiplicationQuestion(a,b){
@@ -2226,7 +2285,7 @@ function toast(msg){
 }
 function renderInfoText(value,kind){
   const safe=String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  if(kind==='about')return safe.replace(/(چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'<strong class="info-heading">$1</strong>');
+  if(kind==='about')return safe.replace(/(با سلام و احترام؛|چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'<strong class="info-heading">$1</strong>');
   return safe.replace(/(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'<strong>$1</strong>');
 }
 function applySettingsLang(){
