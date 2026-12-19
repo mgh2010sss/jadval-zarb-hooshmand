@@ -43,11 +43,14 @@
 .quiz{background:linear-gradient(#9fe3ff,#54b6ed)}
 .settings-btn{background:linear-gradient(#e0c3fc,#8ec5fc);color:#334155;box-shadow:0 7px 0 #b39ddb,0 12px 18px #a0aec0}
 .support-option{width:100%;min-height:64px;border:3px solid #fff;border-radius:17px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;font-size:clamp(19px,5vw,23px);font-weight:900;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55;display:flex;align-items:center;justify-content:center}
-#support .support-option:nth-child(1){background:linear-gradient(145deg,#ffe39a,#ffb347);color:#704000;box-shadow:0 5px 0 #d58a27,0 8px 13px #789d8a55}
-#support .support-option:nth-child(2){background:linear-gradient(145deg,#b8e4ff,#63b7f2);color:#104b78;box-shadow:0 5px 0 #398cc9,0 8px 13px #789d8a55}
-#support .support-option:nth-child(3){background:linear-gradient(145deg,#e1d4ff,#ad91ec);color:#493078;box-shadow:0 5px 0 #8062c0,0 8px 13px #789d8a55}
-#support .support-option:nth-child(4){background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55}
-.support-option:active{transform:translateY(4px);box-shadow:0 1px 0 #36a979}
+#support #support100{background:linear-gradient(145deg,#ffe39a,#ffb347);color:#704000;box-shadow:0 5px 0 #d58a27,0 8px 13px #789d8a55}
+#support #support200{background:linear-gradient(145deg,#b8e4ff,#63b7f2);color:#104b78;box-shadow:0 5px 0 #398cc9,0 8px 13px #789d8a55}
+#support #support300{background:linear-gradient(145deg,#e1d4ff,#ad91ec);color:#493078;box-shadow:0 5px 0 #8062c0,0 8px 13px #789d8a55}
+#support #supportCustom{background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55}
+#support #support100:active{transform:translateY(4px);box-shadow:0 1px 0 #d58a27}
+#support #support200:active{transform:translateY(4px);box-shadow:0 1px 0 #398cc9}
+#support #support300:active{transform:translateY(4px);box-shadow:0 1px 0 #8062c0}
+#support #supportCustom:active{transform:translateY(4px);box-shadow:0 1px 0 #36a979}
 .support-option.custom{background:linear-gradient(145deg,#e1d4ff,#a98bea);color:#493078;box-shadow:0 5px 0 #8062c0,0 8px 13px #789d8a55}
 .games-btn{background:linear-gradient(145deg,#ffb8a8,#ff6b5a);color:#173c35;box-shadow:0 7px 0 #c94a3a,0 12px 18px #9cbeb0}
 .target-btn{background:linear-gradient(#ffd88a,#ff9f43);color:#6b3010;box-shadow:0 7px 0 #c97720,0 12px 18px #9cbeb0}
@@ -683,10 +686,10 @@ body{padding:0}
       <button class="support-option" id="supportCustom">مبلغ دلخواه</button>
     </div>
     <div id="supportCardBox" style="display:none;margin:12px 0 8px;padding:16px 12px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34;text-align:center">
-      <div style="font-size:18px;font-weight:800;margin:4px 0">شماره کارت</div>
+      <div id="supportCardLabel" style="font-size:18px;font-weight:800;margin:4px 0">شماره کارت</div>
       <div id="supportCardNumber" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center;font-size:clamp(22px,5.5vw,28px);font-weight:900;letter-spacing:1px;margin:10px 0;white-space:nowrap">6037-9973-7947-0066</div>
       <div id="supportCardOwner" style="font-size:18px;font-weight:900;margin:8px 0 14px">به نام: میثم قاضی محسنی</div>
-      <button type="button" id="copySupportCard" style="display:block;width:90%;min-height:72px;margin:0 auto;border:0;border-radius:14px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;font-size:24px;font-weight:900;box-shadow:0 5px 0 #36a979">📋 کپی شماره کارت</button>
+      <button type="button" id="copySupportCard" style="display:block;width:90%;min-height:72px;margin:0 auto;border:0;border-radius:14px;background:linear-gradient(145deg,#ffd0df,#ec78a5);color:#711b43;font-size:24px;font-weight:900;box-shadow:0 5px 0 #c65383">📋 کپی شماره کارت</button>
     </div>
     <p id="supportFoot" class="notice center" style="margin:18px 0 4px;line-height:1.9">حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.</p>
   </div>
@@ -813,8 +816,8 @@ function objectChoice(a,b){
 
 function countLabel(n){const raw=String(n);if(lang==='fa')return raw.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);if(lang==='ar')return raw.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);return raw}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function praise(){return lang==='fa'?pick(['آفرین!','صد آفرین!','عالیه!','بارک الله!','درسته!']):lang==='ar'?pick(['أحسنت!','ممتاز!','رائع!','عمل جميل!']):pick(['Well done!','Excellent!','Great job!','Perfect!'])}
-function wrongWord(){return lang==='fa'?pick(['اشتباهه!','دقت کن!','دوباره فکر کن!','نه! یه بار دیگه!']):lang==='ar'?pick(['ليست صحيحة!','انتبه!','فكّر مرة أخرى!','حاول مرة ثانية!']):pick(['Oops!','Try again!','Think again!','Not quite!'])}
+function praise(){return 'Aha!'}
+function wrongWord(){return 'Uh-oh!'}
 
 /* ============ ذخیره‌سازی تنظیمات (localStorage) ============ */
 function saveSettings(){
@@ -937,8 +940,8 @@ function playVoice(kind,fallbackText){
     if(pr&&pr.catch)pr.catch(()=>speak(fallbackText));
   }catch(e){speak(fallbackText)}
 }
-function sayPraise(){playVoice('praise',praise())}
-function sayWrong(){playVoice('wrong',wrongWord())}
+function sayPraise(){speakEnglishFeedback('Aha!')}
+function sayWrong(){speakEnglishFeedback('Uh-oh!')}
 function announceMultiplicationQuestion(a,b){
   // فقط خود عبارت ضرب خوانده می‌شود؛ هیچ جملهٔ پرسشی یا توضیح اضافه‌ای پخش نمی‌شود.
   const line=lang==='fa'?`${countLabel(a)} ضربدر ${countLabel(b)}`:lang==='ar'?`${countLabel(a)} ضرب ${countLabel(b)}`:`${a} times ${b}`;
@@ -971,6 +974,21 @@ function speakWithNativeTTS(text){
     pitch:1.10,volume:1,
     ...(preferred?{voice:preferred.i}:{})
   });
+}
+function speakEnglishFeedback(text){
+  stopVoice();
+  if(!soundOn||!text)return;
+  if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
+    if(!nativeVoiceListPromise){
+      nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
+        nativeVoicesCache=r.voices||[];
+        return nativeVoicesCache;
+      }).catch(()=>[]);
+    }
+    nativeVoiceListPromise.then(()=>speakWithNativeTTS(text)).catch(()=>speakInBrowser(text));
+    return;
+  }
+  speakInBrowser(text);
 }
 function speak(text){
   stopVoice();
@@ -2045,6 +2063,7 @@ function setLang(v){
   $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان' :'300,000 toman';
   $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان' :'500,000 toman';
   $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Other Amount';
+  $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':v==='ar'?'رقم البطاقة':'Card Number';
   $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':v==='ar'?'باسم: ميثم قاضي محسني':'Account holder: Meysam Ghazi Mohseni';
   $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':v==='ar'?'📋 نسخ رقم البطاقة':'📋 Copy card number';
   $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':v==='ar'?'الدعم اختياري تماماً ولا تعتمد أي ميزة في التطبيق على الدفع.':'Every contribution makes a difference. Thank you for supporting free education.';
@@ -2232,7 +2251,7 @@ function setSound(on){
   if(!on){stopVoice();try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}}
   saveSettings();applySettingsLang();
   toast(SET_TXT[lang][on?'soundOnMsg':'soundOffMsg']);
-  if(on)sayPraise();
+  // روشن کردن صدا نباید پیام تشویقی پخش کند؛ واکنش صوتی فقط برای پاسخ‌هاست.
 }
 $('#soundToggleBtn').onclick=()=>setSound(!soundOn);
 function showSupportCard(button,customAmount){
