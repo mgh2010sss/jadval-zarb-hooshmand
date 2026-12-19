@@ -977,7 +977,8 @@ function speakWithNativeTTS(text){
   });
 }
 function speakEnglishFeedback(text){
-  if(!soundOn||!text)return;
+  // بازخورد انگلیسی فقط در زبان انگلیسی پخش شود؛ بخش فارسی و عربی بی‌صدا هستند.
+  if(!soundOn||!text||lang!=='en')return;
   stopVoice();
   if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
     if(!nativeVoiceListPromise){
