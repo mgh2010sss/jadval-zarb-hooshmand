@@ -669,7 +669,7 @@ body{padding:0}
 </section>
 
 <section id="support" class="screen">
-  <div class="panel center">
+  <div class="panel center" style="padding:24px">
     <div class="section-title" id="supportTitle">💚 حمایت از ما</div>
     <p id="supportIntro" style="font-size:16px;line-height:2;text-align:justify;text-justify:inter-word;margin:8px 0 18px">جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.</p>
     <div style="display:grid;grid-template-columns:1fr;gap:13px">
@@ -679,12 +679,8 @@ body{padding:0}
       <button class="support-option custom" id="supportCustom">مبلغ دلخواه</button>
     </div>
     <div id="supportCardBox" style="display:none;margin:12px 0 8px;padding:16px 12px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34">
-      <div id="supportCardHeading" style="font-size:17px;font-weight:900;margin-bottom:12px">واریز از طریق کارت‌به‌کارت</div>
-      <div style="font-size:14px;margin:6px 0">بانک ملی ایران</div>
-      <div id="supportCardNumber" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center;font-size:clamp(20px,5vw,25px);font-weight:900;letter-spacing:1px;margin:10px 0;white-space:nowrap">6037997379470066</div>
-      <div id="supportCardOwner" style="font-size:15px;font-weight:800;margin:8px 0 12px">به نام: میثم قاضی محسنی</div>
+      <div id="supportCardNumber" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center;font-size:clamp(22px,5.5vw,28px);font-weight:900;letter-spacing:1px;margin:10px 0;white-space:nowrap">6037997379470066</div>
       <button type="button" id="copySupportCard" style="width:100%;min-height:48px;border:0;border-radius:12px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;font-size:16px;font-weight:900;box-shadow:0 4px 0 #36a979">📋 کپی شماره کارت</button>
-      <p id="supportTransferHint" style="font-size:13px;line-height:1.8;margin:12px 0 0">مبلغ انتخابی را در اپلیکیشن بانک وارد و به این شماره کارت واریز کنید.</p>
     </div>
     <div id="customAmountEntry" hidden style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:#f4efff">
       <label for="customSupportAmount" style="display:block;font-weight:800;margin-bottom:8px">مبلغ دلخواه به تومان</label>
@@ -728,6 +724,7 @@ body{padding:0}
     </div>
     <div id="setToast" role="status" aria-live="polite"></div>
     <p class="notice center" id="developerName">توسعه‌دهنده: میثم قاضی محسنی</p>
+    <button class="mainbtn support-btn" id="settingsSupportBtn" type="button" style="display:block;margin:14px auto 8px;width:min(100%,420px);min-height:72px;padding:18px 24px;font-size:clamp(21px,5vw,27px);transform:scale(1.0)">مبلغ حمایت</button>
     <p class="notice center" id="versionTxt"></p>
   </div>
 </section>
@@ -2260,13 +2257,10 @@ function setSound(on){
 $('#soundToggleBtn').onclick=()=>setSound(!soundOn);
 function showSupportCard(button,customAmount){
   const box=$('#supportCardBox');
+  document.querySelectorAll('.support-option').forEach(option=>option.classList.remove('selected'));
+  button.classList.add('selected');
   button.insertAdjacentElement('afterend',box);
   box.style.display='block';
-  const amount=customAmount || (button.id==='support100'?(lang==='fa'?'۲۰۰ هزار تومان':lang==='ar'?'٢٠٠ ألف تومان':'200,000 toman'):
-    button.id==='support200'?(lang==='fa'?'۳۰۰ هزار تومان':lang==='ar'?'٣٠٠ ألف تومان':'300,000 toman'):
-    button.id==='support300'?(lang==='fa'?'۵۰۰ هزار تومان':lang==='ar'?'٥٠٠ ألف تومان':'500,000 toman'):
-    (lang==='fa'?'مبلغ دلخواه':lang==='ar'?'مبلغ من اختيارك':'Your chosen amount'));
-  $('#supportTransferHint').textContent=lang==='fa'?'مبلغ '+amount+' را در اپلیکیشن بانک به شماره کارت بالا واریز کنید.':lang==='ar'?'حوّل مبلغ '+amount+' إلى رقم البطاقة أعلاه عبر تطبيق البنك.':'Transfer '+amount+' to the card number above using your banking app.';
 }
 $('#copySupportCard').onclick=async()=>{
   try{
@@ -2283,6 +2277,7 @@ $('#copySupportCard').onclick=async()=>{
     toast(lang==='fa'?'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.':lang==='ar'?'تعذّر النسخ التلقائي؛ حدّد رقم البطاقة يدوياً.':'Automatic copy failed; please select the card number manually.');
   }
 };
+$('#settingsSupportBtn').onclick=()=>go('support');
 $('#support100').onclick=()=>{ $('#customAmountEntry').style.display='none'; showSupportCard($('#support100')); };
 $('#support200').onclick=()=>{ $('#customAmountEntry').style.display='none'; showSupportCard($('#support200')); };
 $('#support300').onclick=()=>{ $('#customAmountEntry').style.display='none'; showSupportCard($('#support300')); };
