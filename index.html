@@ -2193,7 +2193,7 @@ const APP_VERSION='1.0.0';
    rate:    لینک صفحهٔ برنامه در بازار/مایکت/گوگل‌پلی
    share:   لینک دانلود یا صفحهٔ برنامه (برای معرفی به دوستان)
    contact: مثلاً 'mailto:you@example.com' یا 'https://t.me/your_id' */
-const APP_LINKS={rate:'',share:'',contact:'mailto:mgh2010sss@gmail.com'};
+const APP_LINKS={rate:'https://cafebazaar.ir/app/com.mgh2010sss.zarbtasviri',share:'',contact:'mailto:mgh2010sss@gmail.com'};
 const SET_TXT={
   fa:{
     sound:'صدای برنامه',on:'روشن',off:'خاموش',
@@ -2268,7 +2268,7 @@ function applySettingsLang(){
   // متن‌های توضیحی در هر زبان با جهت نوشتار درست و تراز دوطرفه نمایش داده شوند.
   ['aboutText','helpText','privacyText'].forEach(id=>{const el=$('#'+id);if(el){el.style.direction=lang==='en'?'ltr':'rtl';el.style.textAlign='justify';}});
   $('#privacySum').textContent=t.privacySum;$('#privacyText').textContent=t.privacy;
-  const ver=lang==='fa'?APP_VERSION.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]).replace('.','٫'):APP_VERSION;
+  const ver=APP_VERSION;
   $('#versionTxt').textContent=t.version+ver;
   $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی':lang==='ar'?'المطوّر: ميثم قاضي محسني':'Developer: Meysam Ghazi Mohseni';
   $('#soundOnBtn').classList.toggle('on',soundOn);
