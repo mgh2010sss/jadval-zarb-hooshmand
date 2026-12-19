@@ -942,7 +942,7 @@ function playVoice(kind,fallbackText){
   }catch(e){speak(fallbackText)}
 }
 function sayPraise(){speakEnglishFeedback('Great!')}
-function sayWrong(){speakEnglishFeedback('Try again!')}
+function sayWrong(){speakEnglishFeedback("That's wrong!")}
 function announceMultiplicationQuestion(a,b){
   // فقط خود عبارت ضرب خوانده می‌شود؛ هیچ جملهٔ پرسشی یا توضیح اضافه‌ای پخش نمی‌شود.
   const line=lang==='fa'?`${countLabel(a)} ضربدر ${countLabel(b)}`:lang==='ar'?`${countLabel(a)} ضرب ${countLabel(b)}`:`${a} times ${b}`;
