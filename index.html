@@ -676,18 +676,13 @@ body{padding:0}
       <button class="support-option" id="support100">۲۰۰ هزار تومان</button>
       <button class="support-option" id="support200">۳۰۰ هزار تومان</button>
       <button class="support-option" id="support300">۵۰۰ هزار تومان</button>
-      <button class="support-option custom" id="supportCustom">مبلغ دلخواه</button>
+      <button class="support-option" id="supportCustom">مبلغ دلخواه</button>
     </div>
     <div id="supportCardBox" style="display:none;margin:12px 0 8px;padding:16px 12px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34;text-align:center">
       <div style="font-size:18px;font-weight:800;margin:4px 0">شماره کارت</div>
       <div id="supportCardNumber" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center;font-size:clamp(22px,5.5vw,28px);font-weight:900;letter-spacing:1px;margin:10px 0;white-space:nowrap">6037-9973-7947-0066</div>
       <div id="supportCardOwner" style="font-size:18px;font-weight:900;margin:8px 0 14px">به نام: میثم قاضی محسنی</div>
       <button type="button" id="copySupportCard" style="display:block;width:90%;min-height:72px;margin:0 auto;border:0;border-radius:14px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;font-size:24px;font-weight:900;box-shadow:0 5px 0 #36a979">📋 کپی شماره کارت</button>
-    </div>
-    <div id="customAmountEntry" hidden style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:#f4efff">
-      <label for="customSupportAmount" style="display:block;font-weight:800;margin-bottom:8px">مبلغ دلخواه به تومان</label>
-      <input id="customSupportAmount" type="number" min="1000" step="1000" inputmode="numeric" placeholder="مثلاً ۱۰۰۰۰۰" style="width:100%;padding:12px;border:2px solid #bca9e8;border-radius:10px;font:inherit;text-align:center">
-      <button id="applyCustomSupport" type="button" class="mainbtn practice" style="width:100%;min-height:48px;margin-top:10px;font-size:16px">نمایش شماره کارت</button>
     </div>
     <p id="supportFoot" class="notice center" style="margin:18px 0 4px;line-height:1.9">حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.</p>
   </div>
@@ -2262,18 +2257,10 @@ $('#copySupportCard').onclick=async()=>{
   }
 };
 $('#settingsSupportBtn').onclick=()=>show('support');
-$('#support100').onclick=()=>{ $('#customAmountEntry').style.display='none'; showSupportCard($('#support100')); };
-$('#support200').onclick=()=>{ $('#customAmountEntry').style.display='none'; showSupportCard($('#support200')); };
-$('#support300').onclick=()=>{ $('#customAmountEntry').style.display='none'; showSupportCard($('#support300')); };
-$('#supportCustom').onclick=()=>{ $('#customAmountEntry').style.display='block'; $('#customSupportAmount').focus(); };
-$('#applyCustomSupport').onclick=()=>{
-  const raw=String($('#customSupportAmount').value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,\s]/g,'');
-  const value=Number(raw);
-  if(!Number.isFinite(value)||value<1000){toast(lang==='fa'?'مبلغ را حداقل ۱۰۰۰ تومان وارد کنید.':'Please enter at least 1,000 toman.');return;}
-  const amount=lang==='fa'?value.toLocaleString('fa-IR')+' تومان':value.toLocaleString('en-US')+' toman';
-  $('#customAmountEntry').style.display='none';
-  showSupportCard($('#supportCustom'),amount);
-};
+$('#support100').onclick=()=>showSupportCard($('#support100'));
+$('#support200').onclick=()=>showSupportCard($('#support200'));
+$('#support300').onclick=()=>showSupportCard($('#support300'));
+$('#supportCustom').onclick=()=>showSupportCard($('#supportCustom'));
 
 $('#btnRate').onclick=()=>{
   if(APP_LINKS.rate)window.open(APP_LINKS.rate,'_blank');
