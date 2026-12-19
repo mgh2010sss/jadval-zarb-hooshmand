@@ -258,9 +258,18 @@ html[lang="en"] .question .qm{transform:none}
 .setlist{display:grid;gap:10px;margin-top:14px}
 .setbtn{display:flex;align-items:center;gap:10px;width:100%;padding:14px;border-radius:16px;background:linear-gradient(#fff,#e8f4ee);border:2px solid #fff;box-shadow:0 4px 0 #a6c8b7;font-weight:900;font-size:16px;color:#176a50;text-align:start}
 .setbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a6c8b7}
-.setbtn .ic{font-size:22px}
+.setbtn .ic{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e4f3ff,#c8e5ff);color:#1768a5;box-shadow:inset 0 1px 0 #fff,0 2px 0 #a9cce7}
+.setbtn .ic svg{width:27px;height:27px;display:block}
+#btnRate .ic{background:linear-gradient(145deg,#fff1d8,#ffdda0);color:#a65a08;box-shadow:inset 0 1px 0 #fff,0 2px 0 #e8c17d}
+#btnShare .ic{background:linear-gradient(145deg,#e8f7ed,#c8ecd4);color:#237a46;box-shadow:inset 0 1px 0 #fff,0 2px 0 #a8d7b6}
 .infobox{background:#f3faf6;border-radius:16px;padding:2px 14px;box-shadow:0 3px 0 #c9ded1}
-.infobox summary{cursor:pointer;font-weight:900;color:#176a50;padding:12px 0;list-style:none}
+.infobox summary{display:flex;align-items:center;gap:11px;cursor:pointer;font-weight:900;color:#176a50;padding:12px 0;list-style:none}
+.infobox summary .setting-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e4f3ff,#c8e5ff);color:#1768a5;box-shadow:inset 0 1px 0 #fff,0 2px 0 #a9cce7}
+.infobox summary .setting-icon svg{width:29px;height:29px;display:block}
+.infobox summary .setting-icon.about-icon{background:linear-gradient(145deg,#fff1d8,#ffdda0);color:#a65a08;box-shadow:inset 0 1px 0 #fff,0 2px 0 #e8c17d}
+.infobox summary .setting-icon.privacy-icon{background:linear-gradient(145deg,#eee8ff,#d8ccff);color:#6545a8;box-shadow:inset 0 1px 0 #fff,0 2px 0 #b9a8e8}
+#btnContact .ic{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e1f8eb,#bcebd0);color:#16834e;box-shadow:inset 0 1px 0 #fff,0 2px 0 #9bd6b4}
+#btnContact .ic svg{width:27px;height:27px;display:block}
 .infobox summary::-webkit-details-marker{display:none}
 .infobox p{margin:0;font-size:clamp(17px,4.2vw,19px);line-height:1.85;color:#244f42}.infobox p strong{font-weight:950;color:#125b40}.infobox p .info-heading{font-weight:950;color:#125b40}
 .infobox[open] summary{padding:12px 0;text-align:start}
@@ -406,7 +415,7 @@ body{padding:0}
 #app{padding-top:calc(14px + 26.5px) !important}
 #app.on-home{padding-top:calc(8px + 26.5px) !important}
 @media(max-height:600px){#app{padding-top:calc(7px + 26.5px) !important}}
-.exit-modal{position:fixed;inset:0;z-index:2000;background:#10251dcc;display:flex;align-items:center;justify-content:center;padding:18px}.exit-modal[hidden]{display:none}.exit-rate-card{width:min(100%,440px);background:#fff;border:3px solid #fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 14px 40px #0005;color:#183b35}.exit-rate-icon{font-size:38px}.exit-rate-card h2{font-size:clamp(21px,5vw,25px);margin:7px 0 10px;color:#176a50}.exit-rate-card p{font-size:16px;line-height:1.8;margin:0 0 14px}.exit-stars{display:flex;justify-content:center;gap:8px;direction:ltr;margin:12px 0 20px;padding:10px 7px;border-radius:18px;background:linear-gradient(145deg,#fff,#d9f1ff);box-shadow:inset 0 0 0 2px #b9dced}.exit-stars button{position:relative;flex:1 1 0;max-width:70px;min-width:0;height:72px;padding:0;background:linear-gradient(145deg,#fff,#d9f1ff);color:#9ab7c8;border:2px solid #8ebbd2;border-radius:16px;font-size:52px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 #80afc8}.exit-stars button small{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-size:16px;font-weight:1000;color:#174e68;text-shadow:0 1px 2px #fff;line-height:1}.exit-stars button.selected{background:linear-gradient(#fff3c4,#ffe07a);color:#e3a400;border-color:#efc94e;box-shadow:0 4px 0 #d9a92e}.exit-stars button.selected small{color:#704800}.exit-rate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}#exitRateSubmit{grid-column:1/-1}.exit-rate-actions button{min-height:54px;border-radius:14px;font-size:16px;font-weight:900;padding:8px}#exitRateSubmit{background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}#exitRateReturn{background:linear-gradient(#bceaff,#65c8f2);color:#075275;box-shadow:0 4px 0 #369bc8}#exitRateCancel{background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 4px 0 #a83b37}
+.exit-modal{position:fixed;inset:0;z-index:2000;background:#10251dcc;display:flex;align-items:center;justify-content:center;padding:18px}.exit-modal[hidden]{display:none}.exit-rate-card{width:min(100%,440px);background:#fff;border:3px solid #fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 14px 40px #0005;color:#183b35}.exit-rate-icon{font-size:38px}.exit-rate-card h2{font-size:clamp(21px,5vw,25px);margin:7px 0 10px;color:#176a50}.exit-rate-card p{font-size:16px;line-height:1.8;margin:0 0 14px}.exit-stars{display:flex;justify-content:center;gap:8px;direction:ltr;margin:12px 0 20px;padding:10px 7px;border-radius:18px;background:linear-gradient(145deg,#fff,#d9f1ff);box-shadow:inset 0 0 0 2px #b9dced}.exit-stars button{position:relative;flex:1 1 0;max-width:76px;min-width:0;height:78px;padding:0;background:linear-gradient(145deg,#fff4bd,#ffd75e);color:#e2a400;border:2px solid #e8bd43;border-radius:18px;font-size:62px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 #c9972e;text-shadow:0 1px 0 #fff}.exit-stars button small{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:17px;font-weight:1000;color:#174e68;text-shadow:none;line-height:1;box-shadow:0 1px 3px #8b6a2a55}.exit-stars button.selected{background:linear-gradient(#fff3c4,#ffe07a);color:#e3a400;border-color:#efc94e;box-shadow:0 4px 0 #d9a92e}.exit-stars button.selected small{color:#704800;background:#fff}.exit-rate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}#exitRateSubmit{grid-column:1/-1}.exit-rate-actions button{min-height:54px;border-radius:14px;font-size:16px;font-weight:900;padding:8px}#exitRateSubmit{background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}#exitRateReturn{background:linear-gradient(#bceaff,#65c8f2);color:#075275;box-shadow:0 4px 0 #369bc8}#exitRateCancel{background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 4px 0 #a83b37}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -724,9 +733,9 @@ body{padding:0}
     </div>
     <div class="setlist">
       <details class="infobox"><summary id="helpSum"></summary><p id="helpText"></p></details>
-      <button class="setbtn" id="btnRate"><span class="ic">⭐</span><span id="rateTxt"></span></button>
-      <button class="setbtn" id="btnShare"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></span><span id="shareTxt"></span></button>
-      <button class="setbtn" id="btnContact"><span class="ic">✉️</span><span id="contactTxt"></span></button>
+      <button class="setbtn" id="btnRate"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.75 5.57 6.15.9-4.45 4.34 1.05 6.13L12 16.85l-5.5 2.89 1.05-6.13L3.1 9.27l6.15-.9L12 2.8Z"/></svg></span><span id="rateTxt"></span></button>
+      <button class="setbtn" id="btnShare"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="m8.5 10.7 6.9-4.1M8.5 13.3l6.9 4.1"/></svg></span><span id="shareTxt"></span></button>
+      <button class="setbtn" id="btnContact"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="m5 7 7 5 7-5"/></svg></span><span id="contactTxt"></span></button>
       <details class="infobox"><summary id="aboutSum"></summary><p id="aboutText"></p></details>
       <details class="infobox"><summary id="privacySum"></summary><p id="privacyText"></p></details>
     </div>
@@ -736,7 +745,7 @@ body{padding:0}
   </div>
 </section>
 <div id="exitRateModal" class="exit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="exitRateTitle"><div class="exit-rate-card"><div class="exit-rate-icon">⭐</div><h2 id="exitRateTitle">نظرت به ما کمک می‌کند بهتر شویم!</h2><p id="exitRateText">اگر این برنامه برایت مفید بوده، با دادن امتیاز به ما کمک کن تا با انگیزه بیشتر آن را بهبود ببخشیم.</p><div class="exit-stars" id="exitStars" role="group"><button type="button" data-rating="1">★<small>۱</small></button><button type="button" data-rating="2">★<small>۲</small></button><button type="button" data-rating="3">★<small>۳</small></button><button type="button" data-rating="4">★<small>۴</small></button><button type="button" data-rating="5">★<small>۵</small></button></div><div class="exit-rate-actions"><button type="button" id="exitRateSubmit">ثبت امتیاز</button><button type="button" id="exitRateReturn">بازگشت به برنامه</button><button type="button" id="exitRateCancel">لغو</button></div></div></div>
-</main><script src="native-tts.js"></script>
+</main>
 <script>
 const $=s=>document.querySelector(s);
 let lang='fa', teacher='girl', table=2, step=0;
@@ -788,8 +797,7 @@ let memoryGameId=0;
 const WHICH_ROUNDS=10;
 let whichRound=0;
 let whichWrongCount=0;
-let whichLocked=false;
-let whichOptions=[];
+let whichLocked=false;let whichOptions=[];
 
 const TF_ROUNDS=10;
 let tfQueue=[],tfRound=0,tfWrong=0,tfLocked=false,tfIsTrue=true,tfCorrectStreak=0,tfWrongStreak=0;
@@ -920,33 +928,11 @@ function arabicWordsToNumber(text){
 }
 
 /* ترتیب اولویت: رقم‌ها، سپس عددهای نوشتاری در زبان انتخاب‌شده */
-/* ============ صدای ضبط‌شدهٔ معلم‌ها (از ویدیوی کارتونی) ============ */
-const VOICE_DATA={
-  girl:{praise:'data:audio/mpeg;base64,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2c4HMynMqlESlQegoXapVchn5+d//Ehb//8VBZ2VVn/WjjD/82DEfx86/s5Gy0reDBAoGMZoRCFV2OBtTgDJ7e3ZUhgYRwAhAULrb/yDIob5YuDcJBOTG3/oKO4jIeb1//XaC4gA6YeYDaN9X8DUNcEEOUrC9jFEeE2Oaej9OPHisgubI/gvYCqjuWsUpZgiS0o3tTapYCqfW+Mf4pf3lxaDMITRc+HxtP//0VSBABk3gCMd8WLh66G2dK5MoC3/82LEkR96JsImyh7WFMRCULkzvV8+ZbjdaBVK2JP8+tJaxvHS0EAYZQgpRSgMQvtRQ1qqoONNvWc6bnzCcqhZFEojdboR1o3CRVjAUp4oxtcmGOzq4xFWrX7kyzNrI/VT+DqJmez3+eubYr7V15LT7cGHnWa68dkqgIB1ZywebvxB911luBRIQFIVgtBTXbvyyjlohAuD44upsyyS//NixKMfiiLC8sDfDQWKJqJ4ummtY/l+rWP+h0qrqlcOY46hBlSWEcKuCPF2RYDCKcc4NJ2EQliZFYpT3J+TpOm2oS8l0Ls5ZV073Vs2t9yWtbdv/becfNdPs6r/7Wpim651vzgFwAEtEATNS7HhpgDEATQtQ6HxIx6yDrouLczRcP6Uku9q521vW6QmGgswIJYa9TZvI6tBN5Rtv//zYMS0Hyp2rgDCHtn/KiUYjCkRGiOaJvD3Q9MEGmIHDTADQuC5gII/COgbZDPFkaIjkqj8TRdLhHE8k/60dX60PdkkUFLd1HCsidWx01UbBv1qJmQGMByq9SYbZGdyxeDL0MjMtdiKT6O7QUMmjQB7OpwQAEZI7wYAo1Xp9av69PNy5vNlWzO63nvm5n/dmTApVZwio1RXRMCSJv/zYsTGHxp2nYx44RGFpE4CNw/gAsAZQrIkojkQRJgcsiBNEmaE0VUTVKv/qT//ZS02romqD1ImJeNgaI+tmahhbOLViUcSdBLxQk+Joaj6IKKBNB7vFBRa1YFej33qbKOOm/FPLdzCewABRj4/jyqUQxq51vryOxv49v1yhOYLEzbriNa9b0hRoMCNvO/Wr2Inn7KwwRuklGESsA7/82LE2R/aboRWwaK8RyAERCVQA+haxSQF4Lo3VmCyqZMn0QZTpUvzLmL4U73VsbXXLb/wwEcqGKjmMokRViKWTEFNRTMuMTAwVVVVVVVVVVVV395TG4LnDOgUicQgGNNNciRRW0FJQnLTY4Bpa4TQLDmLQbJ1rgjAWDsYiEfiSXj9TWvunSdSu+c1BQCEPDUj7DC0tqTGuvDWGpqC//NixOkjAl5EAMvE/DOs8C1fa+VI277R6dWP/ls76SSSxVNbnnQ6HW//9/49TEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zYMTbGrFWBATDBpRVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ=='}
-};
-const voiceAudio=new Audio();
-let voiceGeneration=0;
-function stopVoice(stopNative=true){
-  voiceGeneration++;
-  try{voiceAudio.pause();voiceAudio.currentTime=0}catch(e){}
-  // فقط هنگام خاموش‌کردن صدا، موتور بومی متوقف می‌شود؛ هنگام گفتن جملهٔ بعدی
-  // خود موتور با queueStrategy=0 جملهٔ قبلی را بدون مکث جایگزین می‌کند.
-  if(stopNative){
-    try{if(window.NativeTTS && window.Capacitor?.isNativePlatform?.())window.NativeTTS.stop().catch(()=>{});}catch(e){}
-  }
-}
-function playVoice(kind,fallbackText){
-  if(!soundOn)return;
-  const requestGeneration=voiceGeneration;
-  const src=lang==='en'?VOICE_DATA.girl[kind]:null;
-  if(!src){speak(fallbackText);return}
-  try{
-    if('speechSynthesis'in window)speechSynthesis.cancel();
-    voiceAudio.src=src;
-    const pr=voiceAudio.play();
-    if(pr&&pr.catch)pr.catch(()=>{if(requestGeneration===voiceGeneration)speak(fallbackText)});
-  }catch(e){speak(fallbackText)}
-}
+/* ============ گویندگی حذف شده است ============ */
+function stopVoice(){}
+function speak(){return false}
+function playVoice(){}
+
 let feedbackAudioContext=null;
 let feedbackMaster=null;
 function playFeedbackEffect(correct){
@@ -1016,87 +1002,7 @@ function playFeedbackEffect(correct){
 }
 function sayPraise(){playFeedbackEffect(true)}
 function sayWrong(){playFeedbackEffect(false)}
-function announceMultiplicationQuestion(a,b){
-  // گفتار سؤال فقط در نسخهٔ انگلیسی فعال است.
-  if(lang!=='en'||!soundOn)return;
-  speak(`${a} times ${b}`);
-}
-
-/* ============ صداگذاری چندزبانه ============ */
-let voiceCache=[];
-function refreshVoices(){
-  if(!('speechSynthesis'in window))return [];
-  try{voiceCache=speechSynthesis.getVoices()||[]}catch(e){voiceCache=[]}
-  return voiceCache;
-}
-if('speechSynthesis'in window){
-  refreshVoices();
-  // در بعضی گوشی‌ها فهرست صداها کمی بعد از بازشدن برنامه آماده می‌شود.
-  speechSynthesis.onvoiceschanged=()=>{refreshVoices()};
-}
-let nativeVoiceListPromise=null;
-let nativeVoicesCache=[];
-function preloadNativeVoices(){
-  if(!window.NativeTTS||!window.Capacitor?.isNativePlatform?.())return;
-  if(!nativeVoiceListPromise){
-    nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
-      nativeVoicesCache=r?.voices||[];
-      // موتور گفتار اندروید را در پس‌زمینه گرم می‌کنیم تا سؤال اول منتظر راه‌اندازی TTS نماند.
-      try{const warm=window.NativeTTS.speak({text:' ',lang:'en-US',rate:1.04,pitch:1.10,volume:0,queueStrategy:0});if(warm&&warm.catch)warm.catch(()=>{});}catch(e){}
-      return nativeVoicesCache;
-    }).catch(()=>[]);
-  }
-}
-function speakWithNativeTTS(text){
-  const tts=window.NativeTTS;
-  const locale='en-US';
-  const matches=nativeVoicesCache.map((v,i)=>({v,i})).filter(x=>(x.v.lang||'').toLowerCase().startsWith('en'));
-  const fem=v=>/female|woman|girl|zira|sara|samantha|susan|hazel|aria|jenny|dilara|parisa|layla|laila|fatima|maryam|noura|reem/i.test((v.name||'')+' '+(v.voiceURI||''));
-  const masc=v=>/male|man|boy|david|mark|guy|daniel|alex|farid|babak|abdullah|hamed|omar|rami/i.test((v.name||'')+' '+(v.voiceURI||''));
-  const preferred=matches.find(x=>fem(x.v))||matches.find(x=>!masc(x.v));
-  // Flush (0) replaces any previous utterance instead of waiting in a queue.
-  return tts.speak({text:String(text),lang:locale,rate:1.04,pitch:1.10,volume:1,queueStrategy:0,...(preferred?{voice:preferred.i}:{})});
-}
-function speakNativeOrFallback(text,requestGeneration){
-  try{
-    const result=speakWithNativeTTS(text);
-    if(result&&typeof result.then==='function')result.then(()=>{if(requestGeneration!==voiceGeneration){try{window.NativeTTS?.stop?.().catch(()=>{})}catch(e){}}}).catch(()=>{if(requestGeneration===voiceGeneration)speakInBrowser(text)});
-    return true;
-  }catch(e){return requestGeneration===voiceGeneration?speakInBrowser(text):false}
-}
-function speak(text){
-  stopVoice(false);
-  const requestGeneration=voiceGeneration;
-  if(!soundOn||!text)return;
-  // فقط رابط انگلیسی صدای گفتاری دارد؛ رابط فارسی بی‌صدا می‌ماند.
-  if(lang!=='en')return false;
-  // در APK گفتار بدون انتظار برای دریافت فهرست صداها آغاز می‌شود.
-  if(window.NativeTTS && window.Capacitor?.isNativePlatform?.())return speakNativeOrFallback(text,requestGeneration);
-  speakInBrowser(text);
-}
-function speakInBrowser(text){
-  if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined')return false;
-  try{
-    speechSynthesis.cancel();
-    const voices=refreshVoices();
-    const locale='en-US';
-    const prefix='en';
-    const candidates=voices.filter(v=>{
-      const code=(v.lang||'').toLowerCase().replace(/_/g,'-');
-      return code===locale.toLowerCase() || code.startsWith(prefix+'-');
-    });
-    // If the voice list is not ready yet, use the device default voice immediately.
-    const fem=v=>/female|woman|girl|zira|sara|samantha|susan|hazel|aria|jenny|dilara|parisa|layla|laila|fatima|maryam|noura|reem|google.*female|microsoft.*(zira|aria)|natural.*female/i.test((v.name||'')+' '+(v.voiceURI||''));
-    const masc=v=>/male|man|boy|david|mark|guy|daniel|alex|farid|babak|abdullah|hamed|omar|rami|google.*male|microsoft.*(david|guy)|natural.*male/i.test((v.name||'')+' '+(v.voiceURI||''));
-    const exact=candidates.filter(v=>(v.lang||'').toLowerCase().replace(/_/g,'-')===locale.toLowerCase());
-    const pool=exact.length?exact:candidates;
-    const preferred=pool.find(fem)||pool.find(v=>!masc(v))||voices.find(v=>(v.lang||'').toLowerCase().startsWith('en'))||null;
-    const u=new SpeechSynthesisUtterance(String(text));
-    if(preferred)u.voice=preferred;u.lang=locale;
-    u.rate=.97;u.pitch=1.10;u.volume=1;
-    u.onerror=()=>{};speechSynthesis.speak(u);return true;
-  }catch(e){return false}
-}
+function announceMultiplicationQuestion(){return false}
 
 /* ============ ناوبری ============ */
 const backMap={
@@ -1119,7 +1025,6 @@ function startMemoryTimer(){
 function show(id){
   // خروج از هر بخش، صدای جاری و هر گفتارِ منتظر را لغو می‌کند.
   stopVoice(true);
-  try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}
   const prev=document.querySelector('.screen.active');
   if(prev&&prev.id==='settings'&&id!=='settings')document.querySelectorAll('#settings details').forEach(d=>d.open=false);
   if(prev&&prev.id==='support'&&id!=='support')resetSupportDetails();
@@ -1691,8 +1596,7 @@ function tfApplyLang(){
   $('#tfLabel').textContent=fa?'✅ صحیح یا غلط؟':ar?'✅ صحيح أم خطأ؟':'✅ True or False?';
   $('#tfInstruction').textContent=fa?'این معادله درست است یا غلط؟':ar?'هل هذه المعادلة صحيحة أم خاطئة؟':'Is this equation true or false?';
   $('#tfTrue').innerHTML=`✔<small>${fa?'صحیح':ar?'صحيح':'True'}</small>`;
-  $('#tfFalse').innerHTML=`✖<small>${fa?'غلط':ar?'خطأ':'False'}</small>`;
-  $('#tfDoneTitle').textContent=fa?'آفرین! 🎉':ar?'أحسنت! 🎉':'Well done! 🎉';
+  $('#tfFalse').innerHTML=`✖<small>${fa?'غلط':ar?'خطأ':'False'}</small>`;  $('#tfDoneTitle').textContent=fa?'آفرین! 🎉':ar?'أحسنت! 🎉':'Well done! 🎉';
   $('#tfAgain').textContent=fa?'🔁 دوباره بازی کن':ar?'🔁 العب مرة أخرى':'🔁 Play again';
   $('#tfBack').textContent=fa?'🎮 بازگشت به بازی‌ها':ar?'🎮 العودة إلى الألعاب':'🎮 Back to Games';
   if(tfRound>0)updateTFMeter();
@@ -2278,7 +2182,7 @@ const SET_TXT={
   fa:{
     sound:'صدای برنامه',on:'روشن',off:'خاموش',
     rate:'به ما امتیاز بدهید',share:'معرفی به دوستان',contact:'ارتباط با ما',
-    aboutSum:'ℹ️ دربارهٔ ما',helpSum:'❓ راهنما',privacySum:'🔒 حریم خصوصی',
+    aboutSum:'دربارهٔ ما',helpSum:'راهنما',privacySum:'حریم خصوصی',
     about:"با سلام و احترام؛\n\nخوشحالیم که با اپلیکیشن «جدول ضرب هوشمند»، قدمی هرچند کوچک اما مؤثر در مسیر آموزش شیرین‌تر و آسان‌تر ریاضیات به کودکان برداشته‌ایم.\nما باور داریم یادگیری جدول ضرب نباید صرفاً به حفظ کردن اعداد و تکرار پاسخ‌ها محدود شود. کودک زمانی بهتر یاد می‌گیرد که بتواند مفاهیم را ببیند، درک کند، تجربه کند و با علاقه به سراغ حل مسئله برود. به همین دلیل، «جدول ضرب هوشمند» با رویکردی متفاوت طراحی شده است تا یادگیری را از یک تکلیف تکراری به تجربه‌ای جذاب، پویا و لذت‌بخش تبدیل کند.\nچرا جدول ضرب هوشمند؟ یادگیری جدول ضرب یکی از پایه‌های مهم در آموزش ریاضیات است و تسلط بر آن می‌تواند مسیر یادگیری مفاهیم بعدی را برای دانش‌آموز هموارتر کند. با این حال، حفظ کردن جدول ضرب برای بسیاری از کودکان ممکن است دشوار و خسته‌کننده باشد.\nما در طراحی این برنامه تلاش کرده‌ایم با بهره‌گیری از روش‌های متنوع آموزشی، تمرینی و بازی‌محور، این مسیر را ساده‌تر کنیم؛ به‌گونه‌ای که کودک علاوه بر به‌خاطر سپردن پاسخ‌ها، ارتباط میان اعداد و مفهوم ضرب را نیز بهتر درک کند.\nساختار و امکانات اپلیکیشن؛ «جدول ضرب هوشمند» مجموعه‌ای از ابزارهای آموزشی و تمرینی را در اختیار دانش‌آموزان قرار می‌دهد تا هر کودک متناسب با نیاز و سرعت یادگیری خود پیشرفت کند.\nهدف ما؛ هدف ما تنها آموزش پاسخ‌های جدول ضرب نیست؛ بلکه می‌خواهیم به کودکان کمک کنیم تا با درک بهتر مفاهیم، تمرین هدفمند و تجربه موفقیت‌های کوچک، اعتمادبه‌نفس بیشتری در یادگیری ریاضیات پیدا کنند. ما معتقدیم هر کودک روش و سرعت یادگیری مخصوص به خود را دارد. بنابراین تلاش کرده‌ایم در «جدول ضرب هوشمند»، فرصت یادگیری، تمرین و تکرار در فضایی بدون فشار و همراه با تشویق فراهم شود.\nسخن پایانی؛ امیدواریم «جدول ضرب هوشمند» بتواند همراهی مفید برای دانش‌آموزان، والدین و آموزگاران باشد و سهمی در آسان‌تر شدن مسیر آموزش و یادگیری داشته باشد.\nاز شما دعوت می‌کنیم دیدگاه‌های خود را با ما در میان بگذارید. نظرات شما به ما کمک می‌کند تا در مسیر بهبود و توسعه این برنامه، گام‌های مؤثرتری برداریم.\nبا احترام، تیم توسعه اپلیکیشن جدول ضرب هوشمند",
      help:"دانش‌آموز عزیز، اگر می‌خواهی جدول ضرب را خوب یاد بگیری، بهتر است مراحل زیر را به ترتیب انجام بدهی.\n\nاول آموزش: ابتدا جدول‌های ضرب را با دقت مشاهده کن و روش یادگیری آن‌ها را خوب به خاطر بسپار.\n\nدوم تمرین: سپس تمرین‌ها را کامل انجام بده تا آموخته‌هایت را مرور و تقویت کنی.\n\nسوم بازی و آزمون: در پایان، با انجام بازی‌ها و آزمون‌ها، میزان یادگیری و تسلط خودت را بسنج و تلاش کن اشتباهاتت را برطرف کنی.",
      privacy:'برنامه حساب کاربری ندارد و اطلاعات شخصی تو را نمی‌گیرد. فقط زبان، شخصیت معلم و روشن یا خاموش بودن صدا روی همین دستگاه ذخیره می‌شود. این متن خلاصه است و برای انتشار در مارکت‌ها باید متن رسمی حریم خصوصی هم نوشته شود.',
@@ -2294,7 +2198,7 @@ const SET_TXT={
     sound:'App sound',on:'On',off:'Off',
     rate:'Rate us',share:'Share with friends',contact:'Contact us',
     rateNudge:'Enjoying the app? We’d be happy if you rated it.',rateNudgeBtn:'Rate app',
-    aboutSum:'ℹ️ About us',helpSum:'❓ Help',privacySum:'🔒 Privacy',
+    aboutSum:'About us',helpSum:'Help',privacySum:'Privacy',
     about:"Hello and welcome,\n\nSmart support on the learning journey\n\nWe are delighted to present “Smart Multiplication Table”, an app designed to make learning mathematics easier, more engaging and more enjoyable for children.\n\nWe believe learning multiplication should be more than memorizing numbers and repeating answers. Children learn better when they can see, understand and experience concepts, and approach problem-solving with interest. That is why Smart Multiplication Table turns repetitive practice into a more engaging and interactive learning experience.\n\nWhy Smart Multiplication Table?\n\nMultiplication is an important foundation for learning mathematics. Becoming confident with multiplication tables can make later mathematical concepts easier to understand. However, memorizing the tables can be difficult and tiring for many children.\n\nWe have designed this app around varied teaching, practice and game-based activities. Our aim is to help children remember the answers while also understanding the relationship between numbers and the concept of multiplication.\n\nApp structure and features\n\nSmart Multiplication Table offers a collection of learning and practice tools, allowing each student to progress at their own pace. Key features include:\n\n◈ Visual and conceptual learning: Multiplication is shown through groups of objects and varied pictures, helping children understand multiplication and its connection to repeated addition.\n\n◈ Practice: Activities similar to the learning section, with grouping and visual displays, help reinforce knowledge and build confidence.\n\n◈ Learning through games: Educational games and challenges make practice more motivating and enjoyable.\n\n◈ Quizzes and assessment: Different question formats, including multiple-choice and written answers, help assess learning.\n\n◈ Different difficulty levels: Easy, medium and hard levels allow practice and quizzes to match each student's readiness.\n\n◈ Audio guidance and feedback: Spoken guidance and encouraging feedback help support children as they learn.\n\n◈ A simple, child-friendly environment: A colorful, clear interface is designed to provide children with a comfortable and pleasant experience.\n\nOur goal\n\nOur goal is not simply to teach the answers to multiplication tables. We want to help children understand concepts, practice purposefully and gain confidence through small learning successes.\n\nWe believe every child has their own learning style and pace. Smart Multiplication Table therefore aims to provide opportunities to learn, practice and repeat in a supportive environment without pressure.\n\nIn closing\n\nWe hope Smart Multiplication Table will be a useful companion for students, parents and teachers, and will help make the learning journey easier.\n\nWe welcome your feedback, suggestions and constructive criticism. Your comments help us improve and develop the app.\n\nWith respect,\nThe Smart Multiplication Table design and development team",
     help:"Dear student, if you want to learn the multiplication tables well, it is best to follow these steps in order:\n\nLearn: First, study the multiplication tables carefully and remember how they work.\n\nPractice: Then complete the exercises to review and strengthen what you have learned.\n\nGames and quizzes: Finally, use the games and quizzes to check your learning and see how well you know the tables. Try to correct any mistakes you make.",
     privacy:'The app has no accounts and does not collect personal information. Only your language, teacher and sound on/off choice are saved on this device. This is a short summary; an official privacy policy is also needed before publishing in app stores.',
@@ -2309,7 +2213,7 @@ const SET_TXT={
   ,ar:{
     sound:'صوت التطبيق',on:'تشغيل',off:'إيقاف',
     rate:'قيّم التطبيق',share:'شارك مع الأصدقاء',contact:'اتصل بنا / أرسل اقتراحاً',
-    aboutSum:'ℹ️ من نحن',helpSum:'❓ المساعدة',privacySum:'🔒 الخصوصية',
+    aboutSum:'من نحن',helpSum:'❓ المساعدة',privacySum:'الخصوصية',
     about:'«جدول الضرب الذكي» يساعد الأطفال على تعلّم جداول الضرب من ١ إلى ١٠ بالصور والتدريب والألعاب والاختبارات. التطبيق خالٍ من الإعلانات.',
     help:'عزيزي الطالب، ابدأ بقسم التعلّم، ثم أكمل التدريب، وبعد ذلك جرّب الألعاب والاختبارات. لا تقلق من الإجابات الخاطئة؛ فالأخطاء جزء من التعلّم. التدريب القليل كل يوم يساعدك على إتقان جداول الضرب.',
     privacy:'لا يحتاج التطبيق إلى حساب ولا يجمع معلومات شخصية. يتم حفظ اللغة وشخصية المعلّم وإعداد الصوت على هذا الجهاز فقط. عند استخدام الميكروفون قد تتم معالجة الصوت بواسطة خدمة التعرّف على الكلام في المتصفح أو الجهاز.',
@@ -2349,11 +2253,11 @@ function applySettingsLang(){
   $('#rateTxt').textContent=t.rate;
   $('#shareTxt').textContent=t.share;
   $('#contactTxt').textContent=t.contact;
-  $('#aboutSum').textContent=t.aboutSum;$('#aboutText').innerHTML=renderInfoText(t.about,'about');
-  $('#helpSum').textContent=t.helpSum;$('#helpText').innerHTML=renderInfoText(t.help,'help');
+  $('#aboutSum').innerHTML='<span class="setting-icon about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5c3.2-.9 6.1-.4 8.5 1.4v12c-2.4-1.8-5.3-2.3-8.5-1.4z"/><path d="M20.5 5.5c-3.2-.9-6.1-.4-8.5 1.4v12c2.4-1.8 5.3-2.3 8.5-1.4z"/><path d="M7 9h2.5M7 12h2.5M14.5 9H17M14.5 12H17"/></svg></span><span>'+t.aboutSum+'</span>';$('#aboutText').innerHTML=renderInfoText(t.about,'about');
+  $('#helpSum').innerHTML='<span class="setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1-2 1.3-2 3"/><path d="M12 17.5h.01"/></svg></span><span>'+t.helpSum+'</span>';$('#helpText').innerHTML=renderInfoText(t.help,'help');
   // متن‌های توضیحی در هر زبان با جهت نوشتار درست و تراز دوطرفه نمایش داده شوند.
   ['aboutText','helpText','privacyText'].forEach(id=>{const el=$('#'+id);if(el){el.style.direction=lang==='en'?'ltr':'rtl';el.style.textAlign='justify';}});
-  $('#privacySum').textContent=t.privacySum;$('#privacyText').textContent=t.privacy;
+  $('#privacySum').innerHTML='<span class="setting-icon privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5.2c0 4.5-2.9 7.7-7 9.8-4.1-2.1-7-5.3-7-9.8V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><span>'+t.privacySum+'</span>';$('#privacyText').textContent=t.privacy;
   const ver=APP_VERSION;
   $('#versionTxt').textContent=t.version+ver;
   $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی':lang==='ar'?'المطوّر: ميثم قاضي محسني':'Developer: Meysam Ghazi Mohseni';
@@ -2362,7 +2266,7 @@ function applySettingsLang(){
 }
 function setSound(on){
   soundOn=on;
-  if(!on){stopVoice();try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}}
+  if(!on){stopVoice();}
   saveSettings();applySettingsLang();
   toast(SET_TXT[lang][on?'soundOnMsg':'soundOffMsg']);
   // روشن کردن صدا نباید پیام تشویقی پخش کند؛ واکنش صوتی فقط برای پاسخ‌هاست.
@@ -2460,8 +2364,8 @@ setLang(lang);
 
 $('#faBtn').onclick=()=>{setLang('fa');saveSettings();};
 $('#enBtn').onclick=()=>{setLang('en');saveSettings();};
-$('#girlBtn').onclick=()=>{teacher='girl';try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}refreshVoices();applyTeacherUI();saveSettings();};
-$('#boyBtn').onclick=()=>{teacher='boy';try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}refreshVoices();applyTeacherUI();saveSettings();};
+$('#girlBtn').onclick=()=>{teacher='girl';applyTeacherUI();saveSettings();};
+$('#boyBtn').onclick=()=>{teacher='boy';applyTeacherUI();saveSettings();};
 function initNativeStatusBar(){
   try{
     if(window.Capacitor?.isNativePlatform?.() && window.StatusBar){
@@ -2477,7 +2381,7 @@ function hideStartupSplash(){
 }
 initNativeStatusBar();
 // فهرست صداها در پس‌زمینه از ابتدای اجرای APK آماده می‌شود تا پاسخ صوتی منتظر نماند.
-preloadNativeVoices();
+
 if(document.readyState==='complete')hideStartupSplash();
 else window.addEventListener('load',hideStartupSplash,{once:true});
 </script></body></html>
