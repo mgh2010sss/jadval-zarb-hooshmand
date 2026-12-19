@@ -43,6 +43,10 @@
 .quiz{background:linear-gradient(#9fe3ff,#54b6ed)}
 .settings-btn{background:linear-gradient(#e0c3fc,#8ec5fc);color:#334155;box-shadow:0 7px 0 #b39ddb,0 12px 18px #a0aec0}
 .support-option{width:100%;min-height:64px;border:3px solid #fff;border-radius:17px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;font-size:clamp(19px,5vw,23px);font-weight:900;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55;display:flex;align-items:center;justify-content:center}
+#support .support-option:nth-child(1){background:linear-gradient(145deg,#ffe39a,#ffb347);color:#704000;box-shadow:0 5px 0 #d58a27,0 8px 13px #789d8a55}
+#support .support-option:nth-child(2){background:linear-gradient(145deg,#b8e4ff,#63b7f2);color:#104b78;box-shadow:0 5px 0 #398cc9,0 8px 13px #789d8a55}
+#support .support-option:nth-child(3){background:linear-gradient(145deg,#e1d4ff,#ad91ec);color:#493078;box-shadow:0 5px 0 #8062c0,0 8px 13px #789d8a55}
+#support .support-option:nth-child(4){background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55}
 .support-option:active{transform:translateY(4px);box-shadow:0 1px 0 #36a979}
 .support-option.custom{background:linear-gradient(145deg,#e1d4ff,#a98bea);color:#493078;box-shadow:0 5px 0 #8062c0,0 8px 13px #789d8a55}
 .games-btn{background:linear-gradient(145deg,#ffb8a8,#ff6b5a);color:#173c35;box-shadow:0 7px 0 #c94a3a,0 12px 18px #9cbeb0}
@@ -2042,10 +2046,8 @@ function setLang(v){
   $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان' :'300,000 toman';
   $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان' :'500,000 toman';
   $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Other Amount';
-  $('#supportCardHeading').textContent=v==='fa'?'واریز از طریق کارت‌به‌کارت':v==='ar'?'التحويل عبر البطاقة':'Bank card transfer';
   $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':v==='ar'?'باسم: ميثم قاضي محسني':'Account holder: Meysam Ghazi Mohseni';
   $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':v==='ar'?'📋 نسخ رقم البطاقة':'📋 Copy card number';
-  $('#supportTransferHint').textContent=v==='fa'?'مبلغ انتخابی را در اپلیکیشن بانک وارد و به این شماره کارت واریز کنید.':v==='ar'?'أدخل المبلغ الذي اخترته في تطبيق البنك وحوّله إلى رقم البطاقة أعلاه.':'Enter your chosen amount in your banking app and transfer it to the card number above.';
   $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':v==='ar'?'الدعم اختياري تماماً ولا تعتمد أي ميزة في التطبيق على الدفع.':'Every contribution makes a difference. Thank you for supporting free education.';
 
   $('#gamesPickTitle').textContent=v==='fa'?'یک بازی انتخاب کن':v==='ar'?'اختر لعبة':'Choose a game';
