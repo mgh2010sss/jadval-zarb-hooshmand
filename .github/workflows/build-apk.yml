@@ -69,6 +69,21 @@ jobs:
           npx cap add android
           npx capacitor-assets generate --android
           npx cap sync android
+          # Android 11+ package visibility: allow the TTS engine service to be discovered.
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text()
+          if "android.intent.action.TTS_SERVICE" not in content:
+              query = """    <queries>
+                  <intent>
+                      <action android:name="android.intent.action.TTS_SERVICE" />
+                  </intent>
+              </queries>
+          """
+              content = content.replace("<application", query + "    <application", 1)
+              manifest.write_text(content)
+          PY
           # Hide only the status bar; keep Android navigation buttons visible.
           cat > android/app/src/main/java/com/mgh2010sss/zarbtasviri/MainActivity.java <<'EOF'
           package com.mgh2010sss.zarbtasviri;
