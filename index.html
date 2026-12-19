@@ -36,7 +36,7 @@
 .menu{display:grid;gap:14px;margin:auto 0}
 #home.screen.active{gap:14px}
 #home .menu{margin:0;gap:14px}
-.mainbtn{min-height:76px;border-radius:22px;color:#173c35;font-weight:900;font-size:25px;box-shadow:0 7px 0 rgba(0,0,0,.15),0 12px 18px #9cbeb0;transition:.12s;border:3px solid #fff;display:flex;align-items:center;justify-content:center;gap:10px}
+.mainbtn{min-height:76px;border-radius:22px;color:#173c35;font-weight:900;font-size:25px;box-shadow:0 7px 0 rgba(0,0,0,.15),0 12px 18px #9cbeb0;transition:.12s;border:3px solid #fff;display:flex;align-items:center;justify-content:center;gap:10px}.mainbtn .menu-icon{width:32px;height:32px;flex:0 0 32px;display:block;filter:drop-shadow(0 1px 0 #ffffffaa)}.mainbtn .menu-icon+span{display:inline-block}
 .mainbtn:active,.choice:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .learn{background:linear-gradient(#ffe47a,#ffbd45)}
 .practice{background:linear-gradient(#a8edcf,#54c995)}
@@ -262,7 +262,7 @@ html[lang="en"] .question .qm{transform:none}
 .infobox{background:#f3faf6;border-radius:16px;padding:2px 14px;box-shadow:0 3px 0 #c9ded1}
 .infobox summary{cursor:pointer;font-weight:900;color:#176a50;padding:12px 0;list-style:none}
 .infobox summary::-webkit-details-marker{display:none}
-.infobox p{margin:0 0 16px;font-size:clamp(17px,4.2vw,19px);line-height:2.05;color:#244f42}.infobox p strong{font-weight:900;color:#125b40}.infobox p .info-heading{display:block;font-weight:900;color:#125b40;margin:13px 0 4px}
+.infobox p{margin:0;font-size:clamp(17px,4.2vw,19px);line-height:2.05;color:#244f42}.infobox p strong{font-weight:950;color:#125b40}.infobox p .info-heading{font-weight:950;color:#125b40}
 #setToast{min-height:24px;text-align:center;font-weight:bold;color:#176a50;margin-top:12px;font-size:14px;line-height:1.6}
 
 /* پیشنهاد امتیازدهی: فقط در صفحه‌های امن و بدون مزاحمت برای سؤال‌ها */
@@ -424,8 +424,8 @@ body{padding:0}
     <button class="mainbtn learn" data-go="learn" id="btnLearn">📚 آموزش</button>
     <button class="mainbtn practice" data-go="practice" id="btnPractice">🌟 تمرین</button>
     <button class="mainbtn games-btn" data-go="gamesPick" id="btnGames">🎮 بازی</button>
-    <button class="mainbtn quiz" data-go="quizPick" id="btnQuiz">🧩 آزمون</button>
-    <button class="mainbtn settings-btn" data-go="settings" id="btnSettings">⚙️ تنظیمات</button>
+    <button class="mainbtn quiz" data-go="quizPick" id="btnQuiz" aria-label="آزمون"><svg class="menu-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="3.5" width="18" height="21" rx="3" fill="#ffffff" stroke="#164d72" stroke-width="2.2"/><path d="M10 10h8M10 15h8M10 20h5" stroke="#164d72" stroke-width="2.2" stroke-linecap="round"/><path d="m8 10 1 1 2-2" stroke="#0a8c62" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>آزمون</span></button>
+    <button class="mainbtn settings-btn" data-go="settings" id="btnSettings" aria-label="تنظیمات"><svg class="menu-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M11.5 3.5h5l.8 3a8 8 0 0 1 1.8 1l2.9-1 2.5 4.3-2.1 2.2a8 8 0 0 1 0 2l2.1 2.2-2.5 4.3-2.9-1a8 8 0 0 1-1.8 1l-.8 3h-5l-.8-3a8 8 0 0 1-1.8-1l-2.9 1-2.5-4.3 2.1-2.2a8 8 0 0 1 0-2l-2.1-2.2L6 6.5l2.9 1a8 8 0 0 1 1.8-1z" fill="#ffffff" stroke="#514477" stroke-width="1.7" stroke-linejoin="round"/><circle cx="14" cy="14" r="3.4" fill="#8a6cc4" stroke="#514477" stroke-width="1.7"/></svg><span>تنظیمات</span></button>
     <button class="mainbtn support-btn" data-go="support" id="btnSupport">💚 حمایت از ما</button>
   </div>
 </section>
@@ -1604,24 +1604,8 @@ function updateTFMeter(){
 }
 $('#btnTFGame').onclick=()=>startTFGame();
 function resetTFStreaks(){tfCorrectStreak=0;tfWrongStreak=0}
-function tfPraiseFeedback(){
-  tfCorrectStreak++;
-  tfWrongStreak=0;
-  const fa=['آفرین!','صد آفرین!','عالیه!'];
-  const en=['Well done!','A hundred times bravo!','Fantastic!'];
-  const ar=['أحسنت!','أحسنت كثيراً!','رائع!'];
-  const words=lang==='fa'?fa:lang==='ar'?ar:en;
-  speak(words[Math.min(tfCorrectStreak-1,2)]);
-}
-function tfWrongFeedback(){
-  tfWrongStreak++;
-  tfCorrectStreak=0;
-  const fa=['اشتباهه!','دقت کن!','ای وای! این یکی رو خراب کردی!'];
-  const en=['That is incorrect.','Pay attention.','Oops! You got that one wrong!'];
-  const ar=['إجابة خاطئة.','انتبه جيداً.','لا بأس، حاول مرة أخرى!'];
-  const words=lang==='fa'?fa:lang==='ar'?ar:en;
-  speak(words[Math.min(tfWrongStreak-1,2)]);
-}
+function tfPraiseFeedback(){tfCorrectStreak++;tfWrongStreak=0;sayPraise();}
+function tfWrongFeedback(){tfWrongStreak++;tfCorrectStreak=0;sayWrong();}
 function startTFGame(){
   tfRound=0;tfWrong=0;tfLocked=false;resetTFStreaks();
   tfQueue=shuffle([...Array(TF_ROUNDS/2).fill(true),...Array(TF_ROUNDS/2).fill(false)]);
@@ -2060,8 +2044,10 @@ function setLang(v){
   $('#btnLearn').textContent=v==='fa'?'📚 آموزش':v==='ar'?'📚 تعلّم':'📚 Learn';
   $('#btnPractice').textContent=v==='fa'?'🌟 تمرین':v==='ar'?'🌟 تدريب':'🌟 Practice';
   $('#btnGames').textContent=v==='fa'?'🎮 بازی':v==='ar'?'🎮 ألعاب':'🎮 Games';
-  $('#btnQuiz').textContent=v==='fa'?'🧩 آزمون':v==='ar'?'🧩 اختبار':'🧩 Quiz';
-  $('#btnSettings').textContent=v==='fa'?'⚙️ تنظیمات':v==='ar'?'⚙️ الإعدادات':'⚙️ Settings';
+  $('#btnQuiz').querySelector('span').textContent=v==='fa'?'آزمون':v==='ar'?'اختبار':'Quiz';
+  $('#btnQuiz').setAttribute('aria-label',v==='fa'?'آزمون':v==='ar'?'اختبار':'Quiz');
+  $('#btnSettings').querySelector('span').textContent=v==='fa'?'تنظیمات':v==='ar'?'الإعدادات':'Settings';
+  $('#btnSettings').setAttribute('aria-label',v==='fa'?'تنظیمات':v==='ar'?'الإعدادات':'Settings');
   $('#btnSupport').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportTitle').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':v==='ar'?'تطبيق جدول الضرب الذكي مجاني وبدون إعلانات. إذا ساعدك التطبيق على التعلّم وترغب في المساهمة في تطويره، يمكنك دعمنا بشكل اختياري تماماً. سيظل استخدام التطبيق مجانياً دائماً.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
@@ -2191,8 +2177,8 @@ const SET_TXT={
     sound:'صدای برنامه',on:'روشن',off:'خاموش',
     rate:'به ما امتیاز بدهید',share:'معرفی به دوستان',contact:'ارتباط با ما',
     aboutSum:'ℹ️ دربارهٔ ما',helpSum:'❓ راهنما',privacySum:'🔒 حریم خصوصی',
-    about:"با سلام و احترام؛\n\nخوشحالیم که با اپلیکیشن «جدول ضرب هوشمند»، قدمی هرچند کوچک اما مؤثر در مسیر آموزش شیرین‌تر و آسان‌تر ریاضیات به کودکان برداشته‌ایم.\nما باور داریم یادگیری جدول ضرب نباید صرفاً به حفظ کردن اعداد و تکرار پاسخ‌ها محدود شود. کودک زمانی بهتر یاد می‌گیرد که بتواند مفاهیم را ببیند، درک کند، تجربه کند و با علاقه به سراغ حل مسئله برود. به همین دلیل، «جدول ضرب هوشمند» با رویکردی متفاوت طراحی شده است تا یادگیری را از یک تکلیف تکراری به تجربه‌ای جذاب، پویا و لذت‌بخش تبدیل کند.\nچرا جدول ضرب هوشمند؟\nیادگیری جدول ضرب یکی از پایه‌های مهم در آموزش ریاضیات است و تسلط بر آن می‌تواند مسیر یادگیری مفاهیم بعدی را برای دانش‌آموز هموارتر کند. با این حال، حفظ کردن جدول ضرب برای بسیاری از کودکان ممکن است دشوار و خسته‌کننده باشد.\nما در طراحی این برنامه تلاش کرده‌ایم با بهره‌گیری از روش‌های متنوع آموزشی، تمرینی و بازی‌محور، این مسیر را ساده‌تر کنیم؛ به‌گونه‌ای که کودک علاوه بر به‌خاطر سپردن پاسخ‌ها، ارتباط میان اعداد و مفهوم ضرب را نیز بهتر درک کند.\nساختار و امکانات اپلیکیشن؛\n«جدول ضرب هوشمند» مجموعه‌ای از ابزارهای آموزشی و تمرینی را در اختیار دانش‌آموزان قرار می‌دهد تا هر کودک متناسب با نیاز و سرعت یادگیری خود پیشرفت کند.\nهدف ما؛ هدف ما تنها آموزش پاسخ‌های جدول ضرب نیست؛ بلکه می‌خواهیم به کودکان کمک کنیم تا با درک بهتر مفاهیم، تمرین هدفمند و تجربه موفقیت‌های کوچک، اعتمادبه‌نفس بیشتری در یادگیری ریاضیات پیدا کنند. ما معتقدیم هر کودک روش و سرعت یادگیری مخصوص به خود را دارد. بنابراین تلاش کرده‌ایم در «جدول ضرب هوشمند»، فرصت یادگیری، تمرین و تکرار در فضایی بدون فشار و همراه با تشویق فراهم شود.\nسخن پایانی؛\nامیدواریم «جدول ضرب هوشمند» بتواند همراهی مفید برای دانش‌آموزان، والدین و آموزگاران باشد و سهمی در آسان‌تر شدن مسیر آموزش و یادگیری داشته باشد.\nاز شما دعوت می‌کنیم دیدگاه‌های خود را با ما در میان بگذارید. نظرات شما به ما کمک می‌کند تا در مسیر بهبود و توسعه این برنامه، گام‌های مؤثرتری برداریم.\nبا احترام، تیم طراحی و توسعه اپلیکیشن جدول ضرب هوشمند",
-     help:"دانش‌آموز عزیز، اگر می‌خواهی جدول ضرب را خوب یاد بگیری، بهتر است مراحل زیر را به‌ترتیب انجام بدهی:\n\nاول آموزش: ابتدا جدول‌های ضرب را با دقت مشاهده کن و روش یادگیری آن‌ها را خوب به خاطر بسپار.\nدوم تمرین: سپس تمرین‌ها را کامل انجام بده تا آموخته‌هایت را مرور و تقویت کنی.\nسوم بازی و آزمون: در پایان، با انجام بازی‌ها و آزمون‌ها، میزان یادگیری و تسلط خودت را بسنج و تلاش کن اشتباهاتت را برطرف کنی.",
+    about:"با سلام و احترام؛\n\nخوشحالیم که با اپلیکیشن «جدول ضرب هوشمند»، قدمی هرچند کوچک اما مؤثر در مسیر آموزش شیرین‌تر و آسان‌تر ریاضیات به کودکان برداشته‌ایم.\nما باور داریم یادگیری جدول ضرب نباید صرفاً به حفظ کردن اعداد و تکرار پاسخ‌ها محدود شود. کودک زمانی بهتر یاد می‌گیرد که بتواند مفاهیم را ببیند، درک کند، تجربه کند و با علاقه به سراغ حل مسئله برود. به همین دلیل، «جدول ضرب هوشمند» با رویکردی متفاوت طراحی شده است تا یادگیری را از یک تکلیف تکراری به تجربه‌ای جذاب، پویا و لذت‌بخش تبدیل کند.\nچرا جدول ضرب هوشمند؟ یادگیری جدول ضرب یکی از پایه‌های مهم در آموزش ریاضیات است و تسلط بر آن می‌تواند مسیر یادگیری مفاهیم بعدی را برای دانش‌آموز هموارتر کند. با این حال، حفظ کردن جدول ضرب برای بسیاری از کودکان ممکن است دشوار و خسته‌کننده باشد.\nما در طراحی این برنامه تلاش کرده‌ایم با بهره‌گیری از روش‌های متنوع آموزشی، تمرینی و بازی‌محور، این مسیر را ساده‌تر کنیم؛ به‌گونه‌ای که کودک علاوه بر به‌خاطر سپردن پاسخ‌ها، ارتباط میان اعداد و مفهوم ضرب را نیز بهتر درک کند.\nساختار و امکانات اپلیکیشن؛ «جدول ضرب هوشمند» مجموعه‌ای از ابزارهای آموزشی و تمرینی را در اختیار دانش‌آموزان قرار می‌دهد تا هر کودک متناسب با نیاز و سرعت یادگیری خود پیشرفت کند.\nهدف ما؛ هدف ما تنها آموزش پاسخ‌های جدول ضرب نیست؛ بلکه می‌خواهیم به کودکان کمک کنیم تا با درک بهتر مفاهیم، تمرین هدفمند و تجربه موفقیت‌های کوچک، اعتمادبه‌نفس بیشتری در یادگیری ریاضیات پیدا کنند. ما معتقدیم هر کودک روش و سرعت یادگیری مخصوص به خود را دارد. بنابراین تلاش کرده‌ایم در «جدول ضرب هوشمند»، فرصت یادگیری، تمرین و تکرار در فضایی بدون فشار و همراه با تشویق فراهم شود.\nسخن پایانی؛ امیدواریم «جدول ضرب هوشمند» بتواند همراهی مفید برای دانش‌آموزان، والدین و آموزگاران باشد و سهمی در آسان‌تر شدن مسیر آموزش و یادگیری داشته باشد.\nاز شما دعوت می‌کنیم دیدگاه‌های خود را با ما در میان بگذارید. نظرات شما به ما کمک می‌کند تا در مسیر بهبود و توسعه این برنامه، گام‌های مؤثرتری برداریم.\nبا احترام، تیم توسعه اپلیکیشن جدول ضرب هوشمند",
+     help:"دانش‌آموز عزیز، اگر می‌خواهی جدول ضرب را خوب یاد بگیری، بهتر است مراحل زیر را به‌ترتیب انجام بدهی:\n\nاول آموزش: ابتدا جدول‌های ضرب را با دقت مشاهده کن و روش یادگیری آن‌ها را خوب به خاطر بسپار.\n\nدوم تمرین: سپس تمرین‌ها را کامل انجام بده تا آموخته‌هایت را مرور و تقویت کنی.\n\nسوم بازی و آزمون: در پایان، با انجام بازی‌ها و آزمون‌ها، میزان یادگیری و تسلط خودت را بسنج و تلاش کن اشتباهاتت را برطرف کنی.",
      privacy:'برنامه حساب کاربری ندارد و اطلاعات شخصی تو را نمی‌گیرد. فقط زبان، شخصیت معلم و روشن یا خاموش بودن صدا روی همین دستگاه ذخیره می‌شود. این متن خلاصه است و برای انتشار در مارکت‌ها باید متن رسمی حریم خصوصی هم نوشته شود.',
     version:'نسخهٔ ',
     rateNo:'امتیازدهی بعد از انتشار برنامه در بازار یا مایکت فعال می‌شود.',
@@ -2240,8 +2226,8 @@ function toast(msg){
 }
 function renderInfoText(value,kind){
   const safe=String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  if(kind==='about')return safe.replace(/(^|\n)(چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'$1<strong class="info-heading">$2</strong>');
-  return safe.replace(/(^|\n)(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'$1<strong>$2</strong>');
+  if(kind==='about')return safe.replace(/(چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'<strong class="info-heading">$1</strong>');
+  return safe.replace(/(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'<strong>$1</strong>');
 }
 function applySettingsLang(){
   $('#exitRateTitle').textContent=lang==='fa'?'نظرت به ما کمک می‌کند بهتر شویم!':'Your feedback helps us improve!';
