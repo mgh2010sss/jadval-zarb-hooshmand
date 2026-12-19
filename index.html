@@ -265,6 +265,12 @@ html[lang="en"] .question .qm{transform:none}
 .infobox p{margin:0 0 12px;font-size:14px;line-height:1.9;color:#2c5b4e}
 #setToast{min-height:24px;text-align:center;font-weight:bold;color:#176a50;margin-top:12px;font-size:14px;line-height:1.6}
 
+/* پیشنهاد امتیازدهی: فقط در صفحه‌های امن و بدون مزاحمت برای سؤال‌ها */
+#rateNudge{position:fixed;z-index:90;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#fffdf0;border:1px solid #e8d98a;border-radius:16px;box-shadow:0 8px 26px #173c2b25;padding:11px 12px;display:flex;align-items:center;gap:9px;color:#36513e;font-size:13px;line-height:1.55}
+#rateNudge[hidden]{display:none}
+#rateNudge .rate-copy{flex:1}
+#rateNudge button{border:0;border-radius:10px;padding:8px 11px;font:inherit;font-weight:700;white-space:nowrap;background:#f2d66d;color:#57420b}
+#rateNudge .rate-close{padding:5px 8px;background:transparent;color:#607064;font-size:18px}
 /* دکمه‌های شمارهٔ ۱ تا ۱۰: کمی باریک‌تر و کوتاه‌تر تا بدون اسکرول دیده شوند */
 .tables{width:calc(100% - 18px);margin:0 auto;gap:9px}
 .tablebtn{aspect-ratio:1.9}
@@ -732,6 +738,7 @@ body{padding:0}
     <p class="notice center" id="versionTxt"></p>
   </div>
 </section>
+<div id="rateNudge" hidden role="status"><span aria-hidden="true">⭐</span><span class="rate-copy" id="rateNudgeText"></span><button id="rateNudgeBtn" type="button"></button><button id="rateNudgeClose" class="rate-close" type="button" aria-label="Close">×</button></div>
 </main><script src="native-tts.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -943,9 +950,9 @@ function playVoice(kind,fallbackText){
 function sayPraise(){speakEnglishFeedback('Great!')}
 function sayWrong(){speakEnglishFeedback("That's wrong!")}
 function announceMultiplicationQuestion(a,b){
-  // فقط خود عبارت ضرب خوانده می‌شود؛ هیچ جملهٔ پرسشی یا توضیح اضافه‌ای پخش نمی‌شود.
-  const line=lang==='fa'?`${countLabel(a)} ضربدر ${countLabel(b)}`:lang==='ar'?`${countLabel(a)} ضرب ${countLabel(b)}`:`${a} times ${b}`;
-  speak(line);
+  // گفتار سؤال فقط در نسخهٔ انگلیسی فعال است.
+  if(lang!=='en'||!soundOn)return;
+  speak(`${a} times ${b}`);
 }
 
 /* ============ صداگذاری چندزبانه ============ */
@@ -989,7 +996,7 @@ function speakNativeOrFallback(text){
   }catch(e){return speakInBrowser(text)}
 }
 function speakEnglishFeedback(text){
-  // بازخورد انگلیسی فقط در زبان انگلیسی پخش شود؛ بخش فارسی و عربی بی‌صدا هستند.
+  // بازخورد صوتی فقط در زبان انگلیسی پخش می‌شود؛ فارسی بی‌صداست.
   if(!soundOn||!text||lang!=='en')return;
   stopVoice(false);
   if(window.NativeTTS && window.Capacitor?.isNativePlatform?.()){
@@ -1001,7 +1008,7 @@ function speakEnglishFeedback(text){
 function speak(text){
   stopVoice(false);
   if(!soundOn||!text)return;
-  // در نسخهٔ فعلی فقط صدای انگلیسی فعال است؛ رابط فارسی بی‌صدا می‌ماند.
+  // فقط رابط انگلیسی صدای گفتاری دارد؛ رابط فارسی بی‌صدا می‌ماند.
   if(lang!=='en')return false;
   // در APK گفتار بدون انتظار برای دریافت فهرست صداها آغاز می‌شود.
   if(window.NativeTTS && window.Capacitor?.isNativePlatform?.())return speakNativeOrFallback(text);
@@ -1049,6 +1056,35 @@ function startMemoryTimer(){
   memoryTimer=setInterval(()=>{memorySeconds++;updateMemoryStats();},1000);
 }
 
+const RATE_NUDGE_KEY='smt_rate_nudge_v1';
+function rateNudgeState(){
+  try{return JSON.parse(localStorage.getItem(RATE_NUDGE_KEY)||'{}')}catch(e){return {}}
+}
+function saveRateNudgeState(v){try{localStorage.setItem(RATE_NUDGE_KEY,JSON.stringify(v))}catch(e){}}
+function maybeShowRateNudge(screenId){
+  const el=$('#rateNudge');if(!el)return;
+  const safeScreens=['home','learn','practice','quizPick'];
+  const state=rateNudgeState(),now=Date.now();
+  if(!safeScreens.includes(screenId)){el.hidden=true;return}
+  if(!state.sessions){state.sessions=1;state.started=now;saveRateNudgeState(state)}
+  const lastSession=Number(sessionStorage.getItem('smt_rate_session')||0);
+  if(!lastSession){state.sessions=(state.sessions||1)+1;saveRateNudgeState(state);try{sessionStorage.setItem('smt_rate_session','1')}catch(e){}}
+  const eligible=(state.sessions||0)>=3 && now-(state.dismissed||0)>30*86400000 && now-(state.lastShown||0)>14*86400000;
+  const target=['home','learn','practice','quizPick'][(state.sessions||0)%4];
+  if(!eligible||screenId!==target){el.hidden=true;return}
+  $('#rateNudgeText').textContent=SET_TXT[lang].rateNudge;
+  $('#rateNudgeBtn').textContent=SET_TXT[lang].rateNudgeBtn;
+  el.hidden=false;
+  state.lastShown=now;saveRateNudgeState(state);
+}
+$('#rateNudgeBtn').onclick=()=>{
+  $('#rateNudge').hidden=true;
+  if(APP_LINKS.rate)window.open(APP_LINKS.rate,'_blank');
+  else toast(SET_TXT[lang].rateNo);
+};
+$('#rateNudgeClose').onclick=()=>{
+  const state=rateNudgeState();state.dismissed=Date.now();saveRateNudgeState(state);$('#rateNudge').hidden=true;
+};
 function show(id){
   const prev=document.querySelector('.screen.active');
   if(prev && prev.id==='memoryGame' && id!=='memoryGame'){
@@ -1062,6 +1098,7 @@ function show(id){
   if($('#topTeacher'))$('#topTeacher').hidden=id==='home';
   window.scrollTo(0,0);
   requestAnimationFrame(fitAll);
+  maybeShowRateNudge(id);
 }
 
 $('#back').onclick=()=>{const cur=document.querySelector('.screen.active');show(backMap[cur&&cur.id]||'home')};
@@ -2171,7 +2208,7 @@ function applyTeacherUI(){
 
 
 /* ============ تنظیمات: دربارهٔ ما، امتیاز، اشتراک‌گذاری و ... ============ */
-const APP_VERSION='4.5.14';
+const APP_VERSION='4.5.15';
 /* بعد از انتشار برنامه، لینک‌ها را اینجا بگذار:
    rate:    لینک صفحهٔ برنامه در بازار/مایکت/گوگل‌پلی
    share:   لینک دانلود یا صفحهٔ برنامه (برای معرفی به دوستان)
@@ -2180,7 +2217,8 @@ const APP_LINKS={rate:'',share:'',contact:'mailto:mgh2010sss@gmail.com'};
 const SET_TXT={
   fa:{
     sound:'صدای برنامه',on:'روشن',off:'خاموش',
-    rate:'به ما امتیاز بدهید',share:'معرفی به دوستان',contact:'ارتباط با ما و ارسال پیشنهاد',
+    rate:'به ما امتیاز بدهید',share:'معرفی به دوستان',contact:'ارتباط با ما',
+    rateNudge:'اگر از یادگیری با این برنامه لذت می‌بری، خوشحال می‌شویم به ما امتیاز بدهی.',rateNudgeBtn:'امتیاز می‌دهم',
     aboutSum:'ℹ️ دربارهٔ ما',helpSum:'❓ راهنما',privacySum:'🔒 حریم خصوصی',
     about:'«جدول ضرب هوشمند» برای یادگیری جدول ضرب ۱ تا ۱۰ ساخته شده است: اول با تصویر یاد می‌گیری، بعد تمرین می‌کنی و در آخر با بازی و آزمون خودت را امتحان می‌کنی. برنامه بدون تبلیغات است.',
     help:'دانش‌آموز عزیز، برای یادگیری بهتر، این مراحل را به‌ترتیب انجام بده:\\n۱. آموزش: جدول‌های ضرب را با دقت مشاهده کن و روش یادگیری آن‌ها را به خاطر بسپار.\\n۲. تمرین: تمرین‌ها را کامل انجام بده تا آموخته‌هایت را مرور و تقویت کنی.\\n۳. بازی و آزمون: در پایان، با بازی‌ها و آزمون‌ها میزان یادگیری و تسلط خودت را بسنج و تلاش کن اشتباهاتت را برطرف کنی.\\n\\nیادت باشد: با دقت، تمرین و تکرار، هر روز پیشرفت خواهی کرد!',
@@ -2195,7 +2233,8 @@ const SET_TXT={
   },
   en:{
     sound:'App sound',on:'On',off:'Off',
-    rate:'Rate us',share:'Share with friends',contact:'Contact us / send feedback',
+    rate:'Rate us',share:'Share with friends',contact:'Contact us',
+    rateNudge:'Enjoying the app? We’d be happy if you rated it.',rateNudgeBtn:'Rate app',
     aboutSum:'ℹ️ About us',helpSum:'❓ Help',privacySum:'🔒 Privacy',
     about:'"Smart Multiplication Table" helps kids learn the times tables from 1 to 10: first you learn with pictures, then you practice, and finally you test yourself with games and quizzes. The app has no ads.',
     help:'Dear student, follow these steps to learn more effectively:\\n1. Learn: Carefully study the multiplication tables and remember how they work.\\n2. Practice: Complete the exercises to review and strengthen what you have learned.\\n3. Games & Quiz: Finally, use the games and quizzes to check how well you have learned and try to correct your mistakes.\\n\\nRemember: With focus, practice and repetition, you will improve every day!',
