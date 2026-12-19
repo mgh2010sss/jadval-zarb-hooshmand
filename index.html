@@ -972,6 +972,8 @@ function preloadNativeVoices(){
   if(!nativeVoiceListPromise){
     nativeVoiceListPromise=window.NativeTTS.getSupportedVoices().then(r=>{
       nativeVoicesCache=r?.voices||[];
+      // موتور گفتار اندروید را در پس‌زمینه گرم می‌کنیم تا سؤال اول منتظر راه‌اندازی TTS نماند.
+      try{const warm=window.NativeTTS.speak({text:' ',lang:'en-US',rate:1.04,pitch:1.10,volume:0,queueStrategy:0});if(warm&&warm.catch)warm.catch(()=>{});}catch(e){}
       return nativeVoicesCache;
     }).catch(()=>[]);
   }
