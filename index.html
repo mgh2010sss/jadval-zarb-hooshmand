@@ -262,7 +262,8 @@ html[lang="en"] .question .qm{transform:none}
 .infobox{background:#f3faf6;border-radius:16px;padding:2px 14px;box-shadow:0 3px 0 #c9ded1}
 .infobox summary{cursor:pointer;font-weight:900;color:#176a50;padding:12px 0;list-style:none}
 .infobox summary::-webkit-details-marker{display:none}
-.infobox p{margin:0;font-size:clamp(17px,4.2vw,19px);line-height:2.05;color:#244f42}.infobox p strong{font-weight:950;color:#125b40}.infobox p .info-heading{font-weight:950;color:#125b40}
+.infobox p{margin:0;font-size:clamp(17px,4.2vw,19px);line-height:1.85;color:#244f42}.infobox p strong{font-weight:950;color:#125b40}.infobox p .info-heading{font-weight:950;color:#125b40}
+.infobox[open] summary{font-size:0;line-height:1;padding:3px 0;text-align:left}.infobox[open] summary::after{content:'−';font-size:20px;line-height:1;color:#176a50}
 #setToast{min-height:24px;text-align:center;font-weight:bold;color:#176a50;margin-top:12px;font-size:14px;line-height:1.6}
 
 /* پیشنهاد امتیازدهی: فقط در صفحه‌های امن و بدون مزاحمت برای سؤال‌ها */
@@ -952,52 +953,58 @@ function playFeedbackEffect(correct){
     if(!Ctx)return;
     if(!feedbackAudioContext){
       feedbackAudioContext=new Ctx();
+      // فشرده‌ساز از پیک صدا و اعوجاج جلوگیری می‌کند؛ سطح خروجی نزدیک به حداکثرِ امنِ دیجیتال است.
+      const limiter=feedbackAudioContext.createDynamicsCompressor();
+      limiter.threshold.value=-10;
+      limiter.knee.value=5;
+      limiter.ratio.value=10;
+      limiter.attack.value=.003;
+      limiter.release.value=.12;
       feedbackMaster=feedbackAudioContext.createGain();
-      feedbackMaster.gain.value=.88;
-      feedbackMaster.connect(feedbackAudioContext.destination);
+      feedbackMaster.gain.value=.96;
+      feedbackMaster.connect(limiter);
+      limiter.connect(feedbackAudioContext.destination);
     }
     const ctx=feedbackAudioContext;
     const play=()=>{
       if(!soundOn)return;
-      const t=ctx.currentTime+.012;
-      const notes=correct
-        ?[{f:660,d:0,len:.22},{f:830,d:.105,len:.25},{f:1046.5,d:.215,len:.38}]
-        :[{f:294,d:0,len:.23},{f:196,d:.145,len:.31}];
-      notes.forEach((note,index)=>{
-        const start=t+note.d;
-        const fundamental=ctx.createOscillator();
-        const harmonic=ctx.createOscillator();
-        const amp=ctx.createGain();
-        const overtone=ctx.createGain();
-        const toneFilter=ctx.createBiquadFilter();
-        fundamental.type=correct?'sine':'triangle';
-        harmonic.type=correct?'triangle':'sawtooth';
-        fundamental.frequency.setValueAtTime(note.f,start);
-        fundamental.frequency.exponentialRampToValueAtTime(note.f*(correct?1.012:.94),start+note.len);
-        harmonic.frequency.setValueAtTime(note.f*2.01,start);
-        toneFilter.type='lowpass';
-        toneFilter.frequency.setValueAtTime(correct?3600:1250,start);
-        amp.gain.setValueAtTime(.0001,start);
-        amp.gain.exponentialRampToValueAtTime(correct?.34:.27,start+.018);
-        amp.gain.exponentialRampToValueAtTime(correct?.20:.0001,start+note.len*.42);
-        amp.gain.exponentialRampToValueAtTime(.0001,start+note.len);
-        overtone.gain.setValueAtTime(.0001,start);
-        overtone.gain.exponentialRampToValueAtTime(correct?.075:.035,start+.02);
-        overtone.gain.exponentialRampToValueAtTime(.0001,start+note.len*.72);
-        fundamental.connect(amp);amp.connect(toneFilter);toneFilter.connect(feedbackMaster);
-        harmonic.connect(overtone);overtone.connect(toneFilter);
-        fundamental.start(start);harmonic.start(start);
-        fundamental.stop(start+note.len+.025);harmonic.stop(start+note.len+.025);
-      });
+      const t=ctx.currentTime+.015;
       if(correct){
-        // A short, quiet sparkle makes the success cue feel bright without masking speech.
-        const noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.11),ctx.sampleRate);
-        const data=noiseBuffer.getChannelData(0);
-        for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
-        const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-        noise.buffer=noiseBuffer;filter.type='highpass';filter.frequency.value=4200;
-        gain.gain.setValueAtTime(.0001,t+.22);gain.gain.exponentialRampToValueAtTime(.045,t+.24);gain.gain.exponentialRampToValueAtTime(.0001,t+.34);
-        noise.connect(filter);filter.connect(gain);gain.connect(feedbackMaster);noise.start(t+.22);noise.stop(t+.35);
+        // زنگ تأیید چندلایه با نت‌های صعودی و طنین کوتاه
+        const notes=[{f:587.33,d:0,len:.22},{f:739.99,d:.105,len:.25},{f:880,d:.21,len:.28},{f:1174.66,d:.32,len:.42}];
+        notes.forEach((note)=>{
+          [1,2.01,3.98].forEach((ratio,idx)=>{
+            const osc=ctx.createOscillator(),gain=ctx.createGain();
+            osc.type=idx===0?'sine':'triangle';
+            osc.frequency.setValueAtTime(note.f*ratio,t+note.d);
+            const peak=idx===0?.34:idx===1?.105:.035;
+            gain.gain.setValueAtTime(.0001,t+note.d);
+            gain.gain.exponentialRampToValueAtTime(peak,t+note.d+.012);
+            gain.gain.exponentialRampToValueAtTime(.0001,t+note.d+note.len);
+            osc.connect(gain);gain.connect(feedbackMaster);
+            osc.start(t+note.d);osc.stop(t+note.d+note.len+.02);
+          });
+        });
+      }else{
+        // آژیر هشدار کوتاه: دو نوسان رفت‌وبرگشتی با هارمونیک برای شنیده‌شدن واضح‌تر
+        [0,1].forEach((voice)=>{
+          const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+          osc.type=voice===0?'sawtooth':'triangle';
+          const offset=voice===0?0:7;
+          const base=t;
+          osc.frequency.setValueAtTime(510+offset,base);
+          osc.frequency.linearRampToValueAtTime(880+offset,base+.19);
+          osc.frequency.linearRampToValueAtTime(510+offset,base+.39);
+          osc.frequency.linearRampToValueAtTime(880+offset,base+.58);
+          osc.frequency.linearRampToValueAtTime(510+offset,base+.78);
+          filter.type='lowpass';filter.frequency.value=voice===0?2100:1500;
+          gain.gain.setValueAtTime(.0001,base);
+          gain.gain.exponentialRampToValueAtTime(voice===0?.30:.19,base+.025);
+          gain.gain.setValueAtTime(voice===0?.30:.19,base+.68);
+          gain.gain.exponentialRampToValueAtTime(.0001,base+.82);
+          osc.connect(filter);filter.connect(gain);gain.connect(feedbackMaster);
+          osc.start(base);osc.stop(base+.84);
+        });
       }
     };
     if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});
@@ -2284,7 +2291,9 @@ function toast(msg){
   toastTimer=window.setTimeout(()=>{el.textContent=''},4000);
 }
 function renderInfoText(value,kind){
-  const safe=String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // فاصله‌های دوبلِ متن به یک شکست خط تبدیل می‌شوند تا فاصله پاراگراف‌ها با فاصله خطوط یکسان باشد.
+  const normalized=String(value).replace(/\r\n?/g,'\n').replace(/\n{2,}/g,'\n');
+  const safe=normalized.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   if(kind==='about')return safe.replace(/(با سلام و احترام؛|چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'<strong class="info-heading">$1</strong>');
   return safe.replace(/(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'<strong>$1</strong>');
 }
