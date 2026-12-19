@@ -1,0 +1,141 @@
+name: Build Division Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'taghsim-hooshmand.html'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Prepare Capacitor project
+        run: |
+          mkdir -p www
+          cp taghsim-hooshmand.html www/index.html
+          cp manifest.webmanifest www/
+          cp app-icon.png www/
+          mkdir -p www/assets
+          if [ -d assets ]; then cp -R assets/. www/assets/; fi
+          cp service-worker.js www/
+          mkdir -p resources
+          cp app-icon.png resources/icon.png
+          cat > package.json <<'EOF'
+          {
+            "name": "taghsim-hooshmand-android",
+            "version": "0.1.0",
+            "private": true,
+            "description": "تقسیم هوشمند Android app",
+            "scripts": {
+              "build:android": "cap sync android"
+            }
+          }
+          EOF
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.mgh2010sss.taghsimhooshmand",
+            "appName": "تقسیم هوشمند",
+            "webDir": "www",
+            "bundledWebRuntime": false
+          }
+          EOF
+          npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 @capacitor/splash-screen@7 @capacitor/app@7 esbuild @capacitor/assets
+          npx esbuild native-tts-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-tts.js
+          npx cap add android
+          npx capacitor-assets generate --android
+          npx cap sync android
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text()
+          if "android.intent.action.TTS_SERVICE" not in content:
+              query = """    <queries>
+                  <intent>
+                      <action android:name="android.intent.action.TTS_SERVICE" />
+                  </intent>
+              </queries>
+          """
+              content = content.replace("<application", query + "    <application", 1)
+              manifest.write_text(content)
+          PY
+          cat > android/app/src/main/java/com/mgh2010sss/taghsimhooshmand/MainActivity.java <<'EOF'
+          package com.mgh2010sss.taghsimhooshmand;
+
+          import android.os.Bundle;
+          import android.view.View;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              keepNavigationVisible();
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+              super.onWindowFocusChanged(hasFocus);
+              if (hasFocus) keepNavigationVisible();
+            }
+
+            private void keepNavigationVisible() {
+              getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_FULLSCREEN
+              );
+            }
+          }
+          EOF
+
+      - name: Use a Maven Central mirror to avoid rate limits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }'
+          for pattern in ('*.gradle', '*.gradle.kts'):
+              for path in Path('android').rglob(pattern):
+                  text = path.read_text()
+                  if pattern.endswith('.kts'):
+                      replacement = 'maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }'
+                  else:
+                      replacement = mirror
+                  text = text.replace('mavenCentral()', replacement)
+                  path.write_text(text)
+          PY
+
+      - name: Build and verify signed APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          APKSIGNER="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner"
+          "$APKSIGNER" verify --verbose "$APK"
+          mkdir -p ../dist
+          cp "$APK" ../dist/taghsim-hooshmand.apk
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: taghsim-hooshmand-apk
+          path: dist/taghsim-hooshmand.apk
+          if-no-files-found: error
+          retention-days: 30
