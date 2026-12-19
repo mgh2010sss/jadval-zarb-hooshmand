@@ -2183,7 +2183,7 @@ const SET_TXT={
     rate:'به ما امتیاز بدهید',share:'معرفی به دوستان',contact:'ارتباط با ما و ارسال پیشنهاد',
     aboutSum:'ℹ️ دربارهٔ ما',helpSum:'❓ راهنما',privacySum:'🔒 حریم خصوصی',
     about:'«جدول ضرب هوشمند» برای یادگیری جدول ضرب ۱ تا ۱۰ ساخته شده است: اول با تصویر یاد می‌گیری، بعد تمرین می‌کنی و در آخر با بازی و آزمون خودت را امتحان می‌کنی. برنامه بدون تبلیغات است.',
-    help:'دانش‌آموز عزیز، اگر می‌خواهی خوب یاد بگیری؛\n اول بخش «آموزش» را کامل ببین؛ سپس بخش «تمرین» را کامل انجام بده و در پایان به بخش «بازی» و «آزمون» برو تا نتیجهٔ بهتری بگیری.',
+    help:'دانش‌آموز عزیز، برای یادگیری بهتر، این مراحل را به‌ترتیب انجام بده:\\n۱. آموزش: جدول‌های ضرب را با دقت مشاهده کن و روش یادگیری آن‌ها را به خاطر بسپار.\\n۲. تمرین: تمرین‌ها را کامل انجام بده تا آموخته‌هایت را مرور و تقویت کنی.\\n۳. بازی و آزمون: در پایان، با بازی‌ها و آزمون‌ها میزان یادگیری و تسلط خودت را بسنج و تلاش کن اشتباهاتت را برطرف کنی.\\n\\nیادت باشد: با دقت، تمرین و تکرار، هر روز پیشرفت خواهی کرد!',
     privacy:'برنامه حساب کاربری ندارد و اطلاعات شخصی تو را نمی‌گیرد. فقط زبان، شخصیت معلم و روشن یا خاموش بودن صدا روی همین دستگاه ذخیره می‌شود. این متن خلاصه است و برای انتشار در مارکت‌ها باید متن رسمی حریم خصوصی هم نوشته شود.',
     version:'نسخهٔ ',
     rateNo:'امتیازدهی بعد از انتشار برنامه در بازار یا مایکت فعال می‌شود.',
@@ -2198,7 +2198,7 @@ const SET_TXT={
     rate:'Rate us',share:'Share with friends',contact:'Contact us / send feedback',
     aboutSum:'ℹ️ About us',helpSum:'❓ Help',privacySum:'🔒 Privacy',
     about:'"Smart Multiplication Table" helps kids learn the times tables from 1 to 10: first you learn with pictures, then you practice, and finally you test yourself with games and quizzes. The app has no ads.',
-    help:'Dear student, if you want to learn well, first watch the whole "Learn" section; then finish all of "Practice"; and at the end go to "Games" and "Quiz" to get an even better result.\n\nIf you get an answer wrong, don\'t worry; mistakes are part of learning. A little practice every day helps you memorize the times tables faster.\n\nLearn: pick a table and use the ‹ and › buttons to see the examples. Practice: 10 questions from the table you choose. Games: Target Number, Memory, "Which is correct?", "Drag & Drop" and "True or False?". Quiz: Easy, Medium, Hard, Written Quiz and a Two-Player Duel.',
+    help:'Dear student, follow these steps to learn more effectively:\\n1. Learn: Carefully study the multiplication tables and remember how they work.\\n2. Practice: Complete the exercises to review and strengthen what you have learned.\\n3. Games & Quiz: Finally, use the games and quizzes to check how well you have learned and try to correct your mistakes.\\n\\nRemember: With focus, practice and repetition, you will improve every day!',
     privacy:'The app has no accounts and does not collect personal information. Only your language, teacher and sound on/off choice are saved on this device. This is a short summary; an official privacy policy is also needed before publishing in app stores.',
     version:'Version ',
     rateNo:'Rating will be available after the app is published in an app store.',
@@ -2238,6 +2238,8 @@ function applySettingsLang(){
   $('#contactTxt').textContent=t.contact;
   $('#aboutSum').textContent=t.aboutSum;$('#aboutText').textContent=t.about;
   $('#helpSum').textContent=t.helpSum;$('#helpText').textContent=t.help;
+  // متن‌های توضیحی در هر زبان با جهت نوشتار درست و تراز دوطرفه نمایش داده شوند.
+  ['aboutText','helpText','privacyText'].forEach(id=>{const el=$('#'+id);if(el){el.style.direction=lang==='en'?'ltr':'rtl';el.style.textAlign='justify';}});
   $('#privacySum').textContent=t.privacySum;$('#privacyText').textContent=t.privacy;
   const ver=lang==='fa'?APP_VERSION.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]).replace('.','٫'):lang==='ar'?APP_VERSION.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]):APP_VERSION;
   $('#versionTxt').textContent=t.version+ver;
