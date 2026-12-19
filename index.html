@@ -266,11 +266,6 @@ html[lang="en"] .question .qm{transform:none}
 #setToast{min-height:24px;text-align:center;font-weight:bold;color:#176a50;margin-top:12px;font-size:14px;line-height:1.6}
 
 /* پیشنهاد امتیازدهی: فقط در صفحه‌های امن و بدون مزاحمت برای سؤال‌ها */
-#rateNudge{position:fixed;z-index:90;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#fffdf0;border:1px solid #e8d98a;border-radius:16px;box-shadow:0 8px 26px #173c2b25;padding:11px 12px;display:flex;align-items:center;gap:9px;color:#36513e;font-size:13px;line-height:1.55}
-#rateNudge[hidden]{display:none}
-#rateNudge .rate-copy{flex:1}
-#rateNudge button{border:0;border-radius:10px;padding:8px 11px;font:inherit;font-weight:700;white-space:nowrap;background:#f2d66d;color:#57420b}
-#rateNudge .rate-close{padding:5px 8px;background:transparent;color:#607064;font-size:18px}
 /* دکمه‌های شمارهٔ ۱ تا ۱۰: کمی باریک‌تر و کوتاه‌تر تا بدون اسکرول دیده شوند */
 .tables{width:calc(100% - 18px);margin:0 auto;gap:9px}
 .tablebtn{aspect-ratio:1.9}
@@ -2074,12 +2069,12 @@ function setLang(v){
   $('#btnGames').textContent=v==='fa'?'🎮 بازی':v==='ar'?'🎮 ألعاب':'🎮 Games';
   $('#btnQuiz').textContent=v==='fa'?'🧩 آزمون':v==='ar'?'🧩 اختبار':'🧩 Quiz';
   $('#btnSettings').textContent=v==='fa'?'⚙️ تنظیمات':v==='ar'?'⚙️ الإعدادات':'⚙️ Settings';
-  $('#btnSupport').textContent=v==='fa'?'💚 حمایت از ما':v==='ar'?'💚 ادعمنا':'💚 Support Us';
+  $('#btnSupport').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportTitle').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':v==='ar'?'تطبيق جدول الضرب الذكي مجاني وبدون إعلانات. إذا ساعدك التطبيق على التعلّم وترغب في المساهمة في تطويره، يمكنك دعمنا بشكل اختياري تماماً. سيظل استخدام التطبيق مجانياً دائماً.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
-  $('#support100').textContent=v==='fa'?'۲۰۰ هزار تومان':v==='ar'?'٢٠٠ ألف تومان' :'200,000 toman';
-  $('#support200').textContent=v==='fa'?'۳۰۰ هزار تومان':v==='ar'?'٣٠٠ ألف تومان' :'300,000 toman';
-  $('#support300').textContent=v==='fa'?'۵۰۰ هزار تومان':v==='ar'?'٥٠٠ ألف تومان' :'500,000 toman';
+  $('#support100').textContent=v==='fa'?'۱۰۰ هزار تومان':'100,000 toman';
+  $('#support200').textContent=v==='fa'?'۲۰۰ هزار تومان':'200,000 toman';
+  $('#support300').textContent=v==='fa'?'۳۰۰ هزار تومان':'300,000 toman';
   $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Other Amount';
   $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':v==='ar'?'رقم البطاقة':'Card Number';
   $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':v==='ar'?'باسم: ميثم قاضي محسني':'Account holder: Meysam Ghazi Mohseni';
@@ -2253,8 +2248,8 @@ function toast(msg){
 }
 function renderInfoText(value,kind){
   const safe=String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  if(kind==='about')return safe.replace(/(^|\\n)(چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'$1<strong class="info-heading">$2</strong>');
-  return safe.replace(/(^|\\n)(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'$1<strong>$2</strong>');
+  if(kind==='about')return safe.replace(/(^|\n)(چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'$1<strong class="info-heading">$2</strong>');
+  return safe.replace(/(^|\n)(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'$1<strong>$2</strong>');
 }
 function applySettingsLang(){
   $('#exitRateTitle').textContent=lang==='fa'?'نظرت به ما کمک می‌کند بهتر شویم!':'Your feedback helps us improve!';
