@@ -406,7 +406,7 @@ body{padding:0}
 #app{padding-top:calc(14px + 26.5px) !important}
 #app.on-home{padding-top:calc(8px + 26.5px) !important}
 @media(max-height:600px){#app{padding-top:calc(7px + 26.5px) !important}}
-.exit-modal{position:fixed;inset:0;z-index:2000;background:#10251dcc;display:flex;align-items:center;justify-content:center;padding:18px}.exit-modal[hidden]{display:none}.exit-rate-card{width:min(100%,440px);background:#fff;border:3px solid #fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 14px 40px #0005;color:#183b35}.exit-rate-icon{font-size:38px}.exit-rate-card h2{font-size:clamp(21px,5vw,25px);margin:7px 0 10px;color:#176a50}.exit-rate-card p{font-size:16px;line-height:1.8;margin:0 0 14px}.exit-stars{display:flex;justify-content:center;gap:7px;direction:ltr;margin:12px 0 20px}.exit-stars button{flex:1;max-width:62px;min-width:0;background:#f1f3f1;color:#aab2ad;border-radius:13px;padding:8px 2px;font-size:30px;line-height:1.1;border:2px solid #e1e9e3}.exit-stars button small{display:block;font-size:13px;font-weight:900;margin-top:3px}.exit-stars button.selected{background:#fff3c4;color:#e3a400;border-color:#efc94e}.exit-rate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exit-rate-actions button{min-height:54px;border-radius:14px;font-size:16px;font-weight:900;padding:8px}#exitRateSubmit{background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}#exitRateCancel{background:linear-gradient(#f2f2f2,#dfe5e1);color:#36534a;box-shadow:0 4px 0 #b8c5bd}
+.exit-modal{position:fixed;inset:0;z-index:2000;background:#10251dcc;display:flex;align-items:center;justify-content:center;padding:18px}.exit-modal[hidden]{display:none}.exit-rate-card{width:min(100%,440px);background:#fff;border:3px solid #fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 14px 40px #0005;color:#183b35}.exit-rate-icon{font-size:38px}.exit-rate-card h2{font-size:clamp(21px,5vw,25px);margin:7px 0 10px;color:#176a50}.exit-rate-card p{font-size:16px;line-height:1.8;margin:0 0 14px}.exit-stars{display:flex;justify-content:center;gap:8px;direction:ltr;margin:12px 0 20px;padding:10px 7px;border-radius:18px;background:linear-gradient(145deg,#fff,#d9f1ff);box-shadow:inset 0 0 0 2px #b9dced}.exit-stars button{position:relative;flex:1 1 0;max-width:70px;min-width:0;height:72px;padding:0;background:linear-gradient(145deg,#fff,#d9f1ff);color:#9ab7c8;border:2px solid #8ebbd2;border-radius:16px;font-size:52px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 #80afc8}.exit-stars button small{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-size:16px;font-weight:1000;color:#174e68;text-shadow:0 1px 2px #fff;line-height:1}.exit-stars button.selected{background:linear-gradient(#fff3c4,#ffe07a);color:#e3a400;border-color:#efc94e;box-shadow:0 4px 0 #d9a92e}.exit-stars button.selected small{color:#704800}.exit-rate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exit-rate-actions button{min-height:54px;border-radius:14px;font-size:16px;font-weight:900;padding:8px}#exitRateSubmit{background:linear-gradient(#a8edcf,#54c995);color:#075b3c;box-shadow:0 4px 0 #36a979}#exitRateReturn{background:linear-gradient(#bceaff,#65c8f2);color:#075275;box-shadow:0 4px 0 #369bc8}#exitRateCancel{background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 4px 0 #a83b37}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -735,7 +735,7 @@ body{padding:0}
     <p class="notice center" id="versionTxt"></p>
   </div>
 </section>
-<div id="exitRateModal" class="exit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="exitRateTitle"><div class="exit-rate-card"><div class="exit-rate-icon">⭐</div><h2 id="exitRateTitle">نظرت به ما کمک می‌کند بهتر شویم!</h2><p id="exitRateText">اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.</p><div class="exit-stars" id="exitStars" role="group"><button type="button" data-rating="1">★<small>۱</small></button><button type="button" data-rating="2">★<small>۲</small></button><button type="button" data-rating="3">★<small>۳</small></button><button type="button" data-rating="4">★<small>۴</small></button><button type="button" data-rating="5">★<small>۵</small></button></div><div class="exit-rate-actions"><button type="button" id="exitRateSubmit">ثبت امتیاز</button><button type="button" id="exitRateCancel">لغو</button></div></div></div>
+<div id="exitRateModal" class="exit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="exitRateTitle"><div class="exit-rate-card"><div class="exit-rate-icon">⭐</div><h2 id="exitRateTitle">نظرت به ما کمک می‌کند بهتر شویم!</h2><p id="exitRateText">اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.</p><div class="exit-stars" id="exitStars" role="group"><button type="button" data-rating="1">★<small>۱</small></button><button type="button" data-rating="2">★<small>۲</small></button><button type="button" data-rating="3">★<small>۳</small></button><button type="button" data-rating="4">★<small>۴</small></button><button type="button" data-rating="5">★<small>۵</small></button></div><div class="exit-rate-actions"><button type="button" id="exitRateSubmit">ثبت امتیاز</button><button type="button" id="exitRateReturn">بازگشت به برنامه</button><button type="button" id="exitRateCancel">لغو</button></div></div></div>
 </main><script src="native-tts.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -925,7 +925,9 @@ const VOICE_DATA={
   girl:{praise:'data:audio/mpeg;base64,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2c4HMynMqlESlQegoXapVchn5+d//Ehb//8VBZ2VVn/WjjD/82DEfx86/s5Gy0reDBAoGMZoRCFV2OBtTgDJ7e3ZUhgYRwAhAULrb/yDIob5YuDcJBOTG3/oKO4jIeb1//XaC4gA6YeYDaN9X8DUNcEEOUrC9jFEeE2Oaej9OPHisgubI/gvYCqjuWsUpZgiS0o3tTapYCqfW+Mf4pf3lxaDMITRc+HxtP//0VSBABk3gCMd8WLh66G2dK5MoC3/82LEkR96JsImyh7WFMRCULkzvV8+ZbjdaBVK2JP8+tJaxvHS0EAYZQgpRSgMQvtRQ1qqoONNvWc6bnzCcqhZFEojdboR1o3CRVjAUp4oxtcmGOzq4xFWrX7kyzNrI/VT+DqJmez3+eubYr7V15LT7cGHnWa68dkqgIB1ZywebvxB911luBRIQFIVgtBTXbvyyjlohAuD44upsyyS//NixKMfiiLC8sDfDQWKJqJ4ummtY/l+rWP+h0qrqlcOY46hBlSWEcKuCPF2RYDCKcc4NJ2EQliZFYpT3J+TpOm2oS8l0Ls5ZV073Vs2t9yWtbdv/becfNdPs6r/7Wpim651vzgFwAEtEATNS7HhpgDEATQtQ6HxIx6yDrouLczRcP6Uku9q521vW6QmGgswIJYa9TZvI6tBN5Rtv//zYMS0Hyp2rgDCHtn/KiUYjCkRGiOaJvD3Q9MEGmIHDTADQuC5gII/COgbZDPFkaIjkqj8TRdLhHE8k/60dX60PdkkUFLd1HCsidWx01UbBv1qJmQGMByq9SYbZGdyxeDL0MjMtdiKT6O7QUMmjQB7OpwQAEZI7wYAo1Xp9av69PNy5vNlWzO63nvm5n/dmTApVZwio1RXRMCSJv/zYsTGHxp2nYx44RGFpE4CNw/gAsAZQrIkojkQRJgcsiBNEmaE0VUTVKv/qT//ZS02romqD1ImJeNgaI+tmahhbOLViUcSdBLxQk+Joaj6IKKBNB7vFBRa1YFej33qbKOOm/FPLdzCewABRj4/jyqUQxq51vryOxv49v1yhOYLEzbriNa9b0hRoMCNvO/Wr2Inn7KwwRuklGESsA7/82LE2R/aboRWwaK8RyAERCVQA+haxSQF4Lo3VmCyqZMn0QZTpUvzLmL4U73VsbXXLb/wwEcqGKjmMokRViKWTEFNRTMuMTAwVVVVVVVVVVVV395TG4LnDOgUicQgGNNNciRRW0FJQnLTY4Bpa4TQLDmLQbJ1rgjAWDsYiEfiSXj9TWvunSdSu+c1BQCEPDUj7DC0tqTGuvDWGpqC//NixOkjAl5EAMvE/DOs8C1fa+VI277R6dWP/ls76SSSxVNbnnQ6HW//9/49TEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zYMTbGrFWBATDBpRVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ=='}
 };
 const voiceAudio=new Audio();
+let voiceGeneration=0;
 function stopVoice(stopNative=true){
+  voiceGeneration++;
   try{voiceAudio.pause();voiceAudio.currentTime=0}catch(e){}
   // فقط هنگام خاموش‌کردن صدا، موتور بومی متوقف می‌شود؛ هنگام گفتن جملهٔ بعدی
   // خود موتور با queueStrategy=0 جملهٔ قبلی را بدون مکث جایگزین می‌کند.
@@ -935,13 +937,14 @@ function stopVoice(stopNative=true){
 }
 function playVoice(kind,fallbackText){
   if(!soundOn)return;
+  const requestGeneration=voiceGeneration;
   const src=lang==='en'?VOICE_DATA.girl[kind]:null;
   if(!src){speak(fallbackText);return}
   try{
     if('speechSynthesis'in window)speechSynthesis.cancel();
     voiceAudio.src=src;
     const pr=voiceAudio.play();
-    if(pr&&pr.catch)pr.catch(()=>speak(fallbackText));
+    if(pr&&pr.catch)pr.catch(()=>{if(requestGeneration===voiceGeneration)speak(fallbackText)});
   }catch(e){speak(fallbackText)}
 }
 let feedbackAudioContext=null;
@@ -1054,20 +1057,21 @@ function speakWithNativeTTS(text){
   // Flush (0) replaces any previous utterance instead of waiting in a queue.
   return tts.speak({text:String(text),lang:locale,rate:1.04,pitch:1.10,volume:1,queueStrategy:0,...(preferred?{voice:preferred.i}:{})});
 }
-function speakNativeOrFallback(text){
+function speakNativeOrFallback(text,requestGeneration){
   try{
     const result=speakWithNativeTTS(text);
-    if(result&&typeof result.catch==='function')result.catch(()=>speakInBrowser(text));
+    if(result&&typeof result.then==='function')result.then(()=>{if(requestGeneration!==voiceGeneration){try{window.NativeTTS?.stop?.().catch(()=>{})}catch(e){}}}).catch(()=>{if(requestGeneration===voiceGeneration)speakInBrowser(text)});
     return true;
-  }catch(e){return speakInBrowser(text)}
+  }catch(e){return requestGeneration===voiceGeneration?speakInBrowser(text):false}
 }
 function speak(text){
   stopVoice(false);
+  const requestGeneration=voiceGeneration;
   if(!soundOn||!text)return;
   // فقط رابط انگلیسی صدای گفتاری دارد؛ رابط فارسی بی‌صدا می‌ماند.
   if(lang!=='en')return false;
   // در APK گفتار بدون انتظار برای دریافت فهرست صداها آغاز می‌شود.
-  if(window.NativeTTS && window.Capacitor?.isNativePlatform?.())return speakNativeOrFallback(text);
+  if(window.NativeTTS && window.Capacitor?.isNativePlatform?.())return speakNativeOrFallback(text,requestGeneration);
   speakInBrowser(text);
 }
 function speakInBrowser(text){
@@ -1113,6 +1117,9 @@ function startMemoryTimer(){
 }
 
 function show(id){
+  // خروج از هر بخش، صدای جاری و هر گفتارِ منتظر را لغو می‌کند.
+  stopVoice(true);
+  try{if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}
   const prev=document.querySelector('.screen.active');
   if(prev&&prev.id==='settings'&&id!=='settings')document.querySelectorAll('#settings details').forEach(d=>d.open=false);
   if(prev&&prev.id==='support'&&id!=='support')resetSupportDetails();
@@ -1132,8 +1139,11 @@ function show(id){
 
 $('#back').onclick=()=>{const cur=document.querySelector('.screen.active');if(cur&&cur.id==='home'){requestExit();return}show(backMap[cur&&cur.id]||'home')};
 let selectedExitRating=0,exitDialogOpen=false;
-function requestExit(){if(exitDialogOpen)return;exitDialogOpen=true;selectedExitRating=0;document.querySelectorAll('#exitStars button').forEach(b=>b.classList.remove('selected'));$('#exitRateModal').hidden=false}
-function closeExitDialog(){ $('#exitRateModal').hidden=true;exitDialogOpen=false;try{const app=window.NativeApp||window.Capacitor?.Plugins?.App;if(app?.exitApp){app.exitApp();return}}catch(e){}try{window.close()}catch(e){}show('home') }
+function exitRatingCompleted(){try{return !!localStorage.getItem('smt_exit_rating')}catch(e){return false}}
+function exitAppNow(){try{const app=window.NativeApp||window.Capacitor?.Plugins?.App;if(app?.exitApp){app.exitApp();return}}catch(e){}try{window.close()}catch(e){}show('home')}
+function requestExit(){if(exitDialogOpen)return;if(exitRatingCompleted()){exitAppNow();return}exitDialogOpen=true;selectedExitRating=0;document.querySelectorAll('#exitStars button').forEach(b=>b.classList.remove('selected'));$('#exitRateModal').hidden=false}
+function closeExitDialog(){ $('#exitRateModal').hidden=true;exitDialogOpen=false;exitAppNow()}
+function returnToApp(){ $('#exitRateModal').hidden=true;exitDialogOpen=false;show('home') }
 let lastSystemBackAt=0;
 function handleSystemBack(){
   const now=Date.now();
@@ -1147,7 +1157,8 @@ function handleSystemBack(){
 }
 document.querySelectorAll('#exitStars button').forEach(b=>b.onclick=()=>{selectedExitRating=Number(b.dataset.rating)||0;document.querySelectorAll('#exitStars button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.rating)<=selectedExitRating))});
 $('#exitRateCancel').onclick=closeExitDialog;
-$('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}try{localStorage.setItem('smt_exit_rating',String(selectedExitRating))}catch(e){}if(APP_LINKS.rate){window.location.href=APP_LINKS.rate;return}$('#exitRateText').textContent=lang==='fa'?'امتیاز شما ثبت شد؛ لینک صفحهٔ برنامه در بازار یا مایکت هنوز ثبت نشده است. برای خروج، دکمهٔ «لغو» را بزنید.':'Your rating is saved, but the store listing URL is not configured. Tap Cancel to close the app.'};
+$('#exitRateReturn').onclick=returnToApp;
+$('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}try{localStorage.setItem('smt_exit_rating',String(selectedExitRating))}catch(e){}if(APP_LINKS.rate){$('#exitRateModal').hidden=true;exitDialogOpen=false;window.location.href=APP_LINKS.rate;return}returnToApp()};
 function installSystemBackHandlers(){
   try{history.pushState({smt:true},'','#app')}catch(e){}
   try{
@@ -2321,7 +2332,12 @@ function renderInfoText(value,kind){
   if(kind==='about')return safe.replace(/(با سلام و احترام؛|چرا جدول ضرب هوشمند؟|ساختار و امکانات اپلیکیشن؛|هدف ما؛|سخن پایانی؛)/g,'<strong class="info-heading">$1</strong>');
   return safe.replace(/(اول آموزش:|دوم تمرین:|سوم بازی و آزمون:)/g,'<strong>$1</strong>');
 }
+function updateExitRatingLabels(){
+  document.querySelectorAll('#exitStars button').forEach(b=>{const small=b.querySelector('small');if(small)small.textContent=lang==='en'?String(b.dataset.rating):['','۱','۲','۳','۴','۵'][Number(b.dataset.rating)]||b.dataset.rating;});
+  $('#exitRateReturn').textContent=lang==='fa'?'بازگشت به برنامه':'Return to app';
+}
 function applySettingsLang(){
+  updateExitRatingLabels();
   $('#exitRateTitle').textContent=lang==='fa'?'نظرت به ما کمک می‌کند بهتر شویم!':'Your feedback helps us improve!';
   $('#exitRateText').textContent=lang==='fa'?'اگر این برنامه در یادگیری جدول ضرب مفید بوده، با انتخاب یک امتیاز به ما کمک کن تا آن را بهتر کنیم.':'If this app has helped you learn multiplication, choose a rating to help us improve it.';
   $('#exitRateSubmit').textContent=lang==='fa'?'ثبت امتیاز':'Submit rating';$('#exitRateCancel').textContent=lang==='fa'?'لغو':'Cancel';
