@@ -2530,7 +2530,12 @@ function flipMemoryCard(idx){
 }
 function generateWhichRound(){
  const d=1+Math.floor(Math.random()*10),q=1+Math.floor(Math.random()*10),options=[{a:d,b:q,display:q,isCorrect:true}],used=new Set([d+':'+q]);
- while(options.length<4){const x=1+Math.floor(Math.random()*10),y=1+Math.floor(Math.random()*10),key=x+':'+y;if(used.has(key))continue;used.add(key);let shown=y;if(Math.random()<.75){shown=y+(Math.random()<.5?-1:1);if(shown<1)shown=2;if(shown===y)shown=y===10?9:y+1}options.push({a:x,b:y,display:shown,isCorrect:false})}
+ while(options.length<4){
+  const x=1+Math.floor(Math.random()*10),y=1+Math.floor(Math.random()*10),key=x+':'+y;
+  if(used.has(key))continue;used.add(key);
+  const shown=y===10?9:y+1;
+  options.push({a:x,b:y,display:shown,isCorrect:false});
+ }
  return shuffle(options);
 }
 function renderWhichGrid(){
