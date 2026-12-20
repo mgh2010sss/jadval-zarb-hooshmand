@@ -1338,7 +1338,7 @@ function finishTargetGame(){
   if(targetWrongCount>3)stars='⭐⭐';
   if(targetWrongCount>8)stars='⭐';
   $('#targetScore').textContent=stars;
-  $('#targetStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(targetWrongCount)}</b>`: <b>${countLabel(targetWrongCount)}</b>`:`Mistakes: <b>${targetWrongCount}</b>`;
+  $('#targetStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(targetWrongCount)}</b>`:`Mistakes: <b>${targetWrongCount}</b>`;
   show('targetDone');
   showOutcomeEffect(targetWrongCount<=3,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
@@ -1572,7 +1572,7 @@ function finishWhichGame(){
   $('#whichScore').textContent=stars;
   $('#whichStats').innerHTML=lang==='fa'
     ? `اشتباه: <b>${countLabel(whichWrongCount)}</b>`
-    : <b>${countLabel(whichWrongCount)}</b>`:`Mistakes: <b>${whichWrongCount}</b>`;
+    : `Mistakes: <b>${whichWrongCount}</b>`;
   show('whichDone');
   showOutcomeEffect(whichWrongCount<=3,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
@@ -1647,7 +1647,7 @@ function finishTFGame(){
   if(tfWrong>2)stars='⭐⭐';
   if(tfWrong>5)stars='⭐';
   $('#tfScore').textContent=stars;
-  $('#tfStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(tfWrong)}</b>`: <b>${countLabel(tfWrong)}</b>`:`Mistakes: <b>${tfWrong}</b>`;
+  $('#tfStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(tfWrong)}</b>`:`Mistakes: <b>${tfWrong}</b>`;
   show('tfDone');
   showOutcomeEffect(tfWrong<=2,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
@@ -1801,7 +1801,7 @@ function finishMatchGame(){
   if(matchMistakes>2)stars='⭐⭐';
   if(matchMistakes>5)stars='⭐';
   $('#matchScore').textContent=stars;
-  $('#matchStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(matchMistakes)}</b>`: <b>${countLabel(matchMistakes)}</b>`:`Mistakes: <b>${matchMistakes}</b>`;
+  $('#matchStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(matchMistakes)}</b>`:`Mistakes: <b>${matchMistakes}</b>`;
   show('matchDone');
   showOutcomeEffect(matchMistakes<=2,'game');
   speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
