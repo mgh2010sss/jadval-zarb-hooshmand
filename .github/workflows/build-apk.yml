@@ -140,21 +140,68 @@ jobs:
                   path.write_text(text)
           PY
 
-      - name: Build and verify signed APK
+      - name: Check release signing secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/jadval-release.keystore"
+          test -s "$RUNNER_TEMP/jadval-release.keystore"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          if "signingConfigs {" not in s:
+              block = """    signingConfigs {
+                  release {
+                      storeFile file(System.getenv("RUNNER_TEMP") + "/jadval-release.keystore")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+
+          """
+              s = s.replace("android {", "android {\n" + block, 1)
+          if "signingConfig signingConfigs.release" not in s:
+              marker = "        release {"
+              if marker not in s:
+                  raise SystemExit("Could not find release buildType in generated Gradle file")
+              s = s.replace(marker, marker + "\n            signingConfig signingConfigs.release", 1)
+          p.write_text(s)
+          PY
+
+      - name: Build and verify release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-          APK="app/build/outputs/apk/debug/app-debug.apk"
+          ./gradlew assembleRelease
+          APK="app/build/outputs/apk/release/app-release.apk"
           APKSIGNER="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner"
           "$APKSIGNER" verify --verbose "$APK"
           mkdir -p ../dist
-          cp "$APK" ../dist/jadval-zarb-hooshmand.apk
+          cp "$APK" ../dist/jadval-zarb-hooshmand-release.apk
 
-      - name: Upload installable APK
+      - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: jadval-zarb-hooshmand-apk
-          path: dist/jadval-zarb-hooshmand.apk
+          name: jadval-zarb-hooshmand-release-apk
+          path: dist/jadval-zarb-hooshmand-release.apk
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
