@@ -6,6 +6,7 @@ on:
     paths:
       - 'index.html'
       - 'APP_RELEASE_CONFIG.md'
+      - 'privacy-policy.html'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -22,6 +23,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Validate HTML source and release requirements
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const start = html.indexOf('<script>');
+          const end = html.indexOf('</script>', start + 8);
+          if (start < 0 || end < 0) throw new Error('Inline app script was not found');
+          new Function(html.slice(start + 8, end));
+          if (/lang\\s*===\\s*['"]ar['"]|v\\s*===\\s*['"]ar['"]/.test(html)) throw new Error('Arabic language branch remains');
+          if (html.includes('arabicWordsToNumber')) throw new Error('Arabic speech parser remains');
+          if (!html.includes("showOutcomeEffect(true,'game')")) throw new Error('Memory game must use victory effect');
+          if (html.includes('.mem-card.wrong')) throw new Error('Memory failure card effect remains');
+          if (!html.includes('supportCustom') || !html.includes('حمایت از ما')) throw new Error('Optional support section is missing');
+          console.log('HTML syntax and release checks passed');
+          NODE
 
       - name: Set up Java
         uses: actions/setup-java@v4
