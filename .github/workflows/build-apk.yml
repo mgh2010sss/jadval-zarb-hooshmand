@@ -181,7 +181,7 @@ jobs:
               }
           }
           """
-          s += "\\n" + block + "\\n"
+          s += "\n" + block + "\n"
           p.write_text(s)
           PY
 
