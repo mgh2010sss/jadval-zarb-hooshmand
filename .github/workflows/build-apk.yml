@@ -167,8 +167,11 @@ jobs:
           from pathlib import Path
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          if "signingConfigs {" not in s:
-              block = """    signingConfigs {
+          # Apply credentials directly to the release signing config after
+          # the generated Gradle file has declared it.
+          block = """
+          android {
+              signingConfigs {
                   release {
                       storeFile file(System.getenv("RUNNER_TEMP") + "/jadval-release.keystore")
                       storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
@@ -176,30 +179,9 @@ jobs:
                       keyPassword System.getenv("ANDROID_KEY_PASSWORD")
                   }
               }
-
+          }
           """
-              s = s.replace("android {", "android {\n" + block, 1)
-          import re
-          # Put signingConfig only inside buildTypes.release.
-          bt = re.search(r'\bbuildTypes\s*\{', s)
-          if not bt:
-              raise SystemExit("Could not find buildTypes block")
-          rel = re.search(r'\brelease\s*\{', s[bt.end():])
-          if not rel:
-              raise SystemExit("Could not find buildTypes.release block")
-          pos = bt.end() + rel.end()
-          # Check this release block before adding the signing line.
-          depth = 1
-          i = pos
-          while i < len(s) and depth:
-              if s[i] == '{': depth += 1
-              elif s[i] == '}': depth -= 1
-              i += 1
-          if depth:
-              raise SystemExit("Unclosed buildTypes.release block")
-          block = s[pos:i]
-          if "signingConfig signingConfigs.release" not in block:
-              s = s[:pos] + "\n            signingConfig signingConfigs.release" + s[pos:]
+          s += "\\n" + block + "\\n"
           p.write_text(s)
           PY
 
