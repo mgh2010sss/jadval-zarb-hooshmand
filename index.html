@@ -167,7 +167,6 @@ html[lang="en"] .question .qm{transform:none}
 .mem-card.equation{background:linear-gradient(145deg,#fff,#d9f1ff);color:#174e68;box-shadow:0 5px 0 #80afc8,0 8px 12px rgba(0,0,0,0.1);font-size:clamp(15px,4vw,20px);text-shadow:none}
 .mem-card.answer{background:linear-gradient(145deg,#cceeff,#7ed0f3);color:#075275;box-shadow:0 5px 0 #369bc8,0 8px 12px rgba(0,0,0,0.1);font-size:clamp(22px,6vw,32px);text-shadow:none}
 .mem-card.matched{background:linear-gradient(145deg,#a9f1bd,#36c56d);color:#064c29;box-shadow:0 5px 0 #21864b,0 8px 12px rgba(54,197,109,0.3);cursor:default;pointer-events:none;animation:targetPop 0.45s cubic-bezier(0.175,0.885,0.32,1.275);text-shadow:none}
-.mem-card.wrong{background:linear-gradient(145deg,#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 5px 0 #a83b37,0 8px 12px rgba(0,0,0,0.1);animation:shake 0.4s;text-shadow:none}
 
 .which-grid{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto;direction:ltr}
 .which-option{min-height:64px;border-radius:14px;border:3px solid #141414;background:linear-gradient(145deg,#fff,#d9f1ff);box-shadow:0 5px 0 #80afc8,0 8px 12px rgba(0,0,0,0.1);font-size:clamp(24px,6.5vw,32px);font-weight:1000;display:flex;align-items:center;justify-content:center;gap:6px;transition:0.15s;padding:8px 12px;text-shadow:none;direction:ltr;cursor:pointer;width:100%}
@@ -835,7 +834,7 @@ function objectChoice(a,b){
   return result;
 }
 
-function countLabel(n){const raw=String(n);if(lang==='fa')return raw.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);if(lang==='ar')return raw.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);return raw}
+function countLabel(n){const raw=String(n);if(lang==='fa')return raw.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);return raw}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function praise(){return 'Aha!'}
 function wrongWord(){return 'Uh-oh!'}
@@ -1147,7 +1146,7 @@ function renderLesson(){
     g.append(box);
   }
   applyLessonLayout();
-  $('#lessonHint').textContent=lang==='fa'?`${countLabel(a)} دسته ${countLabel(b)} تایی می‌شود ${countLabel(a*b)} تا.`:lang==='ar'?`${countLabel(a)} مجموعات من ${countLabel(b)} تساوي ${countLabel(a*b)}.`:`${a} groups of ${b} make ${a*b}.`;
+  $('#lessonHint').textContent=lang==='fa'?`${countLabel(a)} دسته ${countLabel(b)} تایی می‌شود ${countLabel(a*b)} تا.`:`${a} groups of ${b} make ${a*b}.`;
   speak($('#lessonHint').textContent);
 }
 
@@ -1156,16 +1155,16 @@ $('#prev').onclick=()=>lessonArrowAction($('#prev'),-1);
 $('#next').onclick=()=>lessonArrowAction($('#next'),1);
 
 $('#btnQuickReview').onclick=()=>{
-  $('#qrEq').innerHTML=`<span class="ans" style="font-size:clamp(40px,10vw,70px);">${lang==='fa'?'مرور سریع':lang==='ar'?'مراجعة سريعة':'Quick Review'}</span>`;
+  $('#qrEq').innerHTML=`<span class="ans" style="font-size:clamp(40px,10vw,70px);">${lang==='fa'?'مرور سریع':'Quick Review'}</span>`;
   renderQuickReview(table);
   show('quickReview');
-  speak(lang==='fa'?`مرور سریع جدول ${countLabel(table)}`:lang==='ar'?`مراجعة سريعة لجدول الضرب ${countLabel(table)}`:`Quick review of table ${table}`);
+  speak(lang==='fa'?`مرور سریع جدول ${countLabel(table)}`:`Quick review of table ${table}`);
 };
 $('#btnBackToLearn').onclick=()=>{show('lesson')};
 
 /* ============ helpers آزمون ============ */
 function questionHTML(a,b){
-  const qm=(lang==='fa'||lang==='ar')?'؟':'?';
+  const qm=(lang==='fa')?'؟':'?';
   return `<span class="qg">${countLabel(a)}</span> <span class="op">×</span> <span class="qb">${countLabel(b)}</span> <span class="op">=</span> <span class="qm">${qm}</span>`;
 }
 function makeChoices(answer,spread){
@@ -1186,7 +1185,7 @@ function nextPracticeQuestion(){
   if(practiceNum>=10){show('practiceDone');showOutcomeEffect(practiceWrong<=4,'practice');return}
   practiceLocked=false;practiceNum++;
   const a=practiceTable,b=practiceNum,answer=a*b;
-  $('#practiceMeter').textContent=lang==='fa'?`سؤال ${countLabel(practiceNum)} از ۱۰`:lang==='ar'?`السؤال ${countLabel(practiceNum)} من ١٠`:`Question ${practiceNum} of 10`;
+  $('#practiceMeter').textContent=lang==='fa'?`سؤال ${countLabel(practiceNum)} از ۱۰`:`Question ${practiceNum} of 10`;
   $('#practiceQ').innerHTML='<div class="q-line">'+questionHTML(a,b)+'</div>'+diceHTML(a,b);
   $('#practiceFeedback').textContent='';
   announceMultiplicationQuestion(a,b);
@@ -1308,7 +1307,6 @@ function nextTargetRound(){
   updateTargetMeter();
   $('#targetInstruction').innerHTML=lang==='fa'
     ? `همه جفت‌هایی که حاصل‌ضربشان <b>${countLabel(targetCurrentTarget)}</b> می‌شود را پیدا کن`
-    :lang==='ar'?`اعثر على جميع الأزواج التي يكون حاصل ضربها <b>${countLabel(targetCurrentTarget)}</b>`
     : `Find all pairs that multiply to <b>${targetCurrentTarget}</b>`;
   const grid=$('#targetGrid');grid.innerHTML='';
   allCards.forEach(card=>{
@@ -1318,7 +1316,7 @@ function nextTargetRound(){
     btn.onclick=()=>handleTargetTap(btn,card.correct);
     grid.appendChild(btn);
   });
-  speak(lang==='fa'?`عدد هدف ${countLabel(targetCurrentTarget)}. همه جفت‌ها را پیدا کن`:lang==='ar'?`الرقم الهدف ${countLabel(targetCurrentTarget)}. اعثر على جميع الأزواج`:`Target number ${targetCurrentTarget}. Find all pairs`);
+  speak(lang==='fa'?`عدد هدف ${countLabel(targetCurrentTarget)}. همه جفت‌ها را پیدا کن`:`Target number ${targetCurrentTarget}. Find all pairs`);
 }
 function handleTargetTap(btn,isCorrect){
   if(targetLocked)return;
@@ -1330,7 +1328,7 @@ function handleTargetTap(btn,isCorrect){
     sayPraise();
     if(targetFoundPairs===targetTotalPairs){
       targetLocked=true;
-      $('#targetFeedback').textContent=lang==='fa'?'✔️ همه را پیدا کردی!':lang==='ar'?'✔️ لقد وجدتها كلها!':'✔️ Found them all!';
+      $('#targetFeedback').textContent=lang==='fa'?'✔️ همه را پیدا کردی!':'✔️ Found them all!';
       $('#targetFeedback').style.color='#16864e';
       later(()=>{
         $('#targetFeedback').textContent='';
@@ -1348,7 +1346,6 @@ function updateTargetMeter(){
   $('#targetNumber').textContent=countLabel(targetCurrentTarget);
   $('#targetProgress').textContent=lang==='fa'
     ? `مرحله ${countLabel(targetRound)} از ${countLabel(TARGET_ROUNDS)} • پیدا شده: ${countLabel(targetFoundPairs)} از ${countLabel(targetTotalPairs)}`
-    :lang==='ar'?`الجولة ${countLabel(targetRound)} من ${countLabel(TARGET_ROUNDS)} • تم العثور على ${countLabel(targetFoundPairs)} من ${countLabel(targetTotalPairs)}`
     : `Round ${targetRound} of ${TARGET_ROUNDS} • Found: ${targetFoundPairs} of ${targetTotalPairs}`;
 }
 function finishTargetGame(){
@@ -1356,16 +1353,16 @@ function finishTargetGame(){
   if(targetWrongCount>3)stars='⭐⭐';
   if(targetWrongCount>8)stars='⭐';
   $('#targetScore').textContent=stars;
-  $('#targetStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(targetWrongCount)}</b>`:lang==='ar'?`الأخطاء: <b>${countLabel(targetWrongCount)}</b>`:`Mistakes: <b>${targetWrongCount}</b>`;
+  $('#targetStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(targetWrongCount)}</b>`: <b>${countLabel(targetWrongCount)}</b>`:`Mistakes: <b>${targetWrongCount}</b>`;
   show('targetDone');
   showOutcomeEffect(targetWrongCount<=3,'game');
-  speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
+  speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
 }
 $('#targetAgain').onclick=startTargetGame;
 $('#targetBack').onclick=()=>show('gamesPick');
 
 /* ============ حافظه ============ */
-function cardBackChar(){return (lang==='fa'||lang==='ar')?'؟':'?'}
+function cardBackChar(){return (lang==='fa')?'؟':'?'}
 
 $('#btnMemoryGame').onclick=()=>startMemoryGame();
 function startMemoryGame(){
@@ -1383,7 +1380,7 @@ function startMemoryGame(){
   renderMemoryBoard();
   updateMemoryStats();
   show('memoryGame');
-  speak(lang==='fa'?`بازی حافظه جدول ${countLabel(memoryTable)}`:lang==='ar'?`لعبة الذاكرة لجدول الضرب ${countLabel(memoryTable)}`:`Memory game of table ${memoryTable}`);
+  speak(lang==='fa'?`بازی حافظه جدول ${countLabel(memoryTable)}`:`Memory game of table ${memoryTable}`);
 }
 function buildMemoryDeck(table){
   let multipliers=[];
@@ -1402,8 +1399,6 @@ function updateMemoryStats(){
   if(!el)return;
   if(lang==='fa'){
     el.textContent=`جدول ${countLabel(memoryTable)} • جفت: ${countLabel(memoryMatched)}/${countLabel(MEMORY_PAIRS)} • حرکت: ${countLabel(memoryMoves)} • ${countLabel(memorySeconds)} ثانیه`;
-  }else if(lang==='ar'){
-    el.textContent=`الجدول ${countLabel(memoryTable)} • الأزواج: ${countLabel(memoryMatched)}/${countLabel(MEMORY_PAIRS)} • الحركات: ${countLabel(memoryMoves)} • ${countLabel(memorySeconds)} ثانية`;
   }else{
     el.textContent=`Table ${memoryTable} • Pairs: ${memoryMatched}/${MEMORY_PAIRS} • Moves: ${memoryMoves} • ${memorySeconds}s`;
   }
@@ -1460,12 +1455,10 @@ function flipMemoryCard(idx){
       },450);
     }else{
       // در بازی حافظه پاسخ‌های ناموفق پرتکرارند؛ افکت خطا عمداً پخش نمی‌شود.
-      if(e1)e1.classList.add('wrong');
-      if(e2)e2.classList.add('wrong');
       later(()=>{
         if(memoryGameId !== myGameId) return;  // ← timeout کهنه
-        if(e1){e1.classList.remove('wrong',c1.type);e1.classList.add('hidden');e1.textContent=cardBackChar();}
-        if(e2){e2.classList.remove('wrong',c2.type);e2.classList.add('hidden');e2.textContent=cardBackChar();}
+        if(e1){e1.classList.remove(c1.type);e1.classList.add('hidden');e1.textContent=cardBackChar();}
+        if(e2){e2.classList.remove(c2.type);e2.classList.add('hidden');e2.textContent=cardBackChar();}
         memoryFlipped=[];
         memoryLocked=false;
       },800);
@@ -1482,12 +1475,12 @@ function finishMemoryGame(){
   $('#memoryScore').textContent=stars;
   $('#memoryStats').innerHTML=lang==='fa'
     ? `جدول ${countLabel(memoryTable)} • حرکت: <b>${countLabel(memoryMoves)}</b> • زمان: <b>${countLabel(memorySeconds)}</b> ثانیه`
-    :lang==='ar'?`الجدول ${countLabel(memoryTable)} • الحركات: <b>${countLabel(memoryMoves)}</b> • الوقت: <b>${countLabel(memorySeconds)}</b> ثانية`
+    : <b>${countLabel(memoryMoves)}</b> • الوقت: <b>${countLabel(memorySeconds)}</b> ثانية`
     : `Table ${memoryTable} • Moves: <b>${memoryMoves}</b> • Time: <b>${memorySeconds}s</b>`;
   if(!$('#memoryGame').classList.contains('active')) return;  // ← محافظ
   show('memoryDone');
-  showOutcomeEffect(memoryMoves<=idealMoves+3,'game');
-  speak(lang==='fa'?'آفرین! همه جفت‌ها را پیدا کردی!':lang==='ar'?'أحسنت! لقد وجدت جميع الأزواج!':'Great job! You found all the pairs!');
+  showOutcomeEffect(true,'game');
+  speak(lang==='fa'?'آفرین! همه جفت‌ها را پیدا کردی!':'Great job! You found all the pairs!');
 }
 $('#memoryAgain').onclick=startMemoryGame;
 $('#memoryBack').onclick=()=>show('gamesPick');
@@ -1559,9 +1552,9 @@ function nextWhichRound(){
   updateWhichMeter();
   $('#whichInstruction').innerHTML=lang==='fa'
     ? 'فقط یکی از این معادله‌ها درست است. کدام؟'
-    :lang==='ar'?'معادلة واحدة فقط من هذه المعادلات صحيحة. أيّها؟':'Only one of these equations is correct. Which one?';
+    :'Only one of these equations is correct. Which one?';
   renderWhichGrid();
-  speak(lang==='fa'?'کدام معادله درست است؟':lang==='ar'?'أيّ معادلة صحيحة؟':'Which equation is correct?');
+  speak(lang==='fa'?'کدام معادله درست است؟':'Which equation is correct?');
 }
 function handleWhichTap(btn,opt){
   if(whichLocked)return;
@@ -1586,7 +1579,7 @@ function handleWhichTap(btn,opt){
 function updateWhichMeter(){
   $('#whichProgress').textContent=lang==='fa'
     ? `مرحله ${countLabel(whichRound)} از ${countLabel(WHICH_ROUNDS)}`
-    :lang==='ar'?`الجولة ${countLabel(whichRound)} من ${countLabel(WHICH_ROUNDS)}`:`Round ${countLabel(whichRound)} of ${countLabel(WHICH_ROUNDS)}`;
+    :`Round ${countLabel(whichRound)} of ${countLabel(WHICH_ROUNDS)}`;
 }
 function finishWhichGame(){
   let stars='⭐⭐⭐';
@@ -1595,31 +1588,30 @@ function finishWhichGame(){
   $('#whichScore').textContent=stars;
   $('#whichStats').innerHTML=lang==='fa'
     ? `اشتباه: <b>${countLabel(whichWrongCount)}</b>`
-    :lang==='ar'?`الأخطاء: <b>${countLabel(whichWrongCount)}</b>`:`Mistakes: <b>${whichWrongCount}</b>`;
+    : <b>${countLabel(whichWrongCount)}</b>`:`Mistakes: <b>${whichWrongCount}</b>`;
   show('whichDone');
   showOutcomeEffect(whichWrongCount<=3,'game');
-  speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
+  speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
 }
 $('#whichAgain').onclick=startWhichGame;
 $('#whichBack').onclick=()=>show('gamesPick');
 
 /* ============ صحیح یا غلط ============ */
 function tfApplyLang(){
-  const fa=lang==='fa', ar=lang==='ar';
-  $('#btnTFGame').textContent=fa?'✅ صحیح یا غلط؟':ar?'✅ صحيح أم خطأ؟':'✅ True or False?';
-  $('#tfLabel').textContent=fa?'✅ صحیح یا غلط؟':ar?'✅ صحيح أم خطأ؟':'✅ True or False?';
-  $('#tfInstruction').textContent=fa?'این معادله درست است یا غلط؟':ar?'هل هذه المعادلة صحيحة أم خاطئة؟':'Is this equation true or false?';
-  $('#tfTrue').innerHTML=`✔<small>${fa?'صحیح':ar?'صحيح':'True'}</small>`;
-  $('#tfFalse').innerHTML=`✖<small>${fa?'غلط':ar?'خطأ':'False'}</small>`;  $('#tfDoneTitle').textContent=fa?'آفرین! 🎉':ar?'أحسنت! 🎉':'Well done! 🎉';
-  $('#tfAgain').textContent=fa?'🔁 دوباره بازی کن':ar?'🔁 العب مرة أخرى':'🔁 Play again';
-  $('#tfBack').textContent=fa?'🎮 بازگشت به بازی‌ها':ar?'🎮 العودة إلى الألعاب':'🎮 Back to Games';
+  const fa=lang==='fa';
+  $('#btnTFGame').textContent=fa?'✅ صحیح یا غلط؟':'✅ True or False?';
+  $('#tfLabel').textContent=fa?'✅ صحیح یا غلط؟':'✅ True or False?';
+  $('#tfInstruction').textContent=fa?'این معادله درست است یا غلط؟':'Is this equation true or false?';
+  $('#tfTrue').innerHTML=`✔<small>${fa?'صحیح':'True'}</small>`;
+  $('#tfFalse').innerHTML=`✖<small>${fa?'غلط':'False'}</small>`;  $('#tfDoneTitle').textContent=fa?'آفرین! 🎉':'Well done! 🎉';
+  $('#tfAgain').textContent=fa?'🔁 دوباره بازی کن':'🔁 Play again';
+  $('#tfBack').textContent=fa?'🎮 بازگشت به بازی‌ها':'🎮 Back to Games';
   if(tfRound>0)updateTFMeter();
 }
 function updateTFMeter(){
   const r=Math.min(tfRound,TF_ROUNDS);
   $('#tfProgress').textContent=lang==='fa'
     ? `مرحله ${countLabel(r)} از ${countLabel(TF_ROUNDS)}`
-    :lang==='ar'?`الجولة ${countLabel(r)} من ${countLabel(TF_ROUNDS)}`
     : `Round ${countLabel(r)} of ${countLabel(TF_ROUNDS)}`;
 }
 $('#btnTFGame').onclick=()=>startTFGame();
@@ -1650,7 +1642,7 @@ function nextTFRound(){
   ['#tfTrue','#tfFalse'].forEach(s=>{const e=$(s);e.disabled=false;e.classList.remove('correct','wrong');});
   updateTFMeter();
   tfApplyLang();
-  speak(lang==='fa'?'درست است یا غلط؟':lang==='ar'?'صحيح أم خطأ؟':'True or false?');
+  speak(lang==='fa'?'درست است یا غلط؟':'True or false?');
 }
 function answerTF(choice){
   if(tfLocked)return;
@@ -1671,10 +1663,10 @@ function finishTFGame(){
   if(tfWrong>2)stars='⭐⭐';
   if(tfWrong>5)stars='⭐';
   $('#tfScore').textContent=stars;
-  $('#tfStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(tfWrong)}</b>`:lang==='ar'?`الأخطاء: <b>${countLabel(tfWrong)}</b>`:`Mistakes: <b>${tfWrong}</b>`;
+  $('#tfStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(tfWrong)}</b>`: <b>${countLabel(tfWrong)}</b>`:`Mistakes: <b>${tfWrong}</b>`;
   show('tfDone');
   showOutcomeEffect(tfWrong<=2,'game');
-  speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
+  speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
 }
 $('#tfTrue').onclick=()=>answerTF(true);
 $('#tfFalse').onclick=()=>answerTF(false);
@@ -1686,22 +1678,21 @@ const MATCH_ROUNDS=3;
 let matchRound=0,matchMistakes=0,matchLocked=false,matchItems=[],matchChips=[],matchSel=null,matchDrag=null,matchNoClickUntil=0;
 function matchCount(){return window.innerHeight<620?4:5}
 function matchApplyLang(){
-  const fa=lang==='fa', ar=lang==='ar';
-  $('#btnMatchGame').textContent=fa?'✋ بکش و بگذار':ar?'✋ اسحب وأفلت':'✋ Drag & Drop';
-  $('#matchLabel').textContent=fa?'✋ بکش و بگذار':ar?'✋ اسحب وأفلت':'✋ Drag & Drop';
+  const fa=lang==='fa';
+  $('#btnMatchGame').textContent=fa?'✋ بکش و بگذار':'✋ Drag & Drop';
+  $('#matchLabel').textContent=fa?'✋ بکش و بگذار':'✋ Drag & Drop';
   $('#matchInstruction').textContent=fa
     ?'جواب هر سؤال را بکش و در مربع خالی بگذار.'
-    :ar?'اسحب إجابة كل سؤال وضعها في المربع الفارغ.':'Drag each answer into its empty box.';
-  $('#matchDoneTitle').textContent=fa?'آفرین! 🎉':ar?'أحسنت! 🎉':'Well done! 🎉';
-  $('#matchAgain').textContent=fa?'🔁 دوباره بازی کن':ar?'🔁 العب مرة أخرى':'🔁 Play again';
-  $('#matchBack').textContent=fa?'🎮 بازگشت به بازی‌ها':ar?'🎮 العودة إلى الألعاب':'🎮 Back to Games';
+    :'Drag each answer into its empty box.';
+  $('#matchDoneTitle').textContent=fa?'آفرین! 🎉':'Well done! 🎉';
+  $('#matchAgain').textContent=fa?'🔁 دوباره بازی کن':'🔁 Play again';
+  $('#matchBack').textContent=fa?'🎮 بازگشت به بازی‌ها':'🎮 Back to Games';
   if(matchRound>0)updateMatchMeter();
 }
 function updateMatchMeter(){
   const r=Math.min(matchRound,MATCH_ROUNDS);
   $('#matchProgress').textContent=lang==='fa'
     ?`مرحله ${countLabel(r)} از ${countLabel(MATCH_ROUNDS)}`
-    :lang==='ar'?`الجولة ${countLabel(r)} من ${countLabel(MATCH_ROUNDS)}`
     :`Round ${countLabel(r)} of ${countLabel(MATCH_ROUNDS)}`;
 }
 $('#btnMatchGame').onclick=()=>startMatchGame();
@@ -1736,7 +1727,7 @@ function nextMatchRound(){
   matchItems=items;
   matchChips=shuffle([...items.map((it,i)=>({id:'c'+i,val:it.ans,used:false,extra:false})),{id:'cx',val:wrong,used:false,extra:true}]);
   renderMatch();updateMatchMeter();matchApplyLang();
-  speak(lang==='fa'?'جواب‌ها را در جای درست بگذار':lang==='ar'?'ضع كل إجابة في مكانها الصحيح':'Put the answers in the right place');
+  speak(lang==='fa'?'جواب‌ها را در جای درست بگذار':'Put the answers in the right place');
 }
 function renderMatch(){
   $('#matchRows').innerHTML=matchItems.map((it,i)=>`<div class="dm-row"><div class="dm-q"><span class="qg">${countLabel(it.a)}</span> × <span class="qb">${countLabel(it.b)}</span> =</div><div class="dm-slot${it.done?' ok':''}" data-i="${i}">${it.done?countLabel(it.ans):''}</div></div>`).join('');
@@ -1759,7 +1750,7 @@ function tryPlace(chipId,slotEl){
     sayPraise();renderMatch();
     if(matchItems.every(x=>x.done)){
       matchLocked=true;
-      $('#matchFeedback').textContent=lang==='fa'?'✔️ آفرین!':lang==='ar'?'✔️ أحسنت!':'✔️ Well done!';
+      $('#matchFeedback').textContent=lang==='fa'?'✔️ آفرین!':'✔️ Well done!';
       $('#matchFeedback').style.color='#16864e';
       later(nextMatchRound,1600);
     }
@@ -1826,10 +1817,10 @@ function finishMatchGame(){
   if(matchMistakes>2)stars='⭐⭐';
   if(matchMistakes>5)stars='⭐';
   $('#matchScore').textContent=stars;
-  $('#matchStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(matchMistakes)}</b>`:lang==='ar'?`الأخطاء: <b>${countLabel(matchMistakes)}</b>`:`Mistakes: <b>${matchMistakes}</b>`;
+  $('#matchStats').innerHTML=lang==='fa'?`اشتباه: <b>${countLabel(matchMistakes)}</b>`: <b>${countLabel(matchMistakes)}</b>`:`Mistakes: <b>${matchMistakes}</b>`;
   show('matchDone');
   showOutcomeEffect(matchMistakes<=2,'game');
-  speak(lang==='fa'?'آفرین! بازی تمام شد':lang==='ar'?'أحسنت! انتهت اللعبة':'Great job! Game finished');
+  speak(lang==='fa'?'آفرین! بازی تمام شد':'Great job! Game finished');
 }
 $('#matchAgain').onclick=startMatchGame;
 $('#matchBack').onclick=()=>show('gamesPick');
@@ -1875,9 +1866,9 @@ function renderQuizQuestion(){
   const{a,b}=quizList[quizIndex];
   const answer=a*b;
   if(isReviewing){
-    $('#quizMeter').textContent=lang==='fa'?`مرور اشتباهات — سؤال ${countLabel(quizIndex+1)} از ${countLabel(quizList.length)}`:lang==='ar'?`مراجعة الأخطاء — السؤال ${countLabel(quizIndex+1)} من ${countLabel(quizList.length)}`:`Review — Question ${quizIndex+1} of ${quizList.length}`;
+    $('#quizMeter').textContent=lang==='fa'?`مرور اشتباهات — سؤال ${countLabel(quizIndex+1)} از ${countLabel(quizList.length)}`:`Review — Question ${quizIndex+1} of ${quizList.length}`;
   }else{
-    $('#quizMeter').textContent=lang==='fa'?`سؤال ${countLabel(quizIndex+1)} از ${countLabel(quizList.length)}`:lang==='ar'?`السؤال ${countLabel(quizIndex+1)} من ${countLabel(quizList.length)}`:`Question ${quizIndex+1} of ${quizList.length}`;
+    $('#quizMeter').textContent=lang==='fa'?`سؤال ${countLabel(quizIndex+1)} از ${countLabel(quizList.length)}`:`Question ${quizIndex+1} of ${quizList.length}`;
   }
   $('#quizQ').innerHTML=questionHTML(a,b);
   $('#quizFeedback').textContent='';
@@ -1931,7 +1922,7 @@ function answerQuiz(btn,v,correct){
   }else{
     btn.classList.add('wrong');
     document.querySelectorAll('#answers .choice').forEach(x=>{
-      const n=Number(x.textContent.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+      const n=Number(x.textContent.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
       if(n===correct)x.classList.add('correct');
     });
     sayWrong();
@@ -1948,12 +1939,12 @@ function finishQuiz(){
   $('#quizScore').textContent=countLabel(quizScore)+' / '+countLabel(quizList.length);
   show('quizDone');
   if(!isReviewing)showOutcomeEffect(quizScore>=quizList.length*0.7,'quiz');
-  speak(quizScore>=quizList.length*0.7?praise():(lang==='fa'?'باز هم تمرین کن!':lang==='ar'?'واصل التدريب!':'Keep practicing!'));
+  speak(quizScore>=quizList.length*0.7?praise():(lang==='fa'?'باز هم تمرین کن!':'Keep practicing!'));
   if(wrongAnswers.length>0&&!isReviewing){
     $('#quizReviewBtn').style.display='flex';
     $('#quizReviewBtn').textContent=lang==='fa'
       ? `🔍 مرور اشتباهات (${countLabel(wrongAnswers.length)})`
-      : lang==='ar'?`🔍 مراجعة الأخطاء (${countLabel(wrongAnswers.length)})`:`🔍 Review Mistakes (${countLabel(wrongAnswers.length)})`;
+      :`🔍 Review Mistakes (${countLabel(wrongAnswers.length)})`;
   }else{
     $('#quizReviewBtn').style.display='none';
   }
@@ -2038,9 +2029,9 @@ function answerDuel(player,btn,val,correct){
 function finishDuel(){
   $('#duelFinalScore').textContent=countLabel(duelP1Score)+' - '+countLabel(duelP2Score);
   let winnerText='';
-  if(duelP1Score>duelP2Score)winnerText=lang==='fa'?'🏆 بازیکن بالا برنده شد!':lang==='ar'?'🏆 فاز اللاعب العلوي!':'🏆 Top Player Wins!';
-  else if(duelP2Score>duelP1Score)winnerText=lang==='fa'?'🏆 بازیکن پایین برنده شد!':lang==='ar'?'🏆 فاز اللاعب السفلي!':'🏆 Bottom Player Wins!';
-  else winnerText=lang==='fa'?'🤝 مساوی شد!':lang==='ar'?'🤝 تعادل!':'🤝 It\'s a Tie!';
+  if(duelP1Score>duelP2Score)winnerText=lang==='fa'?'🏆 بازیکن بالا برنده شد!':'🏆 Top Player Wins!';
+  else if(duelP2Score>duelP1Score)winnerText=lang==='fa'?'🏆 بازیکن پایین برنده شد!':'🏆 Bottom Player Wins!';
+  else winnerText=lang==='fa'?'🤝 مساوی شد!':'🤝 It\'s a Tie!';
   $('#duelWinnerText').textContent=winnerText;
   show('duelDone');
   showOutcomeEffect(duelP1Score===duelP2Score||duelP1Score>duelP2Score||duelP2Score>duelP1Score,'duel');
@@ -2061,82 +2052,82 @@ function setLang(v){
   lang=v;
   document.documentElement.lang=v;
   document.documentElement.dir=v==='en'?'ltr':'rtl';
-  document.title=v==='fa'?'جدول ضرب هوشمند':v==='ar'?'جدول الضرب الذكي':'Smart Multiplication Table';
-  $('#brand').textContent=v==='fa'?'جدول ضرب هوشمند':v==='ar'?'جدول الضرب الذكي':'Smart Multiplication Table';
+  document.title=v==='fa'?'جدول ضرب هوشمند':'Smart Multiplication Table';
+  $('#brand').textContent=v==='fa'?'جدول ضرب هوشمند':'Smart Multiplication Table';
   $('#brand').classList.toggle('en',v==='en');
-  $('#back').textContent=v==='fa'?'بازگشت':v==='ar'?'رجوع':'Back';
-  $('#btnLearn').textContent=v==='fa'?'📚 آموزش':v==='ar'?'📚 تعلّم':'📚 Learn';
-  $('#btnPractice').textContent=v==='fa'?'🌟 تمرین':v==='ar'?'🌟 تدريب':'🌟 Practice';
-  $('#btnGames').textContent=v==='fa'?'🎮 بازی':v==='ar'?'🎮 ألعاب':'🎮 Games';
-  $('#btnQuiz').querySelector('span').textContent=v==='fa'?'آزمون':v==='ar'?'اختبار':'Quiz';
-  $('#btnQuiz').setAttribute('aria-label',v==='fa'?'آزمون':v==='ar'?'اختبار':'Quiz');
-  $('#btnSettings').querySelector('span').textContent=v==='fa'?'تنظیمات':v==='ar'?'الإعدادات':'Settings';
-  $('#btnSettings').setAttribute('aria-label',v==='fa'?'تنظیمات':v==='ar'?'الإعدادات':'Settings');
+  $('#back').textContent=v==='fa'?'بازگشت':'Back';
+  $('#btnLearn').textContent=v==='fa'?'📚 آموزش':'📚 Learn';
+  $('#btnPractice').textContent=v==='fa'?'🌟 تمرین':'🌟 Practice';
+  $('#btnGames').textContent=v==='fa'?'🎮 بازی':'🎮 Games';
+  $('#btnQuiz').querySelector('span').textContent=v==='fa'?'آزمون':'Quiz';
+  $('#btnQuiz').setAttribute('aria-label',v==='fa'?'آزمون':'Quiz');
+  $('#btnSettings').querySelector('span').textContent=v==='fa'?'تنظیمات':'Settings';
+  $('#btnSettings').setAttribute('aria-label',v==='fa'?'تنظیمات':'Settings');
   $('#btnSupport').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportTitle').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
-  $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':v==='ar'?'تطبيق جدول الضرب الذكي مجاني وبدون إعلانات. إذا ساعدك التطبيق على التعلّم وترغب في المساهمة في تطويره، يمكنك دعمنا بشكل اختياري تماماً. سيظل استخدام التطبيق مجانياً دائماً.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
+  $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
   $('#support100').textContent=v==='fa'?'۱۰۰ هزار تومان':'100,000 toman';
   $('#support200').textContent=v==='fa'?'۲۰۰ هزار تومان':'200,000 toman';
   $('#support300').textContent=v==='fa'?'۳۰۰ هزار تومان':'300,000 toman';
-  $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':v==='ar'?'مبلغ من اختيارك':'Other Amount';
-  $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':v==='ar'?'رقم البطاقة':'Card Number';
-  $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':v==='ar'?'باسم: ميثم قاضي محسني':'Account holder: Meysam Ghazi Mohseni';
-  $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':v==='ar'?'📋 نسخ رقم البطاقة':'📋 Copy card number';
-  $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':v==='ar'?'الدعم اختياري تماماً ولا تعتمد أي ميزة في التطبيق على الدفع.':'Every contribution makes a difference. Thank you for supporting free education.';
+  $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':'Other Amount';
+  $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':'Card Number';
+  $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی': ميثم قاضي محسني':'Account holder: Meysam Ghazi Mohseni';
+  $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':'📋 Copy card number';
+  $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':'Every contribution makes a difference. Thank you for supporting free education.';
 
-  $('#gamesPickTitle').textContent=v==='fa'?'یک بازی انتخاب کن':v==='ar'?'اختر لعبة':'Choose a game';
-  $('#btnTargetGame').textContent=v==='fa'?'🎯 عدد هدف':v==='ar'?'🎯 الرقم الهدف':'🎯 Target Number';
-  $('#btnMemoryGame').textContent=v==='fa'?'🃏 بازی حافظه':v==='ar'?'🃏 لعبة الذاكرة':'🃏 Memory Game';
-  $('#btnWhichGame').textContent=v==='fa'?'🔍 کدام درست است؟':v==='ar'?'🔍 أيّها صحيح؟':'🔍 Which is correct?';
+  $('#gamesPickTitle').textContent=v==='fa'?'یک بازی انتخاب کن':'Choose a game';
+  $('#btnTargetGame').textContent=v==='fa'?'🎯 عدد هدف':'🎯 Target Number';
+  $('#btnMemoryGame').textContent=v==='fa'?'🃏 بازی حافظه':'🃏 Memory Game';
+  $('#btnWhichGame').textContent=v==='fa'?'🔍 کدام درست است؟':'🔍 Which is correct?';
 
-  $('#chooseTitle').textContent=v==='fa'?'جدول مورد نظر را انتخاب کن':v==='ar'?'اختر جدول الضرب':'Choose a multiplication table';
-  $('#lessonHint').textContent=v==='fa'?'به تصویرها نگاه کن و با هم بشماریم.':v==='ar'?'انظر إلى الصور ولنعدّ معاً.':"Look at the pictures and let's count together.";
-  $('#practiceTitle').textContent=v==='fa'?'کدام جدول را می‌خواهی تمرین کنی؟':v==='ar'?'أي جدول تريد أن تتدرّب عليه؟':'Which table do you want to practice?';
-  $('#practiceDoneTitle').textContent=v==='fa'?'تمرین تمام شد 🌟':v==='ar'?'انتهى التدريب 🌟':'Practice finished 🌟';
-  $('#practiceDoneText').textContent=v==='fa'?'۱۰ سؤال از جدول انتخابی را پاسخ دادی.':v==='ar'?'لقد أجبت عن ١٠ أسئلة من الجدول الذي اخترته.':'You answered 10 questions from the chosen table.';
-  $('#practiceAgain').textContent=v==='fa'?'انتخاب جدول دیگر':v==='ar'?'اختر جدولاً آخر':'Choose another table';
+  $('#chooseTitle').textContent=v==='fa'?'جدول مورد نظر را انتخاب کن':'Choose a multiplication table';
+  $('#lessonHint').textContent=v==='fa'?'به تصویرها نگاه کن و با هم بشماریم.':"Look at the pictures and let's count together.";
+  $('#practiceTitle').textContent=v==='fa'?'کدام جدول را می‌خواهی تمرین کنی؟':'Which table do you want to practice?';
+  $('#practiceDoneTitle').textContent=v==='fa'?'تمرین تمام شد 🌟':'Practice finished 🌟';
+  $('#practiceDoneText').textContent=v==='fa'?'۱۰ سؤال از جدول انتخابی را پاسخ دادی.':'You answered 10 questions from the chosen table.';
+  $('#practiceAgain').textContent=v==='fa'?'انتخاب جدول دیگر':'Choose another table';
 
-  $('#targetLabel').textContent=v==='fa'?'🎯 عدد هدف':v==='ar'?'🎯 الرقم الهدف':'🎯 Target';
-  $('#targetDoneTitle').textContent=v==='fa'?'آفرین! 🎉':v==='ar'?'أحسنت! 🎉':'Well done! 🎉';
-  $('#targetAgain').textContent=v==='fa'?'🔁 دوباره بازی کن':v==='ar'?'🔁 العب مرة أخرى':'🔁 Play again';
-  $('#targetBack').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':v==='ar'?'🎮 العودة إلى الألعاب':'🎮 Back to Games';
+  $('#targetLabel').textContent=v==='fa'?'🎯 عدد هدف':'🎯 Target';
+  $('#targetDoneTitle').textContent=v==='fa'?'آفرین! 🎉':'Well done! 🎉';
+  $('#targetAgain').textContent=v==='fa'?'🔁 دوباره بازی کن':'🔁 Play again';
+  $('#targetBack').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':'🎮 Back to Games';
 
-  $('#memoryDoneTitle').textContent=v==='fa'?'آفرین! 🎉':v==='ar'?'أحسنت! 🎉':'Well done! 🎉';
-  $('#memoryAgain').textContent=v==='fa'?'🔁 دوباره بازی کن':v==='ar'?'🔁 العب مرة أخرى':'🔁 Play again';
-  $('#memoryBack').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':v==='ar'?'🎮 العودة إلى الألعاب':'🎮 Back to Games';
-  $('#memoryRestart').textContent=v==='fa'?'🔄 شروع دوباره':v==='ar'?'🔄 إعادة البدء':'🔄 Restart';
+  $('#memoryDoneTitle').textContent=v==='fa'?'آفرین! 🎉':'Well done! 🎉';
+  $('#memoryAgain').textContent=v==='fa'?'🔁 دوباره بازی کن':'🔁 Play again';
+  $('#memoryBack').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':'🎮 Back to Games';
+  $('#memoryRestart').textContent=v==='fa'?'🔄 شروع دوباره':'🔄 Restart';
 
-  $('#whichLabel').textContent=v==='fa'?'🔍 کدام درست است؟':v==='ar'?'🔍 أيّها صحيح؟':'🔍 Which is correct?';
-  $('#whichDoneTitle').textContent=v==='fa'?'آفرین! 🎉':v==='ar'?'أحسنت! 🎉':'Well done! 🎉';
-  $('#whichAgain').textContent=v==='fa'?'🔁 دوباره بازی کن':v==='ar'?'🔁 العب مرة أخرى':'🔁 Play again';
-  $('#whichBack').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':v==='ar'?'🎮 العودة إلى الألعاب':'🎮 Back to Games';
+  $('#whichLabel').textContent=v==='fa'?'🔍 کدام درست است؟':'🔍 Which is correct?';
+  $('#whichDoneTitle').textContent=v==='fa'?'آفرین! 🎉':'Well done! 🎉';
+  $('#whichAgain').textContent=v==='fa'?'🔁 دوباره بازی کن':'🔁 Play again';
+  $('#whichBack').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':'🎮 Back to Games';
 
   tfApplyLang();
   matchApplyLang();
 
-  $('#quizPickTitle').textContent=v==='fa'?'سطح و نوع آزمون را انتخاب کن':v==='ar'?'اختر مستوى الاختبار ونوعه':'Choose quiz level and type';
-  $('#lvEasy').textContent=v==='fa'?'🌱 آسان — ۲۴ سؤال':v==='ar'?'🌱 سهل — ٢٤ سؤالاً':'🌱 Easy — 24 questions';
-  $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۳۲ سؤال':v==='ar'?'🧠 متوسط — ٣٢ سؤالاً':'🧠 Medium — 32 questions';
-  $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':v==='ar'?'🔥 صعب — ٤٠ سؤالاً':'🔥 Hard — 40 questions';
-  $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':v==='ar'?'⌨️ اختبار كتابي':'⌨️ Written Quiz';
-  $('#lvDuel').textContent=v==='fa'?'⚔️ مسابقه دو نفره':v==='ar'?'⚔️ منافسة لاعبين':'⚔️ Two-Player Duel';
-  $('#quizDoneTitle').textContent=v==='fa'?'آزمون تمام شد':v==='ar'?'انتهى الاختبار':'Quiz finished';
-  $('#quizAgain').textContent=v==='fa'?'🔁 دوباره همین سطح':v==='ar'?'🔁 أعد المستوى نفسه':'🔁 Play again';
-  $('#quizPickAgain').textContent=v==='fa'?'🎚 انتخاب سطح دیگر':v==='ar'?'🎚 اختر مستوى آخر':'🎚 Change level';
-  $('#keySubmit').textContent=v==='fa'?'ثبت':v==='ar'?'إرسال':'Submit';
+  $('#quizPickTitle').textContent=v==='fa'?'سطح و نوع آزمون را انتخاب کن':'Choose quiz level and type';
+  $('#lvEasy').textContent=v==='fa'?'🌱 آسان — ۲۴ سؤال':'🌱 Easy — 24 questions';
+  $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۳۲ سؤال':'🧠 Medium — 32 questions';
+  $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':'🔥 Hard — 40 questions';
+  $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':'⌨️ Written Quiz';
+  $('#lvDuel').textContent=v==='fa'?'⚔️ مسابقه دو نفره':'⚔️ Two-Player Duel';
+  $('#quizDoneTitle').textContent=v==='fa'?'آزمون تمام شد':'Quiz finished';
+  $('#quizAgain').textContent=v==='fa'?'🔁 دوباره همین سطح':'🔁 Play again';
+  $('#quizPickAgain').textContent=v==='fa'?'🎚 انتخاب سطح دیگر':'🎚 Change level';
+  $('#keySubmit').textContent=v==='fa'?'ثبت':'Submit';
   document.querySelectorAll('.key[data-d]').forEach(k=>k.textContent=countLabel(k.dataset.d));
-  $('#btnQuickReview').textContent=v==='fa'?'🔍 مرور سریع':v==='ar'?'🔍 مراجعة سريعة':'🔍 Quick Review';
-  $('#btnBackToLearn').textContent=v==='fa'?'🔙 بازگشت به آموزش':v==='ar'?'🔙 العودة إلى التعلّم':'🔙 Back to Learn';
-  $('#duelDoneTitle').textContent=v==='fa'?'پایان مسابقه!':v==='ar'?'انتهت المنافسة!':'Game Over!';
-  $('#duelAgainBtn').textContent=v==='fa'?'🔁 مسابقه مجدد':v==='ar'?'🔁 أعد المنافسة':'🔁 Play Again';
-  $('#duelBackBtn').textContent=v==='fa'?'🎚 بازگشت به منو':v==='ar'?'🎚 العودة إلى القائمة':'🎚 Back to Menu';
-  $('#settingsTitle').textContent=v==='fa'?'تنظیمات':v==='ar'?'الإعدادات':'Settings';
-  $('#langLabel').textContent=v==='fa'?'زبان برنامه':v==='ar'?'لغة التطبيق':'App Language';
-  $('#faBtn').textContent=v==='fa'?'فارسی':v==='ar'?'الفارسية':'Persian';
+  $('#btnQuickReview').textContent=v==='fa'?'🔍 مرور سریع':'🔍 Quick Review';
+  $('#btnBackToLearn').textContent=v==='fa'?'🔙 بازگشت به آموزش':'🔙 Back to Learn';
+  $('#duelDoneTitle').textContent=v==='fa'?'پایان مسابقه!':'Game Over!';
+  $('#duelAgainBtn').textContent=v==='fa'?'🔁 مسابقه مجدد':'🔁 Play Again';
+  $('#duelBackBtn').textContent=v==='fa'?'🎚 بازگشت به منو':'🎚 Back to Menu';
+  $('#settingsTitle').textContent=v==='fa'?'تنظیمات':'Settings';
+  $('#langLabel').textContent=v==='fa'?'زبان برنامه':'App Language';
+  $('#faBtn').textContent=v==='fa'?'فارسی':'Persian';
   $('#enBtn').textContent='English';
-  $('#teacherLabel').textContent=v==='fa'?'شخصیت دانش‌آموز':v==='ar'?'شخصية الطالب':'Student Character';
-  $('#girlBtn').textContent=v==='fa'?'دختر':v==='ar'?'فتاة':'Girl';
-  $('#boyBtn').textContent=v==='fa'?'پسر':v==='ar'?'فتى':'Boy';
+  $('#teacherLabel').textContent=v==='fa'?'شخصیت دانش‌آموز':'Student Character';
+  $('#girlBtn').textContent=v==='fa'?'دختر':'Girl';
+  $('#boyBtn').textContent=v==='fa'?'پسر':'Boy';
   applySettingsLang();
   $('#faBtn').classList.toggle('on',v==='fa');
   $('#enBtn').classList.toggle('on',v==='en');
@@ -2144,7 +2135,7 @@ function setLang(v){
   renderTables();
   if($('#lesson').classList.contains('active'))renderLesson();
   if($('#quickReview').classList.contains('active')){
-    $('#qrEq').innerHTML=`<span class="ans" style="font-size:clamp(40px,10vw,70px);">${lang==='fa'?'مرور سریع':lang==='ar'?'مراجعة سريعة':'Quick Review'}</span>`;
+    $('#qrEq').innerHTML=`<span class="ans" style="font-size:clamp(40px,10vw,70px);">${lang==='fa'?'مرور سریع':'Quick Review'}</span>`;
     renderQuickReview(table);
   }
   if($('#practice').classList.contains('active'))renderPracticeTables();
@@ -2153,7 +2144,6 @@ function setLang(v){
     updateTargetMeter();
     $('#targetInstruction').innerHTML=lang==='fa'
       ?`همه جفت‌هایی که حاصل‌ضربشان <b>${countLabel(targetCurrentTarget)}</b> می‌شود را پیدا کن`
-      :lang==='ar'?`اعثر على جميع الأزواج التي يكون حاصل ضربها <b>${countLabel(targetCurrentTarget)}</b>`
       :`Find all pairs that multiply to <b>${targetCurrentTarget}</b>`;
   }
   if($('#memoryGame').classList.contains('active')){
@@ -2164,7 +2154,6 @@ function setLang(v){
     updateWhichMeter();
     $('#whichInstruction').innerHTML=lang==='fa'
       ?'فقط یکی از این معادله‌ها درست است. کدام؟'
-      :lang==='ar'?'معادلة واحدة فقط من هذه المعادلات صحيحة. أيّها؟'
       :'Only one of these equations is correct. Which one?';
     renderWhichGrid();
   }
@@ -2195,7 +2184,7 @@ const APP_VERSION='1.0.0';
    rate:    لینک صفحهٔ برنامه در بازار/مایکت/گوگل‌پلی
    share:   لینک دانلود یا صفحهٔ برنامه (برای معرفی به دوستان)
    contact: مثلاً 'mailto:you@example.com' یا 'https://t.me/your_id' */
-const APP_LINKS={rate:'https://cafebazaar.ir/app/com.mgh2010sss.zarbtasviri',share:'',contact:'mailto:mgh2010sss@gmail.com'};
+const APP_LINKS={rate:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand',share:'',contact:'mailto:mgh2010sss@gmail.com'};
 const SET_TXT={
   fa:{
     sound:'صدای برنامه',on:'روشن',off:'خاموش',
@@ -2227,17 +2216,6 @@ const SET_TXT={
     shareCopied:'Share text copied; send it to your friends.',
     shareFail:'Sharing is not available in this browser.',
     soundOnMsg:'Sound is on.',soundOffMsg:'Sound is off.',
-  }
-  ,ar:{
-    sound:'صوت التطبيق',on:'تشغيل',off:'إيقاف',
-    rate:'قيّم التطبيق',share:'شارك مع الأصدقاء',contact:'اتصل بنا / أرسل اقتراحاً',
-    aboutSum:'من نحن',helpSum:'❓ المساعدة',privacySum:'الخصوصية',
-    about:'«جدول الضرب الذكي» يساعد الأطفال على تعلّم جداول الضرب من ١ إلى ١٠ بالصور والتدريب والألعاب والاختبارات. التطبيق خالٍ من الإعلانات.',
-    help:'عزيزي الطالب، ابدأ بقسم التعلّم، ثم أكمل التدريب، وبعد ذلك جرّب الألعاب والاختبارات. لا تقلق من الإجابات الخاطئة؛ فالأخطاء جزء من التعلّم. التدريب القليل كل يوم يساعدك على إتقان جداول الضرب.',
-    privacy:'لا يحتاج التطبيق إلى حساب ولا يجمع معلومات شخصية. يتم حفظ اللغة وشخصية المعلّم وإعداد الصوت على هذا الجهاز فقط. عند استخدام الميكروفون قد تتم معالجة الصوت بواسطة خدمة التعرّف على الكلام في المتصفح أو الجهاز.',
-    version:'الإصدار ',rateNo:'سيتم تفعيل التقييم بعد نشر التطبيق في المتجر.',contactNo:'لم يتم إضافة وسيلة اتصال بعد.',
-    shareText:'تعلّم جداول الضرب بالصور والألعاب مع «جدول الضرب الذكي»! 🎓',shareCopied:'تم نسخ نص المشاركة.',shareFail:'المشاركة غير متاحة في هذا المتصفح.',
-    soundOnMsg:'تم تشغيل الصوت.',soundOffMsg:'تم إيقاف الصوت.',
   }
 
 };
@@ -2278,7 +2256,7 @@ function applySettingsLang(){
   $('#privacySum').innerHTML='<span class="setting-icon privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5.2c0 4.5-2.9 7.7-7 9.8-4.1-2.1-7-5.3-7-9.8V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><span>'+t.privacySum+'</span>';$('#privacyText').textContent=t.privacy;
   const ver=APP_VERSION;
   $('#versionTxt').textContent=t.version+ver;
-  $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی':lang==='ar'?'المطوّر: ميثم قاضي محسني':'Developer: Meysam Ghazi Mohseni';
+  $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی': ميثم قاضي محسني':'Developer: Meysam Ghazi Mohseni';
   $('#soundOnBtn').classList.toggle('on',soundOn);
   $('#soundOffBtn').classList.toggle('on',!soundOn);
 }
@@ -2309,9 +2287,9 @@ $('#copySupportCard').onclick=async()=>{
       const ok=document.execCommand('copy');field.remove();
       if(!ok)throw new Error('copy failed');
     }
-    toast(lang==='fa'?'شماره کارت کپی شد.':lang==='ar'?'تم نسخ رقم البطاقة.':'Card number copied.');
+    toast(lang==='fa'?'شماره کارت کپی شد.':'Card number copied.');
   }catch(e){
-    toast(lang==='fa'?'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.':lang==='ar'?'تعذّر النسخ التلقائي؛ حدّد رقم البطاقة يدوياً.':'Automatic copy failed; please select the card number manually.');
+    toast(lang==='fa'?'کپی خودکار انجام نشد؛ شماره کارت را دستی انتخاب کنید.':'Automatic copy failed; please select the card number manually.');
   }
 };
 $('#support100').onclick=()=>showSupportCard($('#support100'));
