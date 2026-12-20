@@ -1475,7 +1475,6 @@ function finishMemoryGame(){
   $('#memoryScore').textContent=stars;
   $('#memoryStats').innerHTML=lang==='fa'
     ? `جدول ${countLabel(memoryTable)} • حرکت: <b>${countLabel(memoryMoves)}</b> • زمان: <b>${countLabel(memorySeconds)}</b> ثانیه`
-    : <b>${countLabel(memoryMoves)}</b> • الوقت: <b>${countLabel(memorySeconds)}</b> ثانية`
     : `Table ${memoryTable} • Moves: <b>${memoryMoves}</b> • Time: <b>${memorySeconds}s</b>`;
   if(!$('#memoryGame').classList.contains('active')) return;  // ← محافظ
   show('memoryDone');
