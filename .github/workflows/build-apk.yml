@@ -179,11 +179,27 @@ jobs:
 
           """
               s = s.replace("android {", "android {\n" + block, 1)
-          if "signingConfig signingConfigs.release" not in s:
-              marker = "        release {"
-              if marker not in s:
-                  raise SystemExit("Could not find release buildType in generated Gradle file")
-              s = s.replace(marker, marker + "\n            signingConfig signingConfigs.release", 1)
+          import re
+          # Put signingConfig only inside buildTypes.release.
+          bt = re.search(r'\bbuildTypes\s*\{', s)
+          if not bt:
+              raise SystemExit("Could not find buildTypes block")
+          rel = re.search(r'\brelease\s*\{', s[bt.end():])
+          if not rel:
+              raise SystemExit("Could not find buildTypes.release block")
+          pos = bt.end() + rel.end()
+          # Check this release block before adding the signing line.
+          depth = 1
+          i = pos
+          while i < len(s) and depth:
+              if s[i] == '{': depth += 1
+              elif s[i] == '}': depth -= 1
+              i += 1
+          if depth:
+              raise SystemExit("Unclosed buildTypes.release block")
+          block = s[pos:i]
+          if "signingConfig signingConfigs.release" not in block:
+              s = s[:pos] + "\n            signingConfig signingConfigs.release" + s[pos:]
           p.write_text(s)
           PY
 
