@@ -2341,7 +2341,19 @@ function playLessonNavigationEffect(){
   if(!soundOn)return;
   try{
     const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
-    if(!feedbackAudioContext){feedbackAudioContext=new Ctx();feedbackMaster=feedbackAudioContext.createGain();feedbackMaster.gain.value=.18;feedbackMaster.connect(feedbackAudioContext.destination);}
+    if(!feedbackAudioContext){
+      feedbackAudioContext=new Ctx();
+      const limiter=feedbackAudioContext.createDynamicsCompressor();
+      limiter.threshold.value=-10;
+      limiter.knee.value=5;
+      limiter.ratio.value=10;
+      limiter.attack.value=.003;
+      limiter.release.value=.12;
+      feedbackMaster=feedbackAudioContext.createGain();
+      feedbackMaster.gain.value=.96;
+      feedbackMaster.connect(limiter);
+      limiter.connect(feedbackAudioContext.destination);
+    }
     const ctx=feedbackAudioContext;if(ctx.state==='suspended')ctx.resume();
     const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
     osc.type='triangle';osc.frequency.setValueAtTime(784,t);osc.frequency.setValueAtTime(988,t+.075);osc.frequency.setValueAtTime(1175,t+.15);
