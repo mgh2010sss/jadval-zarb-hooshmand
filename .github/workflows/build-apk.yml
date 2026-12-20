@@ -190,7 +190,13 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease
-          APK="app/build/outputs/apk/release/app-release.apk"
+          APK="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          if [ -z "$APK" ]; then
+            echo "::error::Release APK was not found. Available output files:"
+            find app/build/outputs -maxdepth 5 -type f -print || true
+            exit 1
+          fi
+          echo "Found APK: $APK"
           APKSIGNER="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner"
           "$APKSIGNER" verify --verbose "$APK"
           mkdir -p ../dist
