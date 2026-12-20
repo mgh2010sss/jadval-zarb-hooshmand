@@ -52,7 +52,7 @@ jobs:
           EOF
           cat > capacitor.config.json <<'EOF'
           {
-            "appId": "com.mgh2010sss.zarbtasviri",
+            "appId": "com.mgh2010sss.jadvalzarbhooshmand",
             "appName": "جدول ضرب هوشمند",
             "webDir": "www",
             "bundledWebRuntime": false
@@ -77,8 +77,8 @@ jobs:
               content = content.replace("<application", query + "    <application", 1)
               manifest.write_text(content)
           PY
-          cat > android/app/src/main/java/com/mgh2010sss/zarbtasviri/MainActivity.java <<'EOF'
-          package com.mgh2010sss.zarbtasviri;
+          cat > android/app/src/main/java/com/mgh2010sss/jadvalzarbhooshmand/MainActivity.java <<'EOF'
+          package com.mgh2010sss.jadvalzarbhooshmand;
 
           import android.os.Bundle;
           import android.view.View;
