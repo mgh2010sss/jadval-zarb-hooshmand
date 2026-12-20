@@ -918,21 +918,6 @@ function englishWordsToNumber(text){
   return any ? total : null;
 }
 
-function arabicWordsToNumber(text){
-  if(!text)return null;
-  const normalized=text.toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[،,؟?!؛]/g,' ').trim();
-  const ones={'واحد':1,'واحدة':1,'واحده':1,'اثنان':2,'اثنين':2,'اثنتان':2,'اثنتين':2,'ثلاثة':3,'ثلاث':3,'اربعة':4,'أربعة':4,'أربع':4,'اربَع':4,'خمسة':5,'خمس':5,'ستة':6,'ست':6,'سبعة':7,'سبع':7,'ثمانية':8,'ثمانيه':8,'ثمان':8,'تسعة':9,'تسع':9,'عشرة':10,'عشر':10};
-  const teens={'أحد عشر':11,'احد عشر':11,'إحدى عشرة':11,'اثنا عشر':12,'اثني عشر':12,'اثنتا عشرة':12,'ثلاثة عشر':13,'ثلاث عشرة':13,'أربعة عشر':14,'اربعة عشر':14,'خمسة عشر':15,'ستة عشر':16,'سبعة عشر':17,'ثمانية عشر':18,'تسعة عشر':19};
-  for(const [w,n] of Object.entries(teens))if(normalized.includes(w))return n;
-  const tens={'عشرون':20,'عشرين':20,'ثلاثون':30,'ثلاثين':30,'أربعون':40,'اربعون':40,'أربعين':40,'اربعين':40,'خمسون':50,'خمسين':50,'ستون':60,'ستين':60,'سبعون':70,'سبعين':70,'ثمانون':80,'ثمانين':80,'تسعون':90,'تسعين':90,'مئة':100,'مائة':100};
-  let total=0;
-  const words=normalized.split(/\s+/).filter(w=>w&&w!=='و');
-  for(let w of words){
-    if(w.startsWith('و') && (tens[w.slice(1)]!==undefined || ones[w.slice(1)]!==undefined)) w=w.slice(1);
-    if(tens[w]!==undefined)total+=tens[w];else if(ones[w]!==undefined)total+=ones[w];
-  }
-  return total>0?total:null;
-}
 
 /* ترتیب اولویت: رقم‌ها، سپس عددهای نوشتاری در زبان انتخاب‌شده */
 /* ============ گویندگی حذف شده است ============ */
@@ -2070,7 +2055,7 @@ function setLang(v){
   $('#support300').textContent=v==='fa'?'۳۰۰ هزار تومان':'300,000 toman';
   $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':'Other Amount';
   $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':'Card Number';
-  $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی': ميثم قاضي محسني':'Account holder: Meysam Ghazi Mohseni';
+  $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':'Account holder: Meysam Ghazi Mohseni';
   $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':'📋 Copy card number';
   $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':'Every contribution makes a difference. Thank you for supporting free education.';
 
@@ -2255,7 +2240,7 @@ function applySettingsLang(){
   $('#privacySum').innerHTML='<span class="setting-icon privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5.2c0 4.5-2.9 7.7-7 9.8-4.1-2.1-7-5.3-7-9.8V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><span>'+t.privacySum+'</span>';$('#privacyText').textContent=t.privacy;
   const ver=APP_VERSION;
   $('#versionTxt').textContent=t.version+ver;
-  $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی': ميثم قاضي محسني':'Developer: Meysam Ghazi Mohseni';
+  $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی':'Developer: Meysam Ghazi Mohseni';
   $('#soundOnBtn').classList.toggle('on',soundOn);
   $('#soundOffBtn').classList.toggle('on',!soundOn);
 }
