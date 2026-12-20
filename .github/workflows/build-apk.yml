@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'APP_RELEASE_CONFIG.md'
       - '.github/workflows/build-apk.yml'
 
 permissions:
