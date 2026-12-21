@@ -1036,12 +1036,34 @@ function show(id){
 
 $('#back').onclick=()=>{const cur=document.querySelector('.screen.active');if(cur&&cur.id==='home'){requestExit();return}show(backMap[cur&&cur.id]||'home')};
 let selectedExitRating=0,exitDialogOpen=false;
-let exitRatingDoneThisSession=false;
-function exitRatingCompleted(){if(exitRatingDoneThisSession)return true;try{return !!localStorage.getItem('smt_exit_rating_completed')}catch(e){return false}}
+const EXIT_RATING_LAUNCH_INTERVAL=3;
+const EXIT_RATING_SNOOZE_MS=24*60*60*1000;
+const EXIT_RATING_KEYS={completed:'smt_exit_rating_completed',launches:'smt_exit_rating_launches',snoozeUntil:'smt_exit_rating_snooze_until'};
+function readExitRatingValue(key,fallback=''){try{return localStorage.getItem(key)??fallback}catch(e){return fallback}}
+function writeExitRatingValue(key,value){try{localStorage.setItem(key,String(value))}catch(e){}}
+function exitRatingCompleted(){return !!readExitRatingValue(EXIT_RATING_KEYS.completed)}
+function exitRatingIsDue(){
+  if(exitRatingCompleted())return false;
+  const snoozeUntil=Number(readExitRatingValue(EXIT_RATING_KEYS.snoozeUntil,'0'))||0;
+  if(Date.now()<snoozeUntil)return false;
+  return (Number(readExitRatingValue(EXIT_RATING_KEYS.launches,'0'))||0)>=EXIT_RATING_LAUNCH_INTERVAL;
+}
+// هر بار اجرای تازهٔ برنامه فقط یک بار شمرده می‌شود؛ پنجره فقط در مسیر خروج باز می‌شود.
+(function countExitRatingLaunch(){
+  if(exitRatingCompleted())return;
+  const snoozeUntil=Number(readExitRatingValue(EXIT_RATING_KEYS.snoozeUntil,'0'))||0;
+  if(Date.now()<snoozeUntil)return;
+  const launches=Number(readExitRatingValue(EXIT_RATING_KEYS.launches,'0'))||0;
+  writeExitRatingValue(EXIT_RATING_KEYS.launches,launches+1);
+})();
+function postponeExitRating(){
+  writeExitRatingValue(EXIT_RATING_KEYS.launches,0);
+  writeExitRatingValue(EXIT_RATING_KEYS.snoozeUntil,Date.now()+EXIT_RATING_SNOOZE_MS);
+}
 function exitAppNow(){try{const app=window.NativeApp||window.Capacitor?.Plugins?.App;if(app?.exitApp){app.exitApp();return}}catch(e){}try{window.close()}catch(e){}show('home')}
-function requestExit(){if(exitDialogOpen)return;if(exitRatingCompleted()){exitAppNow();return}exitDialogOpen=true;selectedExitRating=0;document.querySelectorAll('#exitStars button').forEach(b=>b.classList.remove('selected'));$('#exitRateModal').hidden=false}
-function closeExitDialog(){ $('#exitRateModal').hidden=true;exitDialogOpen=false;exitAppNow()}
-function returnToApp(){ $('#exitRateModal').hidden=true;exitDialogOpen=false;show('home') }
+function requestExit(){if(exitDialogOpen)return;if(!exitRatingIsDue()){exitAppNow();return}exitDialogOpen=true;selectedExitRating=0;document.querySelectorAll('#exitStars button').forEach(b=>b.classList.remove('selected'));$('#exitRateModal').hidden=false}
+function closeExitDialog(){postponeExitRating();$('#exitRateModal').hidden=true;exitDialogOpen=false;exitAppNow()}
+function returnToApp(snooze=true){if(snooze)postponeExitRating();$('#exitRateModal').hidden=true;exitDialogOpen=false;show('home')}
 let lastSystemBackAt=0;
 function handleSystemBack(){
   const now=Date.now();
@@ -1056,7 +1078,7 @@ function handleSystemBack(){
 document.querySelectorAll('#exitStars button').forEach(b=>b.onclick=()=>{selectedExitRating=Number(b.dataset.rating)||0;document.querySelectorAll('#exitStars button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.rating)<=selectedExitRating))});
 $('#exitRateCancel').onclick=closeExitDialog;
 $('#exitRateReturn').onclick=returnToApp;
-$('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}exitRatingDoneThisSession=true;try{localStorage.setItem('smt_exit_rating_completed',String(selectedExitRating))}catch(e){}if(APP_LINKS.rate){$('#exitRateModal').hidden=true;exitDialogOpen=false;window.location.href=APP_LINKS.rate;return}returnToApp()};
+$('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}writeExitRatingValue(EXIT_RATING_KEYS.completed,String(selectedExitRating));writeExitRatingValue(EXIT_RATING_KEYS.launches,0);writeExitRatingValue(EXIT_RATING_KEYS.snoozeUntil,0);if(APP_LINKS.rate){$('#exitRateModal').hidden=true;exitDialogOpen=false;window.location.href=APP_LINKS.rate;return}returnToApp(false)};
 function installSystemBackHandlers(){
   try{history.pushState({smt:true},'','#app')}catch(e){}
   try{
