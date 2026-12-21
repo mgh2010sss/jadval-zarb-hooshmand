@@ -36,7 +36,8 @@ jobs:
           if (/lang\\s*===\\s*['"]ar['"]|v\\s*===\\s*['"]ar['"]/.test(html)) throw new Error('Arabic language branch remains');
           if (html.includes('arabicWordsToNumber')) throw new Error('Arabic speech parser remains');
           if (!html.includes("showOutcomeEffect(true,'game')")) throw new Error('Memory game must use victory effect');
-          const wrongCard = html.match(/\\.mem-card\\.wrong\\s*\\{([^}]*)\\}/);\n          if (!wrongCard || !/background:[^;]*#ffb0a7[^;]*#ed5b55/i.test(wrongCard[1])) throw new Error('Memory wrong-answer cards must use the red feedback style');
+          const wrongCard = html.match(/\.mem-card\.wrong\s*\{([^}]*)\}/);
+          if (!wrongCard || !/background:[^;]*#ffb0a7[^;]*#ed5b55/i.test(wrongCard[1])) throw new Error('Memory wrong-answer cards must use the red feedback style');
           if (!html.includes('supportCustom') || !html.includes('حمایت از ما')) throw new Error('Optional support section is missing');
           console.log('HTML syntax and release checks passed');
           NODE
