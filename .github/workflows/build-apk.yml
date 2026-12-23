@@ -85,16 +85,16 @@ jobs:
           # Keep the Android SDK levels explicit and consistent across build runners.
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p = Path("android/variables.gradle")
           s = p.read_text()
-          import re
           for key, value in (("minSdkVersion", "23"), ("compileSdkVersion", "35"), ("targetSdkVersion", "35")):
-              pattern = rf"({key}\\s*=\\s*)\\d+"
-              s, count = re.subn(pattern, rf"\\g<1>{value}", s, count=1)
+              pattern = rf"({key}\s*=\s*)\d+"
+              s, count = re.subn(pattern, rf"\g<1>{value}", s, count=1)
               if count == 0:
                   raise SystemExit(f"Could not set {key} in {p}")
           p.write_text(s)
-          print("Android SDK levels:", *[line.strip() for line in s.splitlines() if any(k in line for k in ("minSdkVersion", "compileSdkVersion", "targetSdkVersion"))], sep="\\n")
+          print("Android SDK levels:", *[line.strip() for line in s.splitlines() if any(k in line for k in ("minSdkVersion", "compileSdkVersion", "targetSdkVersion"))], sep="\n")
           PY
           npx capacitor-assets generate --android
           npx cap sync android
