@@ -436,6 +436,23 @@ body{padding:0}
  .outcome-flash.fail .outcome-caption{color:#8a6500;background:#fff9e8}
 @keyframes outcomePop{0%{opacity:0;transform:scale(.55)}22%{opacity:1;transform:scale(1.06)}40%{transform:scale(1)}82%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(.96) translateY(-10px)}}
 @keyframes outcomeFade{0%{opacity:0}10%{opacity:1}88%{opacity:1}100%{opacity:0}}
+
+/* مسابقه دو نفره: نمایش فشرده و وسط‌چین، بدون اسکرول در گوشی */
+#duel.active{min-height:0;gap:0;}
+#duel.active>.panel{flex:1;min-height:0!important;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1vh,10px);padding:clamp(6px,1.3vh,12px);overflow:hidden;}
+#duel.active>.panel>.rotate-180,
+#duel.active>.panel>.duel-player{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.5vh,6px);}
+#duel.active .question{font-size:clamp(36px,8vw,60px)!important;line-height:1.1;margin:0 auto 2px;padding:4px 12px;}
+#duel.active #duelP1Score,#duel.active #duelP2Score{font-size:clamp(18px,4.5vw,24px)!important;line-height:1.1;margin:0 0 2px!important;}
+#duel.active .duel-options{width:min(100%,440px);max-width:440px;gap:clamp(5px,1vw,9px);}
+#duel.active .duel-options .choice{height:clamp(46px,8vh,68px);min-height:0;font-size:clamp(24px,6vw,40px);border-width:3px;border-radius:13px;}
+#duel.active>.panel>.duel-divider{flex:0 0 auto;width:75%;margin:1px auto!important;}
+@media(max-height:650px){
+ #duel.active>.panel{gap:3px;padding:4px 8px;}
+ #duel.active .question{font-size:clamp(32px,7vw,48px)!important;padding:2px 9px;}
+ #duel.active .duel-options .choice{height:clamp(40px,7vh,54px);font-size:clamp(22px,5.5vw,34px);}
+}
+@media(max-width:360px){#duel.active .duel-options{gap:4px}#duel.active .duel-options .choice{font-size:clamp(21px,6vw,29px)}}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -706,14 +723,14 @@ body{padding:0}
 </section>
 
 <section id="duel" class="screen">
-  <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;min-height:80vh;padding:15px;">
-    <div class="rotate-180" style="text-align:center;">
+  <div class="panel" style="display:flex;flex-direction:column;justify-content:center;min-height:0;padding:10px;">
+    <div class="rotate-180 duel-player" style="text-align:center;">
       <div class="question" id="duelQTextP1" style="margin:0 auto 10px auto;font-size:clamp(48px,12vw,84px);"></div>
       <div style="font-size:26px;font-weight:900;color:#176a50;margin-bottom:10px;" id="duelP1Score">۰</div>
       <div class="duel-options" id="duelP1Grid"></div>
     </div>
-    <div style="text-align:center;margin:10px 0;"><div style="border-top:2px dashed #ccc;width:80%;margin:0 auto;"></div></div>
-    <div style="text-align:center;">
+    <div class="duel-divider" style="text-align:center;margin:2px 0;"><div style="border-top:2px dashed #ccc;width:80%;margin:0 auto;"></div></div>
+    <div class="duel-player" style="text-align:center;">
       <div class="question" id="duelQTextP2" style="margin:0 auto 10px auto;font-size:clamp(48px,12vw,84px);"></div>
       <div style="font-size:26px;font-weight:900;color:#176a50;margin-bottom:10px;" id="duelP2Score">۰</div>
       <div class="duel-options" id="duelP2Grid"></div>
