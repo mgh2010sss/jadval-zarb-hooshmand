@@ -226,11 +226,14 @@ jobs:
           "$APKSIGNER" verify --verbose "$APK"
           mkdir -p ../dist
           cp "$APK" ../dist/jadval-zarb-hooshmand-release.apk
+          cp ../index.html ../dist/jadval-zarb-hooshmand.html
 
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
           name: jadval-zarb-hooshmand-release-apk
-          path: dist/jadval-zarb-hooshmand-release.apk
+          path: |
+            dist/jadval-zarb-hooshmand-release.apk
+            dist/jadval-zarb-hooshmand.html
           if-no-files-found: error
           retention-days: 90
