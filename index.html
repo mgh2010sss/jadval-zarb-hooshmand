@@ -437,22 +437,24 @@ body{padding:0}
 @keyframes outcomePop{0%{opacity:0;transform:scale(.55)}22%{opacity:1;transform:scale(1.06)}40%{transform:scale(1)}82%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(.96) translateY(-10px)}}
 @keyframes outcomeFade{0%{opacity:0}10%{opacity:1}88%{opacity:1}100%{opacity:0}}
 
-/* مسابقه دو نفره: نمایش فشرده و وسط‌چین، بدون اسکرول در گوشی */
-#duel.active{min-height:0;gap:0;}
-#duel.active>.panel{flex:1;min-height:0!important;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1vh,10px);padding:clamp(6px,1.3vh,12px);overflow:hidden;}
+/* مسابقه دو نفره: تمام صفحه، بدون اسکرول و با فاصلهٔ پایین هم‌اندازهٔ دکمه */
+#app.on-duel{height:100dvh;min-height:100dvh;overflow:hidden;}
+#app.on-duel>.top{flex:0 0 auto;}
+#duel.active{flex:1 1 0;min-height:0;height:0;gap:0;overflow:hidden;}
+#duel.active>.panel{flex:1 1 0;min-height:0!important;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(3px,.6vh,7px);padding:4px 8px 64px!important;overflow:hidden;}
 #duel.active>.panel>.rotate-180,
-#duel.active>.panel>.duel-player{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.5vh,6px);}
-#duel.active .question{font-size:clamp(36px,8vw,60px)!important;line-height:1.1;margin:0 auto 2px;padding:4px 12px;}
-#duel.active #duelP1Score,#duel.active #duelP2Score{font-size:clamp(18px,4.5vw,24px)!important;line-height:1.1;margin:0 0 2px!important;}
-#duel.active .duel-options{width:min(100%,440px);max-width:440px;gap:clamp(5px,1vw,9px);}
-#duel.active .duel-options .choice{height:clamp(46px,8vh,68px);min-height:0;font-size:clamp(24px,6vw,40px);border-width:3px;border-radius:13px;}
-#duel.active>.panel>.duel-divider{flex:0 0 auto;width:75%;margin:1px auto!important;}
+#duel.active>.panel>.duel-player{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1px,.35vh,4px);overflow:hidden;}
+#duel.active .question{font-size:clamp(32px,7.5vw,54px)!important;line-height:1.05;margin:0 auto 1px!important;padding:2px 9px;}
+#duel.active #duelP1Score,#duel.active #duelP2Score{font-size:clamp(17px,4vw,22px)!important;line-height:1;margin:0 0 1px!important;}
+#duel.active .duel-options{width:min(100%,440px);max-width:440px;gap:clamp(4px,.8vw,7px);flex:0 0 auto;}
+#duel.active .duel-options .choice{height:clamp(34px,6.2vh,52px);min-height:0;font-size:clamp(21px,5.5vw,36px);border-width:3px;border-radius:11px;}
+#duel.active>.panel>.duel-divider{flex:0 0 auto;width:70%;margin:0 auto!important;}
 @media(max-height:650px){
- #duel.active>.panel{gap:3px;padding:4px 8px;}
- #duel.active .question{font-size:clamp(32px,7vw,48px)!important;padding:2px 9px;}
- #duel.active .duel-options .choice{height:clamp(40px,7vh,54px);font-size:clamp(22px,5.5vw,34px);}
+ #duel.active>.panel{gap:2px;padding:2px 6px 58px!important;}
+ #duel.active .question{font-size:clamp(29px,6.5vw,43px)!important;padding:1px 7px;}
+ #duel.active .duel-options .choice{height:clamp(31px,5.5vh,40px);font-size:clamp(20px,5vw,30px);}
 }
-@media(max-width:360px){#duel.active .duel-options{gap:4px}#duel.active .duel-options .choice{font-size:clamp(21px,6vw,29px)}}
+@media(max-width:360px){#duel.active .duel-options{gap:3px}#duel.active .duel-options .choice{font-size:clamp(19px,5.5vw,26px)}}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
@@ -487,6 +489,7 @@ body{padding:0}
       <button class="mainbtn target-btn" id="btnTargetGame">🎯 عدد هدف</button>
       <button class="mainbtn which-btn" id="btnWhichGame">🔍 کدام درست است؟</button>
       <button class="mainbtn games-btn" id="btnPathGame">🧭 مسیر‌یابی ضرب</button>
+      <button class="mainbtn" style="background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 7px 0 #a83b37,0 12px 18px #9cbeb0;" id="btnDuelGame">⚔️ مسابقه دو نفره</button>
     </div>
   </div>
 </section>
@@ -686,8 +689,7 @@ body{padding:0}
       <button class="mainbtn" style="background:linear-gradient(#d9caff,#a98bea);color:#493078;box-shadow:0 7px 0 rgba(0,0,0,.15),0 12px 18px #9cbeb0;" data-level="medium" id="lvMedium">🧠 متوسط — ۳۲ سؤال</button>
       <button class="mainbtn quiz" data-level="hard" id="lvHard">🔥 سخت — ۴۰ سؤال</button>
       <button class="mainbtn" style="background:linear-gradient(#ffe47a,#ffbd45);color:#754500;box-shadow:0 7px 0 #d69a32,0 12px 18px #9cbeb0;" data-level="typing" id="lvTyping">⌨️ آزمون کتبی</button>
-      <button class="mainbtn" style="background:linear-gradient(145deg,#b8e4ff,#63b7f2);color:#104b78;box-shadow:0 7px 0 #398cc9,0 12px 18px #9cbeb0;" id="lvMissing">❓ پیدا کردن عدد گمشده</button>
-      <button class="mainbtn" style="background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 7px 0 #a83b37,0 12px 18px #9cbeb0;" id="lvDuel">⚔️ مسابقه دو نفره</button>
+      <button class="mainbtn" style="background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 7px 0 #a83b37,0 12px 18px #9cbeb0;" id="lvMissing">❓ پیدا کردن عدد گمشده</button>
     </div>
   </div>
 </section>
@@ -1060,7 +1062,7 @@ const backMap={
   memoryGame:'gamesPick',memoryDone:'gamesPick',
   whichGame:'gamesPick',whichDone:'gamesPick',pathGame:'gamesPick',pathDone:'gamesPick',
   tfGame:'gamesPick',tfDone:'gamesPick',matchGame:'gamesPick',matchDone:'gamesPick',
-  quizPick:'home',quiz:'quizPick',quizDone:'quizPick',settings:'home',support:'home',duel:'quizPick',duelDone:'quizPick',quickReview:'lesson'
+  quizPick:'home',quiz:'quizPick',quizDone:'quizPick',settings:'home',support:'home',duel:'gamesPick',duelDone:'gamesPick',quickReview:'lesson'
 };
 
 function stopMemoryTimer(){
@@ -1084,6 +1086,7 @@ function show(id){
   document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
   $('#back').hidden=id==='home';
   $('#app').classList.toggle('on-home',id==='home');
+  $('#app').classList.toggle('on-duel',id==='duel');
   if($('#brand'))$('#brand').hidden=id!=='home';
   if($('#topTeacher'))$('#topTeacher').hidden=id==='home';
   window.scrollTo(0,0);
@@ -2188,9 +2191,9 @@ function finishDuel(){
   speak(winnerText);
 }
 
-$('#lvDuel').onclick=startDuel;
+$('#btnDuelGame').onclick=startDuel;
 $('#duelAgainBtn').onclick=startDuel;
-$('#duelBackBtn').onclick=()=>show('quizPick');
+$('#duelBackBtn').onclick=()=>show('gamesPick');
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>startQuiz(b.dataset.level));
 $('#lvMissing').onclick=()=>startQuiz('missing');
 $('#quizAgain').onclick=()=>startQuiz(quizLevel);
@@ -2268,7 +2271,7 @@ function setLang(v){
   $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':'🔥 Hard — 40 questions';
   $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':'⌨️ Written Quiz';
   $('#lvMissing').textContent=v==='fa'?'❓ پیدا کردن عدد گمشده':'❓ Find the Missing Factor';
-  $('#lvDuel').textContent=v==='fa'?'⚔️ مسابقه دو نفره':'⚔️ Two-Player Duel';
+  $('#btnDuelGame').textContent=v==='fa'?'⚔️ مسابقه دو نفره':'⚔️ Two-Player Duel';
   $('#quizDoneTitle').textContent=v==='fa'?'آزمون تمام شد':'Quiz finished';
   $('#quizAgain').textContent=v==='fa'?'🔁 دوباره همین سطح':'🔁 Play again';
   $('#quizPickAgain').textContent=v==='fa'?'🎚 انتخاب سطح دیگر':'🎚 Change level';
@@ -2278,7 +2281,7 @@ function setLang(v){
   $('#btnBackToLearn').textContent=v==='fa'?'🔙 بازگشت به آموزش':'🔙 Back to Learn';
   $('#duelDoneTitle').textContent=v==='fa'?'پایان مسابقه!':'Game Over!';
   $('#duelAgainBtn').textContent=v==='fa'?'🔁 مسابقه مجدد':'🔁 Play Again';
-  $('#duelBackBtn').textContent=v==='fa'?'🎚 بازگشت به منو':'🎚 Back to Menu';
+  $('#duelBackBtn').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':'🎮 Back to Games';
   $('#settingsTitle').textContent=v==='fa'?'تنظیمات':'Settings';
   $('#langLabel').textContent=v==='fa'?'زبان برنامه':'App Language';
   $('#faBtn').textContent=v==='fa'?'فارسی':'Persian';
