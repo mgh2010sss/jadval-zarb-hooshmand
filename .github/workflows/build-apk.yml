@@ -79,6 +79,32 @@ jobs:
           }
           EOF
           npm install @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/status-bar@7 @capacitor/splash-screen@7 @capacitor/app@7 esbuild @capacitor/assets
+          node <<'NODE'
+          const fs = require('fs');
+          const esbuild = require('esbuild');
+          (async () => {
+            const file = 'www/index.html';
+            let html = fs.readFileSync(file, 'utf8');
+            let count = 0;
+            const re = /(<script\\b[^>]*>)([\\s\\S]*?)(<\\/script>)/gi;
+            let out = '';
+            let last = 0;
+            for (const match of html.matchAll(re)) {
+              const [whole, open, code, close] = match;
+              if (/\\bsrc\\s*=/.test(open) || /type\\s*=\\s*["']application\\//i.test(open)) continue;
+              const start = match.index;
+              out += html.slice(last, start) + open;
+              const result = await esbuild.transform(code, { loader: 'js', target: 'chrome51' });
+              out += result.code + close;
+              last = start + whole.length;
+              count++;
+            }
+            if (!count) throw new Error('No inline JavaScript found for Android WebView compatibility transform');
+            out += html.slice(last);
+            fs.writeFileSync(file, out);
+            console.log('Transpiled', count, 'inline script(s) for Chrome 51 / Android 7 WebView compatibility');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
           npx esbuild native-tts-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-tts.js
           npx cap add android
           # Capacitor 7 supports Android 6.0 (API 23) and newer.
