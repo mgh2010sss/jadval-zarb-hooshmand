@@ -52,7 +52,7 @@
 #support #support300:active{transform:translateY(4px);box-shadow:0 1px 0 #8062c0}
 #support #supportCustom:active{transform:translateY(4px);box-shadow:0 1px 0 #36a979}
 .support-option.custom{background:linear-gradient(145deg,#e1d4ff,#a98bea);color:#493078;box-shadow:0 5px 0 #8062c0,0 8px 13px #789d8a55}
-.games-btn{background:linear-gradient(145deg,#ffb8a8,#ff6b5a);color:#173c35;box-shadow:0 7px 0 #c94a3a,0 12px 18px #9cbeb0}
+.games-btn{background:linear-gradient(145deg,#b9dcff,#579de8);color:#123d68;box-shadow:0 7px 0 #3477bd,0 12px 18px #9cbeb0}
 .target-btn{background:linear-gradient(#ffd88a,#ff9f43);color:#6b3010;box-shadow:0 7px 0 #c97720,0 12px 18px #9cbeb0}
 .memory-btn{background:linear-gradient(145deg,#d6f58a,#8fd13f);color:#2f4a0b;box-shadow:0 7px 0 #5f9a1f,0 12px 18px #9cbeb0}
 .support-btn{background:linear-gradient(#ffc8dd,#ff7aa8);color:#6b1740;box-shadow:0 7px 0 #c94a7a,0 12px 18px #9cbeb0}
@@ -444,17 +444,17 @@ body{padding:0}
 #duel.active>.panel{flex:1 1 0;min-height:0!important;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(3px,.6vh,7px);padding:4px 8px 64px!important;overflow:hidden;}
 #duel.active>.panel>.rotate-180,
 #duel.active>.panel>.duel-player{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1px,.35vh,4px);overflow:hidden;}
-#duel.active .question{font-size:clamp(32px,7.5vw,54px)!important;line-height:1.05;margin:0 auto 1px!important;padding:2px 9px;}
+#duel.active .question{font-size:clamp(60px,15vw,100px)!important;line-height:1.02;margin:0 auto 1px!important;padding:2px 9px;}
 #duel.active #duelP1Score,#duel.active #duelP2Score{font-size:clamp(17px,4vw,22px)!important;line-height:1;margin:0 0 1px!important;}
-#duel.active .duel-options{width:min(100%,440px);max-width:440px;gap:clamp(4px,.8vw,7px);flex:0 0 auto;}
-#duel.active .duel-options .choice{height:clamp(34px,6.2vh,52px);min-height:0;font-size:clamp(21px,5.5vw,36px);border-width:3px;border-radius:11px;}
+#duel.active .duel-options{width:min(100%,440px);max-width:440px;gap:clamp(5px,1.5vw,10px);flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));}
+#duel.active .duel-options .choice{width:100%;height:auto;aspect-ratio:1/1;min-height:0;padding:0;font-size:clamp(25px,7vw,42px);border-width:3px;border-radius:14px;}
 #duel.active>.panel>.duel-divider{flex:0 0 auto;width:70%;margin:0 auto!important;}
 @media(max-height:650px){
  #duel.active>.panel{gap:2px;padding:2px 6px 58px!important;}
- #duel.active .question{font-size:clamp(29px,6.5vw,43px)!important;padding:1px 7px;}
- #duel.active .duel-options .choice{height:clamp(31px,5.5vh,40px);font-size:clamp(20px,5vw,30px);}
+ #duel.active .question{font-size:clamp(56px,13vw,88px)!important;padding:1px 7px;}
+ #duel.active .duel-options .choice{font-size:clamp(23px,6vw,36px);}
 }
-@media(max-width:360px){#duel.active .duel-options{gap:3px}#duel.active .duel-options .choice{font-size:clamp(19px,5.5vw,26px)}}
+@media(max-width:360px){#duel.active .duel-options{gap:4px}#duel.active .duel-options .choice{font-size:clamp(22px,6.5vw,32px)}}
 </style></head><body><div id="startupSplash" aria-hidden="true"></div><main id="app" class="on-home">
 <div class="top">
   <img id="topTeacher" class="top-teacher" alt="شخصیت معلم" hidden>
