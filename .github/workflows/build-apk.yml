@@ -86,12 +86,12 @@ jobs:
             const file = 'www/index.html';
             let html = fs.readFileSync(file, 'utf8');
             let count = 0;
-            const re = /(<script\\b[^>]*>)([\\s\\S]*?)(<\\/script>)/gi;
+            const re = /(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi;
             let out = '';
             let last = 0;
             for (const match of html.matchAll(re)) {
               const [whole, open, code, close] = match;
-              if (/\\bsrc\\s*=/.test(open) || /type\\s*=\\s*["']application\\//i.test(open)) continue;
+              if (/\bsrc\s*=/.test(open) || /type\s*=\s*["']application\//i.test(open)) continue;
               const start = match.index;
               out += html.slice(last, start) + open;
               const result = await esbuild.transform(code, { loader: 'js', target: 'chrome51' });
