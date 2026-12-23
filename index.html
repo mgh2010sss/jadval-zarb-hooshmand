@@ -187,6 +187,18 @@ html[lang="en"] .question .qm{transform:none}
 .which-option.wrong .wq-op,
 .which-option.wrong .wq-ans{color:#6b1515}
 
+/* مسیر‌یابی ضرب */
+.path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:520px;margin:0 auto;direction:ltr}
+.path-cell{min-width:0;min-height:76px;padding:5px 2px;border-radius:13px;border:3px solid #141414;background:linear-gradient(145deg,#fff,#d9f1ff);box-shadow:0 4px 0 #80afc8,0 7px 10px rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(12px,3.3vw,17px);font-weight:1000;direction:ltr;transition:.15s}
+.path-equation{white-space:nowrap;direction:ltr;line-height:1.2}
+.path-tag{font-size:10px;line-height:1;color:#176a50;font-weight:900}
+.path-cell:active{transform:translateY(3px);box-shadow:0 1px 0 #80afc8}
+.path-cell.visited{background:linear-gradient(145deg,#a9f1bd,#36c56d);box-shadow:0 4px 0 #21864b;color:#064c29}
+.path-cell.visited .path-tag{color:#064c29}
+.path-cell.wrong{background:linear-gradient(145deg,#ffb0a7,#ed5b55);box-shadow:0 4px 0 #a83b37;color:#6b1515;animation:shake .4s}
+.path-cell:disabled{cursor:default}
+@media(max-width:360px){.path-grid{gap:5px}.path-cell{min-height:68px;font-size:12px;border-width:2px}}
+
 /* صحیح یا غلط */
 #tfQ{
   box-sizing:border-box;
@@ -457,6 +469,7 @@ body{padding:0}
       <button class="mainbtn memory-btn" id="btnMemoryGame">🃏 بازی حافظه</button>
       <button class="mainbtn target-btn" id="btnTargetGame">🎯 عدد هدف</button>
       <button class="mainbtn which-btn" id="btnWhichGame">🔍 کدام درست است؟</button>
+      <button class="mainbtn games-btn" id="btnPathGame">🧭 مسیر‌یابی ضرب</button>
     </div>
   </div>
 </section>
@@ -576,6 +589,28 @@ body{padding:0}
   </div>
 </section>
 
+<section id="pathGame" class="screen">
+  <div class="panel">
+    <div class="target-meter">
+      <div class="target-label" id="pathLabel">🧭 مسیر‌یابی ضرب</div>
+      <div class="target-progress" id="pathProgress"></div>
+    </div>
+    <div class="target-instruction" id="pathInstruction"></div>
+    <div class="path-grid" id="pathGrid"></div>
+    <div class="feedback" id="pathFeedback" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="pathDone" class="screen">
+  <div class="panel center">
+    <div class="section-title" id="pathDoneTitle">آفرین! 🎉</div>
+    <div class="score" id="pathScore" style="font-size:56px;">⭐⭐⭐</div>
+    <div id="pathStats" style="margin:10px 0 20px;font-size:18px;font-weight:bold;color:#176a50;"></div>
+    <button class="mainbtn games-btn" id="pathAgain" style="margin-top:8px">🔁 دوباره بازی کن</button>
+    <button class="mainbtn games-btn" id="pathBack" style="margin-top:12px">🎮 بازگشت به بازی‌ها</button>
+  </div>
+</section>
+
 <section id="matchGame" class="screen">
   <div class="panel">
     <div class="target-meter">
@@ -634,6 +669,7 @@ body{padding:0}
       <button class="mainbtn" style="background:linear-gradient(#d9caff,#a98bea);color:#493078;box-shadow:0 7px 0 rgba(0,0,0,.15),0 12px 18px #9cbeb0;" data-level="medium" id="lvMedium">🧠 متوسط — ۳۲ سؤال</button>
       <button class="mainbtn quiz" data-level="hard" id="lvHard">🔥 سخت — ۴۰ سؤال</button>
       <button class="mainbtn" style="background:linear-gradient(#ffe47a,#ffbd45);color:#754500;box-shadow:0 7px 0 #d69a32,0 12px 18px #9cbeb0;" data-level="typing" id="lvTyping">⌨️ آزمون کتبی</button>
+      <button class="mainbtn" style="background:linear-gradient(145deg,#b8e4ff,#63b7f2);color:#104b78;box-shadow:0 7px 0 #398cc9,0 12px 18px #9cbeb0;" id="lvMissing">❓ پیدا کردن عدد گمشده</button>
       <button class="mainbtn" style="background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 7px 0 #a83b37,0 12px 18px #9cbeb0;" id="lvDuel">⚔️ مسابقه دو نفره</button>
     </div>
   </div>
@@ -806,6 +842,9 @@ const WHICH_ROUNDS=10;
 let whichRound=0;
 let whichWrongCount=0;
 let whichLocked=false;let whichOptions=[];
+
+const PATH_ROUNDS=5;
+let pathRound=0,pathWrongCount=0,pathLocked=false,pathSequence=[],pathCells=[],pathStep=0;
 
 const TF_ROUNDS=10;
 let tfQueue=[],tfRound=0,tfWrong=0,tfLocked=false,tfIsTrue=true,tfCorrectStreak=0,tfWrongStreak=0;
@@ -1002,7 +1041,7 @@ const backMap={
   learn:'home',lesson:'learn',practice:'home',practiceRun:'practice',practiceDone:'practice',
   gamesPick:'home',targetGame:'gamesPick',targetDone:'gamesPick',
   memoryGame:'gamesPick',memoryDone:'gamesPick',
-  whichGame:'gamesPick',whichDone:'gamesPick',
+  whichGame:'gamesPick',whichDone:'gamesPick',pathGame:'gamesPick',pathDone:'gamesPick',
   tfGame:'gamesPick',tfDone:'gamesPick',matchGame:'gamesPick',matchDone:'gamesPick',
   quizPick:'home',quiz:'quizPick',quizDone:'quizPick',settings:'home',support:'home',duel:'quizPick',duelDone:'quizPick',quickReview:'lesson'
 };
@@ -1605,6 +1644,66 @@ function finishWhichGame(){
 $('#whichAgain').onclick=startWhichGame;
 $('#whichBack').onclick=()=>show('gamesPick');
 
+/* ============ مسیر‌یابی ضرب ============ */
+$('#btnPathGame').onclick=startPathGame;
+function makePathMaze(){
+  const route=[0];let row=0,col=0;
+  while(row<3||col<3){
+    const canDown=row<3,canRight=col<3;
+    if(canDown&&canRight){if(Math.random()<.5)row++;else col++;}
+    else if(canDown)row++;else col++;
+    route.push(row*4+col);
+  }
+  const routeSet=new Set(route);
+  const cells=Array.from({length:16},(_,index)=>{
+    const a=1+Math.floor(Math.random()*10),b=1+Math.floor(Math.random()*10),product=a*b;
+    const correct=routeSet.has(index);let shown=product;
+    if(!correct){const offset=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*5));shown=product+offset;if(shown<=0||shown===product)shown=product+2;}
+    return {index,a,b,shown,correct,visited:false};
+  });
+  return {route,cells};
+}
+function startPathGame(){
+  pathRound=0;pathWrongCount=0;pathLocked=false;pathSequence=[];pathCells=[];pathStep=0;
+  $('#pathFeedback').textContent='';show('pathGame');nextPathRound();
+}
+function updatePathMeter(){
+  $('#pathProgress').textContent=lang==='fa'?`مرحله ${countLabel(pathRound)} از ${countLabel(PATH_ROUNDS)}`:`Maze ${pathRound} of ${PATH_ROUNDS}`;
+}
+function renderPathGrid(){
+  const grid=$('#pathGrid');grid.innerHTML='';
+  pathCells.forEach(cell=>{
+    const btn=document.createElement('button');btn.className='path-cell'+(cell.visited?' visited':'');
+    const tag=cell.index===0?(lang==='fa'?'شروع':'START'):(cell.index===15?(lang==='fa'?'پایان':'FINISH'):'');
+    btn.innerHTML=(tag?`<small class="path-tag">${tag}</small>`:'')+`<span class="path-equation">${countLabel(cell.a)} × ${countLabel(cell.b)} = ${countLabel(cell.shown)}</span>`;
+    btn.setAttribute('aria-label',`${cell.a} times ${cell.b} equals ${cell.shown}`);
+    btn.disabled=cell.visited||pathLocked;btn.onclick=()=>handlePathTap(btn,cell);grid.appendChild(btn);
+  });
+}
+function nextPathRound(){
+  if(!$('#pathGame').classList.contains('active'))return;
+  pathRound++;if(pathRound>PATH_ROUNDS){finishPathGame();return;}
+  pathLocked=false;pathStep=0;const maze=makePathMaze();pathSequence=maze.route;pathCells=maze.cells;
+  pathCells[pathSequence[0]].visited=true;$('#pathFeedback').textContent='';
+  $('#pathInstruction').textContent=lang==='fa'?'از خانهٔ شروع حرکت کن و با انتخاب خانه‌های مجاورِ درست، به مقصد برس.':'Start at START and reach FINISH by choosing the correct adjacent equations.';
+  updatePathMeter();renderPathGrid();
+}
+function handlePathTap(btn,cell){
+  if(pathLocked||cell.visited)return;
+  const nextIndex=pathSequence[pathStep+1];
+  if(cell.index===nextIndex&&cell.correct){
+    cell.visited=true;pathStep++;sayPraise();
+    if(pathStep===pathSequence.length-1){pathLocked=true;renderPathGrid();$('#pathFeedback').textContent=lang==='fa'?'✔️ مسیر را پیدا کردی!':'✔️ You found the path!';$('#pathFeedback').style.color='#16864e';later(()=>{if($('#pathGame').classList.contains('active'))nextPathRound();},1100);}
+    else renderPathGrid();
+  }else{pathWrongCount++;btn.classList.add('wrong');sayWrong();later(()=>btn.classList.remove('wrong'),500);}
+}
+function finishPathGame(){
+  let stars='⭐⭐⭐';if(pathWrongCount>5)stars='⭐⭐';if(pathWrongCount>10)stars='⭐';
+  $('#pathScore').textContent=stars;$('#pathStats').textContent=lang==='fa'?`تعداد اشتباه‌ها: ${countLabel(pathWrongCount)}`:`Mistakes: ${pathWrongCount}`;
+  show('pathDone');showOutcomeEffect(pathWrongCount<=5,'game');
+}
+$('#pathAgain').onclick=startPathGame;$('#pathBack').onclick=()=>show('gamesPick');
+
 /* ============ صحیح یا غلط ============ */
 function tfApplyLang(){
   const fa=lang==='fa';
@@ -1844,11 +1943,28 @@ function generateUniqueQuestions(minFactor,maxProduct,count){
   }
   return shuffle(pairs).slice(0,count).map(p=>Math.random()<.5?{a:p.b,b:p.a}:p);
 }
+function generateMissingQuestions(count=10){
+  const questions=[],used=new Set();let guard=0;
+  while(questions.length<count&&guard++<1000){
+    const a=1+Math.floor(Math.random()*10),b=1+Math.floor(Math.random()*10);
+    const missingIndex=Math.random()<.5?0:1;
+    const key=`${a}x${b}x${missingIndex}`;
+    if(used.has(key))continue;
+    used.add(key);questions.push({a,b,missingIndex});
+  }
+  return shuffle(questions);
+}
+function makeFactorChoices(answer){
+  const values=new Set([answer]);let guard=0;
+  while(values.size<4&&guard++<200)values.add(1+Math.floor(Math.random()*10));
+  return shuffle([...values]);
+}
 function buildQuizList(level){
   if(level==='easy')return generateUniqueQuestions(1,40,24);
   if(level==='medium')return generateUniqueQuestions(1,60,32);
   if(level==='hard')return generateUniqueQuestions(2,100,40);
   if(level==='typing')return generateUniqueQuestions(1,100,20);
+  if(level==='missing')return generateMissingQuestions(10);
   return[];
 }
 function startQuiz(level){
@@ -1872,20 +1988,28 @@ function renderQuizQuestion(){
   if(quizIndex>=quizList.length){finishQuiz();return}
   quizLocked=false;typedAnswer='';
   $('#inputDisplay').textContent='';
-  const{a,b}=quizList[quizIndex];
-  const answer=a*b;
+  const{a,b,missingIndex}=quizList[quizIndex];
+  const answer=quizLevel==='missing'&&Number.isInteger(missingIndex)?(missingIndex===0?a:b):a*b;
   if(isReviewing){
     $('#quizMeter').textContent=lang==='fa'?`مرور اشتباهات — سؤال ${countLabel(quizIndex+1)} از ${countLabel(quizList.length)}`:`Review — Question ${quizIndex+1} of ${quizList.length}`;
   }else{
     $('#quizMeter').textContent=lang==='fa'?`سؤال ${countLabel(quizIndex+1)} از ${countLabel(quizList.length)}`:`Question ${quizIndex+1} of ${quizList.length}`;
   }
-  $('#quizQ').innerHTML=questionHTML(a,b);
+  if(quizLevel==='missing'&&Number.isInteger(missingIndex)){
+    const unknown=lang==='fa'?'؟':'?';
+    $('#quizQ').innerHTML=missingIndex===0
+      ? `<span class="qm">${unknown}</span> <span class="op">×</span> <span class="qb">${countLabel(b)}</span> <span class="op">=</span> <span class="ans">${countLabel(a*b)}</span>`
+      : `<span class="qg">${countLabel(a)}</span> <span class="op">×</span> <span class="qm">${unknown}</span> <span class="op">=</span> <span class="ans">${countLabel(a*b)}</span>`;
+  }else{
+    $('#quizQ').innerHTML=questionHTML(a,b);
+  }
   $('#quizFeedback').textContent='';
   announceMultiplicationQuestion(a,b);
   if(quizMode==='choices'){
     const spread=quizLevel==='hard'?3:(quizLevel==='medium'?5:8);
     const root=$('#answers');root.innerHTML='';
-    makeChoices(answer,spread).forEach(v=>{
+    const choices=quizLevel==='missing'&&Number.isInteger(missingIndex)?makeFactorChoices(answer):makeChoices(answer,spread);
+    choices.forEach(v=>{
       const btn=document.createElement('button');
       btn.className='choice';btn.textContent=countLabel(v);
       btn.onclick=()=>answerQuiz(btn,v,answer);
@@ -1937,7 +2061,7 @@ function answerQuiz(btn,v,correct){
     sayWrong();
     if(!isReviewing){
       const{a,b}=quizList[quizIndex];
-      wrongAnswers.push({a,b,userVal:v});
+      wrongAnswers.push({a,b,userVal:v,...(quizList[quizIndex].missingIndex!==undefined?{missingIndex:quizList[quizIndex].missingIndex}:{})});
     }
   }
   quizIndex++;
@@ -2051,6 +2175,7 @@ $('#lvDuel').onclick=startDuel;
 $('#duelAgainBtn').onclick=startDuel;
 $('#duelBackBtn').onclick=()=>show('quizPick');
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>startQuiz(b.dataset.level));
+$('#lvMissing').onclick=()=>startQuiz('missing');
 $('#quizAgain').onclick=()=>startQuiz(quizLevel);
 $('#quizPickAgain').onclick=()=>show('quizPick');
 $('#quizReviewBtn').onclick=startReview;
@@ -2088,6 +2213,12 @@ function setLang(v){
   $('#btnTargetGame').textContent=v==='fa'?'🎯 عدد هدف':'🎯 Target Number';
   $('#btnMemoryGame').textContent=v==='fa'?'🃏 بازی حافظه':'🃏 Memory Game';
   $('#btnWhichGame').textContent=v==='fa'?'🔍 کدام درست است؟':'🔍 Which is correct?';
+  $('#btnPathGame').textContent=v==='fa'?'🧭 مسیر‌یابی ضرب':'🧭 Multiplication Maze';
+  $('#pathLabel').textContent=v==='fa'?'🧭 مسیر‌یابی ضرب':'🧭 Multiplication Maze';
+  $('#pathDoneTitle').textContent=v==='fa'?'آفرین! مسیر را پیدا کردی 🎉':'Well done! You found the path! 🎉';
+  $('#pathAgain').textContent=v==='fa'?'🔁 دوباره بازی کن':'🔁 Play again';
+  $('#pathBack').textContent=v==='fa'?'🎮 بازگشت به بازی‌ها':'🎮 Back to Games';
+  if($('#pathGame').classList.contains('active')){$('#pathInstruction').textContent=v==='fa'?'از خانهٔ شروع حرکت کن و با انتخاب خانه‌های مجاورِ درست، به مقصد برس.':'Start at START and reach FINISH by choosing the correct adjacent equations.';updatePathMeter();}
 
   $('#chooseTitle').textContent=v==='fa'?'جدول مورد نظر را انتخاب کن':'Choose a multiplication table';
   $('#lessonHint').textContent=v==='fa'?'به تصویرها نگاه کن و با هم بشماریم.':"Look at the pictures and let's count together.";
@@ -2119,6 +2250,7 @@ function setLang(v){
   $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۳۲ سؤال':'🧠 Medium — 32 questions';
   $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':'🔥 Hard — 40 questions';
   $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':'⌨️ Written Quiz';
+  $('#lvMissing').textContent=v==='fa'?'❓ پیدا کردن عدد گمشده':'❓ Find the Missing Factor';
   $('#lvDuel').textContent=v==='fa'?'⚔️ مسابقه دو نفره':'⚔️ Two-Player Duel';
   $('#quizDoneTitle').textContent=v==='fa'?'آزمون تمام شد':'Quiz finished';
   $('#quizAgain').textContent=v==='fa'?'🔁 دوباره همین سطح':'🔁 Play again';
