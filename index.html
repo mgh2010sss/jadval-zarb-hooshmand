@@ -269,6 +269,9 @@ html[lang="en"] .question .qm{transform:none}
 .equation{flex-wrap:nowrap;white-space:nowrap;max-width:100%}
 /* تنظیمات: بخش‌های جدید */
 .setlist{display:grid;gap:6px;margin-top:8px}
+/* یکسان‌سازی عرض دکمه‌ها و ردیف‌های اطلاعات در تنظیمات */
+.setlist > .setbtn,.setlist > .infobox{width:100%;box-sizing:border-box}
+.infobox summary{width:100%;box-sizing:border-box}
 .setbtn{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:16px;background:linear-gradient(#fff,#e8f4ee);border:2px solid #fff;box-shadow:0 4px 0 #a6c8b7;font-weight:900;font-size:16px;color:#176a50;text-align:start}
 .setbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a6c8b7}
 .setbtn .ic{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e4f3ff,#c8e5ff);color:#1768a5;box-shadow:inset 0 1px 0 #fff,0 2px 0 #a9cce7}
@@ -281,7 +284,7 @@ html[lang="en"] .question .qm{transform:none}
 .infobox summary .setting-icon svg{width:29px;height:29px;display:block}
 .infobox summary .setting-icon.about-icon{background:linear-gradient(145deg,#fff1d8,#ffdda0);color:#a65a08;box-shadow:inset 0 1px 0 #fff,0 2px 0 #e8c17d}
 .infobox summary .setting-icon.privacy-icon{background:linear-gradient(145deg,#eee8ff,#d8ccff);color:#6545a8;box-shadow:inset 0 1px 0 #fff,0 2px 0 #b9a8e8}
-#btnContact .ic{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e1f8eb,#bcebd0);color:#16834e;box-shadow:inset 0 1px 0 #fff,0 2px 0 #9bd6b4}
+#btnContact .ic{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#eee7ff,#cfc0ff);color:#6241a5;box-shadow:inset 0 1px 0 #fff,0 2px 0 #a995df}
 #btnContact .ic svg{width:27px;height:27px;display:block}
 .infobox summary::-webkit-details-marker{display:none}
 .infobox p{margin:0;font-size:clamp(17px,4.2vw,19px);line-height:1.85;color:#244f42}.infobox p strong{font-weight:950;color:#125b40}.infobox p .info-heading{font-weight:950;color:#125b40}
