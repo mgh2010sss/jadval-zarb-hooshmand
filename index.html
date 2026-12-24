@@ -1112,6 +1112,7 @@ function sayWrong(){playFeedbackEffect(false)}
 function announceMultiplicationQuestion(){return false}
 
 /* ============ ناوبری ============ */
+let supportReturnScreen='home';
 const backMap={
   learn:'home',lesson:'learn',practice:'home',practiceRun:'practice',practiceDone:'practice',
   gamesPick:'home',targetGame:'gamesPick',targetDone:'gamesPick',
@@ -1133,6 +1134,8 @@ function show(id){
   // خروج از هر بخش، صدای جاری و هر گفتارِ منتظر را لغو می‌کند.
   stopVoice(true);
   const prev=document.querySelector('.screen.active');
+  // صفحهٔ بازگشتِ حمایت را مطابق صفحه‌ای که از آن وارد شده‌ایم نگه می‌داریم.
+  if(id==='support'&&prev)supportReturnScreen=prev.id;
   if(prev&&prev.id==='settings'&&id!=='settings')document.querySelectorAll('#settings details').forEach(d=>d.open=false);
   if(prev&&prev.id==='support'&&id!=='support')resetSupportDetails();
   if(prev && prev.id==='memoryGame' && id!=='memoryGame'){
@@ -1150,7 +1153,7 @@ function show(id){
   // Rating dialog is reserved for an exit attempt.
 }
 
-$('#back').onclick=()=>{const cur=document.querySelector('.screen.active');if(cur&&cur.id==='home'){requestExit();return}show(backMap[cur&&cur.id]||'home')};
+$('#back').onclick=()=>{const cur=document.querySelector('.screen.active');if(cur&&cur.id==='home'){requestExit();return}if(cur&&cur.id==='support'){show(supportReturnScreen||'home');return}show(backMap[cur&&cur.id]||'home')};
 let selectedExitRating=0,exitDialogOpen=false;
 const EXIT_RATING_LAUNCH_INTERVAL=3;
 const EXIT_RATING_SNOOZE_MS=24*60*60*1000;
@@ -2400,7 +2403,7 @@ const APP_VERSION='1.0.0';
    rate:    لینک صفحهٔ برنامه در بازار/مایکت/گوگل‌پلی
    share:   لینک دانلود یا صفحهٔ برنامه (برای معرفی به دوستان)
    contact: مثلاً 'mailto:you@example.com' یا 'https://t.me/your_id' */
-const APP_LINKS={rate:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand',share:'',contact:'mailto:mgh2010sss@gmail.com'};
+const APP_LINKS={rate:'myket://comment?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand',share:'',contact:'mailto:mgh2010sss@gmail.com'};
 const SET_TXT={
   fa:{
     sound:'صدای برنامه',on:'روشن',off:'خاموش',
@@ -2514,8 +2517,11 @@ $('#support500').onclick=()=>showSupportCard($('#support500'));
 $('#supportCustom').onclick=()=>showSupportCard($('#supportCustom'));
 
 $('#btnRate').onclick=()=>{
-  if(APP_LINKS.rate)window.open(APP_LINKS.rate,'_blank');
-  else toast(SET_TXT[lang].rateNo);
+  if(APP_LINKS.rate){
+    // ابتدا صفحهٔ ثبت امتیاز در اپ مایکت؛ اگر مایکت نصب نبود، صفحهٔ وب برنامه باز شود.
+    window.location.href=APP_LINKS.rate;
+    window.setTimeout(()=>{if(document.visibilityState==='visible'&&APP_LINKS.rateFallback)window.location.href=APP_LINKS.rateFallback;},1000);
+  }else toast(SET_TXT[lang].rateNo);
 };
 $('#btnContact').onclick=()=>{
   if(APP_LINKS.contact)window.open(APP_LINKS.contact,'_blank');
