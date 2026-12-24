@@ -997,8 +997,7 @@ function playFeedbackEffect(correct){
   try{
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx)return;
-    if(!feedbackAudioContext){
-      feedbackAudioContext=new Ctx();
+    if(!feedbackAudioContext){      feedbackAudioContext=new Ctx();
       // فشرده‌ساز از پیک صدا و اعوجاج جلوگیری می‌کند؛ سطح خروجی نزدیک به حداکثرِ امنِ دیجیتال است.
       const limiter=feedbackAudioContext.createDynamicsCompressor();
       limiter.threshold.value=-10;
@@ -1997,8 +1996,7 @@ function startQuiz(level){
   quizLevel=level;
   quizMode=(level==='typing')?'typing':'choices';
   quizList=buildQuizList(level);
-  quizIndex=0;quizScore=0;quizLocked=false;
-  typedAnswer='';wrongAnswers=[];isReviewing=false;
+  quizIndex=0;quizScore=0;quizLocked=false;  typedAnswer='';wrongAnswers=[];isReviewing=false;
   if(quizMode==='typing'){
     $('#answers').style.display='none';
     $('#typingArea').style.display='flex';
@@ -2225,15 +2223,17 @@ function setLang(v){
   $('#btnSettings').setAttribute('aria-label',v==='fa'?'تنظیمات':'Settings');
   $('#btnSupport').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportTitle').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
-  $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده و به یادگیری بهتر کمک کرده و دوست دارید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر با ما سهیم باشید، می‌توانید به‌صورت کاملاً اختیاری از ما حمایت کنید. استفاده از برنامه همیشه رایگان می‌ماند.':'Smart Multiplication Table is free and ad-free. If it has helped with learning, you may optionally support its continued development. The app will always remain free to use.';
+  $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده با حمایت از ما می‌توانید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر سهیم باشید،  حمایت از برنامه کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست. استفاده از برنامه همیشه رایگان می‌ماند.':'Smart Multiplication Table is free and ad-free. If you have found this app useful, your support can help us continue developing it and create more apps. Support is entirely optional, no feature depends on payment, and the app will always remain free.';
   $('#support100').textContent=v==='fa'?'۱۰۰ هزار تومان':'100,000 toman';
   $('#support200').textContent=v==='fa'?'۲۰۰ هزار تومان':'200,000 toman';
   $('#support300').textContent=v==='fa'?'۳۰۰ هزار تومان':'300,000 toman';
-  $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':'Other Amount';
+  $('#support500').textContent=v==='fa'?'۵۰۰ هزار تومان':'500,000 toman';
+  $('#support1000').textContent=v==='fa'?'۱ میلیون تومان':'1,000,000 toman';
+  $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':'Custom amount';
   $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':'Card Number';
   $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':'Account holder: Meysam Ghazi Mohseni';
   $('#copySupportCard').textContent=v==='fa'?'📋 کپی شماره کارت':'📋 Copy card number';
-  $('#supportFoot').textContent=v==='fa'?'حمایت کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست.':'Every contribution makes a difference. Thank you for supporting free education.';
+  // supportFoot intentionally removed; the complete optional-support notice is shown in supportIntro.
 
   $('#gamesPickTitle').textContent=v==='fa'?'یک بازی انتخاب کن':'Choose a game';
   $('#btnTargetGame').textContent=v==='fa'?'🎯 عدد هدف':'🎯 Target Number';
@@ -2276,7 +2276,7 @@ function setLang(v){
   $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۳۲ سؤال':'🧠 Medium — 32 questions';
   $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':'🔥 Hard — 40 questions';
   $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':'⌨️ Written Quiz';
-  $('#lvMissing').textContent=v==='fa'?'❓ پیدا کردن عدد گمشده':'❓ Find the Missing Factor';
+  $('#lvMissing').innerHTML='<svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9" fill="#fff" stroke="#713b18" stroke-width="2.5"/><path d="m20.2 20.2 7 7" stroke="#713b18" stroke-width="3.5" stroke-linecap="round"/><path d="M11.2 10.5c.3-1.6 4.5-2 4.8.4.2 1.8-2.7 2.2-2.7 4.1" fill="none" stroke="#d94c32" stroke-width="2.2" stroke-linecap="round"/><circle cx="13.4" cy="18" r="1.1" fill="#d94c32"/></svg><span>'+(v==='fa'?'پیدا کردن عدد گمشده':'Find the Missing Number')+'</span>';
   $('#btnDuelGame').textContent=v==='fa'?'⚔️ مسابقه دو نفره':'⚔️ Two-Player Duel';
   $('#quizDoneTitle').textContent=v==='fa'?'آزمون تمام شد':'Quiz finished';
   $('#quizAgain').textContent=v==='fa'?'🔁 دوباره همین سطح':'🔁 Play again';
@@ -2423,7 +2423,7 @@ function applySettingsLang(){
   $('#privacySum').innerHTML='<span class="setting-icon privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5.2c0 4.5-2.9 7.7-7 9.8-4.1-2.1-7-5.3-7-9.8V6z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><span>'+t.privacySum+'</span>';$('#privacyText').textContent=t.privacy;
   const ver=APP_VERSION;
   $('#versionTxt').textContent=t.version+ver;
-  $('#developerName').textContent=lang==='fa'?'توسعه‌دهنده: میثم قاضی محسنی':'Developer: Meysam Ghazi Mohseni';
+  $('#developerName').textContent=lang==='fa'?'توسعه دهنده: میثم قاضی محسنی':'Developer: Meysam Ghazi Mohseni';
   $('#soundOnBtn').classList.toggle('on',soundOn);
   $('#soundOffBtn').classList.toggle('on',!soundOn);
 }
