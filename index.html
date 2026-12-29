@@ -2013,36 +2013,90 @@ $('#matchAgain').onclick=startMatchGame;
 $('#matchBack').onclick=()=>show('gamesPick');
 
 /* ============ آزمون — بدون سؤال‌های تکراری مفهومی ============ */
-function generateUniqueQuestions(minFactor,maxProduct,count){
-  let pairs=[];
-  for(let a=minFactor;a<=10;a++){
-    for(let b=a;b<=10;b++){  // b از a شروع می‌شود → ۲×۳ و ۳×۲ تکراری نیستند
-      if(a*b<=maxProduct)pairs.push({a,b});
+function generateUniqueQuestions(level,count,excludeOne=false){
+  const pairs=[];
+  for(let a=1;a<=10;a++){
+    for(let b=1;b<=10;b++){
+      if(excludeOne&&(a===1||b===1))continue;
+      let allowed=false;
+      if(level==='easy'){
+        allowed=(a>=1&&a<=5)||a===10;
+      }else if(level==='medium'){
+        allowed=(a>=2&&a<=5)||(a===6&&([1,2,3,4,5,6,10].includes(b)))||(a===7&&b===7);
+      }else if(level==='hard'){
+        allowed=a>=3&&a<=9;
+      }
+      if(allowed)pairs.push({a,b});
     }
   }
-  return shuffle(pairs).slice(0,count).map(p=>Math.random()<.5?{a:p.b,b:p.a}:p);
+  return shuffle(pairs).slice(0,count);
 }
 function generateMissingQuestions(count=10){
-  const questions=[],used=new Set();let guard=0;
-  while(questions.length<count&&guard++<1000){
-    const a=1+Math.floor(Math.random()*10),b=1+Math.floor(Math.random()*10);
-    const missingIndex=Math.random()<.5?0:1;
-    const key=`${a}x${b}x${missingIndex}`;
-    if(used.has(key))continue;
-    used.add(key);questions.push({a,b,missingIndex});
-  }
-  return shuffle(questions);
+  const pool=[
+    ...generateUniqueQuestions('medium',100,true),
+    ...generateUniqueQuestions('hard',100,true)
+  ];
+  const unique=[...new Map(pool.map(q=>[`${q.a}x${q.b}`,q])).values()];
+  return shuffle(unique).slice(0,count).map(q=>({...q,missingIndex:Math.random()<.5?0:1}));
 }
 function makeFactorChoices(answer){
-  const values=new Set([answer]);let guard=0;
-  while(values.size<4&&guard++<200)values.add(1+Math.floor(Math.random()*10));
-  return shuffle([...values]);
+  const candidates=[];
+  for(let distance=1;distance<=3;distance++){
+    if(answer-distance>=1)candidates.push(answer-distance);
+    if(answer+distance<=10)candidates.push(answer+distance);
+  }
+  return shuffle([answer,...shuffle(candidates).slice(0,3)]);
+}
+function makeQuizChoices(answer,level){
+  const spread=level==='hard'?2:(level==='medium'?3:4);
+  const candidates=[];
+  for(let distance=1;distance<=spread;distance++){
+    if(answer-distance>=1)candidates.push(answer-distance);
+    candidates.push(answer+distance);
+  }
+  let expanded=spread+1;
+  while(candidates.length<3&&expanded<=10){
+    if(answer-expanded>=1)candidates.push(answer-expanded);
+    candidates.push(answer+expanded);
+    expanded++;
+  }
+  return shuffle([answer,...shuffle([...new Set(candidates)]).slice(0,3)]);
 }
 function buildQuizList(level){
-  if(level==='easy')return generateUniqueQuestions(1,40,24);
-  if(level==='medium')return generateUniqueQuestions(1,60,32);
-  if(level==='hard')return generateUniqueQuestions(2,100,40);
-  if(level==='typing')return generateUniqueQuestions(1,100,20);
+  if(level==='easy')return generateUniqueQuestions('easy',24);
+  if(level==='medium')return generateUniqueQuestions('medium',32);
+  if(level==='hard')return generateUniqueQuestions('hard',40);
+  if(level==='typing'){
+    const selected=[],used=new Set();
+    const take=(pool,count)=>{
+      for(const q of shuffle(pool)){
+        const key=`${q.a}x${q.b}`;
+        if(used.has(key))continue;
+        used.add(key);selected.push(q);
+        if(pool._taken===undefined){} 
+        if(selected.length>=20)break;
+      }
+    };
+    const easy=generateUniqueQuestions('easy',100,true).filter(q=>q.a===10);
+    const medium=generateUniqueQuestions('medium',100,true);
+    const hard=generateUniqueQuestions('hard',100,true);
+    take(easy,3);
+    const afterEasy=selected.length;
+    for(const q of shuffle(medium)){
+      const key=`${q.a}x${q.b}`;
+      if(used.has(key))continue;
+      used.add(key);selected.push(q);
+      if(selected.length>=afterEasy+8)break;
+    }
+    const afterMedium=selected.length;
+    for(const q of shuffle(hard)){
+      const key=`${q.a}x${q.b}`;
+      if(used.has(key))continue;
+      used.add(key);selected.push(q);
+      if(selected.length>=afterMedium+9)break;
+    }
+    return shuffle(selected.slice(0,20));
+  }
   if(level==='missing')return generateMissingQuestions(10);
   return[];
 }
@@ -2084,9 +2138,8 @@ function renderQuizQuestion(){
   $('#quizFeedback').textContent='';
   announceMultiplicationQuestion(a,b);
   if(quizMode==='choices'){
-    const spread=quizLevel==='hard'?3:(quizLevel==='medium'?5:8);
     const root=$('#answers');root.innerHTML='';
-    const choices=quizLevel==='missing'&&Number.isInteger(missingIndex)?makeFactorChoices(answer):makeChoices(answer,spread);
+    const choices=quizLevel==='missing'&&Number.isInteger(missingIndex)?makeFactorChoices(answer):makeQuizChoices(answer,quizLevel);
     choices.forEach(v=>{
       const btn=document.createElement('button');
       btn.className='choice';btn.textContent=countLabel(v);
