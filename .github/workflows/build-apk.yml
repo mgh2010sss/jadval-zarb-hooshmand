@@ -283,7 +283,32 @@ jobs:
             exit 1
           fi
           echo "Found APK: $APK"
-          APKSIGNER="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+          ZIPALIGN="$BUILD_TOOLS/zipalign"
+          # Recompress DEX entries to match the compact APK packaging used by the
+          # previous release. Keep all other entries' original compression modes.
+          python3 - "$APK" "$RUNNER_TEMP/repacked-unsigned.apk" <<'PY'
+          import sys, zipfile
+          source, target = sys.argv[1:3]
+          with zipfile.ZipFile(source, 'r') as src, zipfile.ZipFile(target, 'w') as dst:
+              for item in src.infolist():
+                  name = item.filename
+                  if name.startswith('META-INF/') and name.upper().endswith(('.SF', '.RSA', '.DSA', '.EC', 'MANIFEST.MF')):
+                      continue
+                  data = src.read(name)
+                  compression = zipfile.ZIP_DEFLATED if name.endswith('.dex') else item.compress_type
+                  dst.writestr(item, data, compress_type=compression, compresslevel=9 if name.endswith('.dex') else None)
+          PY
+          "$ZIPALIGN" -f 4 "$RUNNER_TEMP/repacked-unsigned.apk" "$RUNNER_TEMP/repacked-aligned.apk"
+          "$APKSIGNER" sign \
+            --ks "$RUNNER_TEMP/jadval-release.keystore" \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --out "$RUNNER_TEMP/jadval-release-compact.apk" \
+            "$RUNNER_TEMP/repacked-aligned.apk"
+          APK="$RUNNER_TEMP/jadval-release-compact.apk"
           "$APKSIGNER" verify --verbose "$APK"
           mkdir -p ../dist
           cp "$APK" ../dist/jadval-zarb-hooshmand-release.apk
