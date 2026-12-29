@@ -2020,9 +2020,9 @@ function generateUniqueQuestions(level,count,excludeOne=false){
       if(excludeOne&&(a===1||b===1))continue;
       let allowed=false;
       if(level==='easy'){
-        allowed=(a>=1&&a<=5)||a===10;
+        allowed=(a>=1&&a<=5);
       }else if(level==='medium'){
-        allowed=(a>=2&&a<=5)||(a===6&&([1,2,3,4,5,6,10].includes(b)))||(a===7&&b===7);
+        allowed=(a>=2&&a<=5)||(a===6&&([1,2,3,4,5,6,10].includes(b)))||(a===7&&b===7)||(a===10);
       }else if(level==='hard'){
         allowed=a>=3&&a<=9;
       }
@@ -2077,7 +2077,7 @@ function buildQuizList(level){
         if(added>=count)break;
       }
     };
-    const easy=generateUniqueQuestions('easy',100,true).filter(q=>q.a===10);
+    const easy=generateUniqueQuestions('easy',100,true);
     const medium=generateUniqueQuestions('medium',100,true);
     const hard=generateUniqueQuestions('hard',100,true);
     take(easy,3);
