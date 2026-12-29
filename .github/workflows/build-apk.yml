@@ -33,7 +33,7 @@ jobs:
           const end = html.indexOf('</script>', start + 8);
           if (start < 0 || end < 0) throw new Error('Inline app script was not found');
           new Function(html.slice(start + 8, end));
-          if (/lang\\s*===\\s*['"]ar['"]|v\\s*===\\s*['"]ar['"]/.test(html)) throw new Error('Arabic language branch remains');
+          if (/lang\s*===\s*['"]ar['"]|v\s*===\s*['"]ar['"]/.test(html)) throw new Error('Arabic language branch remains');
           if (html.includes('arabicWordsToNumber')) throw new Error('Arabic speech parser remains');
           if (!html.includes("showOutcomeEffect(true,'game')")) throw new Error('Memory game must use victory effect');
           const wrongCard = html.match(/\.mem-card\.wrong\s*\{([^}]*)\}/);
@@ -129,8 +129,8 @@ jobs:
           import re
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          s, code_count = re.subn(r"(versionCode\\s+)\\d+", r"\\g<1>2", s, count=1)
-          s, name_count = re.subn(r"(versionName\\s+)[\\\"']([^\\\"']+)[\\\"']", r'\\g<1>"1.1"', s, count=1)
+          s, code_count = re.subn(r"(versionCode\s+)\d+", r"\g<1>2", s, count=1)
+          s, name_count = re.subn(r"(versionName\s+)[\"']([^\"']+)[\"']", r'\g<1>"1.1"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not set Android versionCode/versionName in app/build.gradle")
           p.write_text(s)
