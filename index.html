@@ -2069,33 +2069,21 @@ function buildQuizList(level){
   if(level==='typing'){
     const selected=[],used=new Set();
     const take=(pool,count)=>{
+      let added=0;
       for(const q of shuffle(pool)){
         const key=`${q.a}x${q.b}`;
         if(used.has(key))continue;
-        used.add(key);selected.push(q);
-        if(pool._taken===undefined){} 
-        if(selected.length>=20)break;
+        used.add(key);selected.push(q);added++;
+        if(added>=count)break;
       }
     };
     const easy=generateUniqueQuestions('easy',100,true).filter(q=>q.a===10);
     const medium=generateUniqueQuestions('medium',100,true);
     const hard=generateUniqueQuestions('hard',100,true);
     take(easy,3);
-    const afterEasy=selected.length;
-    for(const q of shuffle(medium)){
-      const key=`${q.a}x${q.b}`;
-      if(used.has(key))continue;
-      used.add(key);selected.push(q);
-      if(selected.length>=afterEasy+8)break;
-    }
-    const afterMedium=selected.length;
-    for(const q of shuffle(hard)){
-      const key=`${q.a}x${q.b}`;
-      if(used.has(key))continue;
-      used.add(key);selected.push(q);
-      if(selected.length>=afterMedium+9)break;
-    }
-    return shuffle(selected.slice(0,20));
+    take(medium,8);
+    take(hard,9);
+    return shuffle(selected);
   }
   if(level==='missing')return generateMissingQuestions(10);
   return[];
