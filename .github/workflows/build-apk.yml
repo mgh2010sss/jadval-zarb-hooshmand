@@ -114,7 +114,7 @@ jobs:
           import re
           p = Path("android/variables.gradle")
           s = p.read_text()
-          for key, value in (("minSdkVersion", "23"), ("compileSdkVersion", "35"), ("targetSdkVersion", "35")):
+          for key, value in (("minSdkVersion", "28"), ("compileSdkVersion", "36"), ("targetSdkVersion", "36")):
               pattern = rf"({key}\s*=\s*)\d+"
               s, count = re.subn(pattern, rf"\g<1>{value}", s, count=1)
               if count == 0:
