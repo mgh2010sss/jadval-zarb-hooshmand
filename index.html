@@ -2018,13 +2018,21 @@ function generateUniqueQuestions(level,count,excludeOne=false){
   for(let a=1;a<=10;a++){
     for(let b=1;b<=10;b++){
       if(excludeOne&&(a===1||b===1))continue;
+      const product=a*b;
       let allowed=false;
       if(level==='easy'){
-        allowed=(a>=1&&a<=5);
+        // جدول‌های ۱ تا ۵ و ۱۰؛ حاصل‌ضرب حداکثر ۴۰
+        allowed=((a>=1&&a<=5)||a===10)&&product<=40;
       }else if(level==='medium'){
-        allowed=(a>=2&&a<=5)||(a===6&&([1,2,3,4,5,6,10].includes(b)))||(a===7&&b===7)||(a===10);
+        // حاصل‌ضرب ۲۱ تا ۶۰، با حفظ محدودیت‌های قبلی جدول‌های ۶ و ۷
+        const allowedTable=(a>=2&&a<=5)
+          ||(a===6&&[1,2,3,4,5,6,10].includes(b))
+          ||(a===7&&b===7)
+          ||a===10;
+        allowed=allowedTable&&product>20&&product<=60;
       }else if(level==='hard'){
-        allowed=a>=3&&a<=9;
+        // فقط جدول‌های ۳ تا ۹؛ حاصل‌ضرب ۲۱ تا ۱۰۰
+        allowed=a>=3&&a<=9&&product>20&&product<=100;
       }
       if(allowed)pairs.push({a,b});
     }
