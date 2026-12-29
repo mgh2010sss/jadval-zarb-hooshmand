@@ -1197,7 +1197,7 @@ function handleSystemBack(){
 document.querySelectorAll('#exitStars button').forEach(b=>b.onclick=()=>{selectedExitRating=Number(b.dataset.rating)||0;document.querySelectorAll('#exitStars button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.rating)<=selectedExitRating))});
 $('#exitRateCancel').onclick=closeExitDialog;
 $('#exitRateReturn').onclick=returnToApp;
-$('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}writeExitRatingValue(EXIT_RATING_KEYS.completed,String(selectedExitRating));writeExitRatingValue(EXIT_RATING_KEYS.launches,0);writeExitRatingValue(EXIT_RATING_KEYS.snoozeUntil,0);if(APP_LINKS.rate){$('#exitRateModal').hidden=true;exitDialogOpen=false;window.location.href=APP_LINKS.rate;return}returnToApp(false)};
+$('#exitRateSubmit').onclick=()=>{if(!selectedExitRating){$('#exitRateText').textContent=lang==='fa'?'لطفاً ابتدا تعداد ستاره‌ها را انتخاب کن.':'Please choose a star rating first.';return}writeExitRatingValue(EXIT_RATING_KEYS.completed,String(selectedExitRating));writeExitRatingValue(EXIT_RATING_KEYS.launches,0);writeExitRatingValue(EXIT_RATING_KEYS.snoozeUntil,0);if(openStoreRating()){$('#exitRateModal').hidden=true;exitDialogOpen=false;return}returnToApp(false)};
 function installSystemBackHandlers(){
   try{history.pushState({smt:true},'','#app')}catch(e){}
   try{
@@ -2404,6 +2404,24 @@ const APP_VERSION='1.0.0';
    share:   لینک دانلود یا صفحهٔ برنامه (برای معرفی به دوستان)
    contact: مثلاً 'mailto:you@example.com' یا 'https://t.me/your_id' */
 const APP_LINKS={rate:'myket://comment?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand',share:'',contact:'mailto:mgh2010sss@gmail.com'};
+function getStoreRateLinks(){
+  let installer='';
+  try{installer=window.StoreInfo?.getInstallerPackageName?.()||''}catch(e){}
+  if(installer==='com.farsitel.bazaar'){
+    return {rate:'bazaar://details?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
+  }
+  if(installer==='ir.mservices.market'){
+    return {rate:'myket://comment?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
+  }
+  return {rate:APP_LINKS.rate,rateFallback:APP_LINKS.rateFallback};
+}
+function openStoreRating(){
+  const links=getStoreRateLinks();
+  if(!links.rate)return false;
+  window.location.href=links.rate;
+  window.setTimeout(()=>{if(document.visibilityState==='visible'&&links.rateFallback)window.location.href=links.rateFallback;},1000);
+  return true;
+}
 const SET_TXT={
   fa:{
     sound:'صدای برنامه',on:'روشن',off:'خاموش',
@@ -2517,11 +2535,7 @@ $('#support500').onclick=()=>showSupportCard($('#support500'));
 $('#supportCustom').onclick=()=>showSupportCard($('#supportCustom'));
 
 $('#btnRate').onclick=()=>{
-  if(APP_LINKS.rate){
-    // ابتدا صفحهٔ ثبت امتیاز در اپ مایکت؛ اگر مایکت نصب نبود، صفحهٔ وب برنامه باز شود.
-    window.location.href=APP_LINKS.rate;
-    window.setTimeout(()=>{if(document.visibilityState==='visible'&&APP_LINKS.rateFallback)window.location.href=APP_LINKS.rateFallback;},1000);
-  }else toast(SET_TXT[lang].rateNo);
+  if(!openStoreRating())toast(SET_TXT[lang].rateNo);
 };
 $('#btnContact').onclick=()=>{
   if(APP_LINKS.contact)window.open(APP_LINKS.contact,'_blank');
