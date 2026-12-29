@@ -744,7 +744,7 @@ body{padding:0}
     <div class="section-title" id="quizPickTitle">سطح و نوع آزمون را انتخاب کن</div>
     <div class="menu" style="gap:12px">
       <button class="mainbtn practice" data-level="easy" id="lvEasy">🌱 آسان — ۲۴ سؤال</button>
-      <button class="mainbtn" style="background:linear-gradient(#d9caff,#a98bea);color:#493078;box-shadow:0 7px 0 rgba(0,0,0,.15),0 12px 18px #9cbeb0;" data-level="medium" id="lvMedium">🧠 متوسط — ۲۴ سؤال</button>
+      <button class="mainbtn" style="background:linear-gradient(#d9caff,#a98bea);color:#493078;box-shadow:0 7px 0 rgba(0,0,0,.15),0 12px 18px #9cbeb0;" data-level="medium" id="lvMedium">🧠 متوسط — ۳۲ سؤال</button>
       <button class="mainbtn quiz" data-level="hard" id="lvHard">🔥 سخت — ۴۰ سؤال</button>
       <button class="mainbtn" style="background:linear-gradient(#ffe47a,#ffbd45);color:#754500;box-shadow:0 7px 0 #d69a32,0 12px 18px #9cbeb0;" data-level="typing" id="lvTyping">⌨️ آزمون کتبی</button>
       <button class="mainbtn" style="background:linear-gradient(#ffb0a7,#ed5b55);color:#6b1515;box-shadow:0 7px 0 #a83b37,0 12px 18px #9cbeb0;" id="lvMissing">❓ پیدا کردن عدد گمشده</button>
@@ -2037,7 +2037,14 @@ function generateUniqueQuestions(level,count,excludeOne=false){
       if(allowed)pairs.push({a,b});
     }
   }
-  return shuffle(pairs).slice(0,count);
+  if(pairs.length>=count)return shuffle(pairs).slice(0,count);
+  // اگر تعداد سؤال‌های یکتا کمتر از تعداد درخواستی بود،
+  // ابتدا همه سؤال‌های یکتا را بردار و کمبود را تصادفی تکرار کن.
+  const selected=shuffle(pairs);
+  while(selected.length<count){
+    selected.push(pairs[Math.floor(Math.random()*pairs.length)]);
+  }
+  return shuffle(selected);
 }
 function generateMissingQuestions(count=10){
   const pool=[
@@ -2072,7 +2079,7 @@ function makeQuizChoices(answer,level){
 }
 function buildQuizList(level){
   if(level==='easy')return generateUniqueQuestions('easy',24);
-  if(level==='medium')return generateUniqueQuestions('medium',24);
+  if(level==='medium')return generateUniqueQuestions('medium',32);
   if(level==='hard')return generateUniqueQuestions('hard',40);
   if(level==='typing'){
     const selected=[],used=new Set();
@@ -2374,7 +2381,7 @@ function setLang(v){
 
   $('#quizPickTitle').textContent=v==='fa'?'سطح و نوع آزمون را انتخاب کن':'Choose quiz level and type';
   $('#lvEasy').textContent=v==='fa'?'🌱 آسان — ۲۴ سؤال':'🌱 Easy — 24 questions';
-  $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۲۴ سؤال':'🧠 Medium — 24 questions';
+  $('#lvMedium').textContent=v==='fa'?'🧠 متوسط — ۳۲ سؤال':'🧠 Medium — 32 questions';
   $('#lvHard').textContent=v==='fa'?'🔥 سخت — ۴۰ سؤال':'🔥 Hard — 40 questions';
   $('#lvTyping').textContent=v==='fa'?'⌨️ آزمون کتبی':'⌨️ Written Quiz';
   $('#lvMissing').innerHTML='<svg class="menu-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9" fill="#fff" stroke="#713b18" stroke-width="2.5"/><path d="m20.2 20.2 7 7" stroke="#713b18" stroke-width="3.5" stroke-linecap="round"/><path d="M11.2 10.5c.3-1.6 4.5-2 4.8.4.2 1.8-2.7 2.2-2.7 4.1" fill="none" stroke="#d94c32" stroke-width="2.2" stroke-linecap="round"/><circle cx="13.4" cy="18" r="1.1" fill="#d94c32"/></svg><span>'+(v==='fa'?'پیدا کردن عدد گمشده':'Find the Missing Number')+'</span>';
