@@ -549,8 +549,8 @@ body{padding:0}
     <div class="section-title" id="gamesPickTitle">یک بازی انتخاب کن</div>
     <div class="menu" style="gap:14px;margin-top:20px">
       <button class="mainbtn tf-main" id="btnTFGame">✅ صحیح یا غلط؟</button>
-      <button class="mainbtn dm-main" id="btnMatchGame">✋ بکش و بگذار</button>
       <button class="mainbtn memory-btn" id="btnMemoryGame">🃏 بازی حافظه</button>
+      <button class="mainbtn dm-main" id="btnMatchGame">✋ بکش و بگذار</button>
       <button class="mainbtn target-btn" id="btnTargetGame">🎯 عدد هدف</button>
       <button class="mainbtn which-btn" id="btnWhichGame">🔍 کدام درست است؟</button>
       <button class="mainbtn games-btn" id="btnPathGame">🧭 مسیر‌یابی ضرب</button>
@@ -2599,7 +2599,8 @@ function showSupportCard(button,customAmount){
   const box=$('#supportCardBox');
   document.querySelectorAll('.support-option').forEach(option=>option.classList.remove('selected'));
   button.classList.add('selected');
-  button.insertAdjacentElement('afterend',box);
+  // کادر اطلاعات کارت همیشه پس از ردیف گزینه‌ها نمایش داده شود؛
+  // دکمه‌های مبلغ در جای خود باقی بمانند.
   box.style.display='block';
 }
 $('#copySupportCard').onclick=async()=>{
