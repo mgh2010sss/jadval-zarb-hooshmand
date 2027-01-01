@@ -2351,9 +2351,10 @@ function setLang(v){
   $('#btnSupport').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportTitle').textContent=v==='fa'?'❤️ حمایت از ما':'❤️ Support Us';
   $('#supportIntro').textContent=v==='fa'?'جدول ضرب هوشمند رایگان و بدون تبلیغات است. اگر این برنامه برایتان مفید بوده با حمایت از ما می‌توانید در ادامهٔ توسعه این برنامه و یا ساخت برنامه‌های بیشتر سهیم باشید،  حمایت از برنامه کاملاً اختیاری است و هیچ قابلیتی از برنامه به پرداخت وابسته نیست. استفاده از برنامه همیشه رایگان می‌ماند.':'Smart Multiplication Table is free and ad-free. If you have found this app useful, your support can help us continue developing it and create more apps. Support is entirely optional, no feature depends on payment, and the app will always remain free.';
-  $('#support200').textContent=v==='fa'?'۲۰۰ هزار تومان':'200,000 toman';
-  $('#support300').textContent=v==='fa'?'۳۰۰ هزار تومان':'300,000 toman';
-  $('#support500').textContent=v==='fa'?'۵۰۰ هزار تومان':'500,000 toman';
+  const setSupportAmount=(id,number,english)=>{const el=$(id);if(!el)return;if(v==='fa'){el.innerHTML='<span class="amount-number">'+number+'</span><span class="amount-unit">هزار تومان</span>';}else{el.innerHTML='<span class="amount-number">'+english+'</span><span class="amount-unit">toman</span>';}};
+  setSupportAmount('#support100','۱۰۰','100,000');
+  setSupportAmount('#support200','۲۰۰','200,000');
+  setSupportAmount('#support300','۳۰۰','300,000');
   $('#supportCustom').textContent=v==='fa'?'مبلغ دلخواه':'Custom amount';
   $('#supportCardLabel').textContent=v==='fa'?'شماره کارت':'Card Number';
   $('#supportCardOwner').textContent=v==='fa'?'به نام: میثم قاضی محسنی':'Account holder: Meysam Ghazi Mohseni';
