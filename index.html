@@ -44,10 +44,10 @@
 .settings-btn{background:linear-gradient(#e0c3fc,#8ec5fc);color:#334155;box-shadow:0 7px 0 #b39ddb,0 12px 18px #a0aec0}
 .support-option{width:100%;min-height:64px;border:3px solid #fff;border-radius:17px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;font-size:clamp(19px,5vw,23px);font-weight:900;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55;display:flex;align-items:center;justify-content:center}
 #supportOptionsGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
-#supportOptionsGrid .support-option.amount-option{aspect-ratio:1/1;min-height:0;padding:8px 3px;flex-direction:column;gap:3px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55;font-size:clamp(17px,4.7vw,23px);line-height:1.25}
+#supportOptionsGrid .support-option.amount-option{aspect-ratio:1.55/1;min-height:0;padding:6px 3px;flex-direction:column;gap:3px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55;font-size:clamp(17px,4.7vw,23px);line-height:1.25}
 #supportOptionsGrid .support-option.amount-option .amount-number{font-size:clamp(25px,7vw,36px);font-weight:1000;line-height:1.1}
 #supportOptionsGrid .support-option.amount-option .amount-unit{font-size:clamp(12px,3.4vw,16px);font-weight:900}
-#supportOptionsGrid #supportCustom{grid-column:1/-1;min-height:64px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55}
+#supportCustom{width:100%;margin-top:10px;min-height:52px;background:linear-gradient(145deg,#b9f1d4,#54c995);color:#075b3c;box-shadow:0 5px 0 #36a979,0 8px 13px #789d8a55}
 #supportOptionsGrid .support-option:active{transform:translateY(4px);box-shadow:0 1px 0 #36a979}
 @media(max-width:340px){#supportOptionsGrid{gap:6px}#supportOptionsGrid .support-option.amount-option{padding:5px 1px}} 
 .store-picker-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(12,35,28,.62);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -823,13 +823,13 @@ body{padding:0}
       <button class="support-option amount-option" id="support100"><span class="amount-number">۱۰۰</span><span class="amount-unit">هزار تومان</span></button>
       <button class="support-option amount-option" id="support200"><span class="amount-number">۲۰۰</span><span class="amount-unit">هزار تومان</span></button>
       <button class="support-option amount-option" id="support300"><span class="amount-number">۳۰۰</span><span class="amount-unit">هزار تومان</span></button>
-      <button class="support-option" id="supportCustom">مبلغ دلخواه</button>
-    </div>
-    <div id="supportCardBox" style="display:none;grid-column:1/-1;width:100%;margin:12px 0 8px;padding:16px 12px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34;text-align:center">
-      <div id="supportCardLabel" style="font-size:18px;font-weight:800;margin:4px 0">شماره کارت</div>
-      <div id="supportCardNumber" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center;font-size:clamp(22px,5.5vw,28px);font-weight:900;letter-spacing:1px;margin:10px 0;white-space:nowrap">6037-9973-7947-0066</div>
-      <div id="supportCardOwner" style="font-size:18px;font-weight:900;margin:8px 0 14px">به نام: میثم قاضی محسنی</div>
-      <button type="button" id="copySupportCard" style="display:block;width:90%;min-height:72px;margin:0 auto;border:0;border-radius:14px;background:linear-gradient(145deg,#ffd0df,#ec78a5);color:#711b43;font-size:24px;font-weight:900;box-shadow:0 5px 0 #c65383">📋 کپی شماره کارت</button>
+      </div>
+    <button class="support-option" id="supportCustom" style="margin-top:10px">مبلغ دلخواه</button>
+    <div id="supportCardBox" style="display:none;grid-column:1/-1;width:100%;margin:10px 0 6px;padding:10px 10px;border:2px solid #8bd5ad;border-radius:16px;background:linear-gradient(145deg,#f3fff8,#e3f7eb);color:#164b34;text-align:center">
+      <div id="supportCardLabel" style="font-size:16px;font-weight:800;margin:2px 0">شماره کارت</div>
+      <div id="supportCardNumber" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:center;font-size:clamp(18px,4.8vw,23px);font-weight:900;letter-spacing:.5px;margin:5px 0;white-space:nowrap">6037-9973-7947-0066</div>
+      <div id="supportCardOwner" style="font-size:15px;font-weight:900;margin:4px 0 8px">به نام: میثم قاضی محسنی</div>
+      <button type="button" id="copySupportCard" style="display:block;width:90%;min-height:48px;margin:0 auto;border:0;border-radius:12px;background:linear-gradient(145deg,#ffd0df,#ec78a5);color:#711b43;font-size:18px;font-weight:900;box-shadow:0 5px 0 #c65383">📋 کپی شماره کارت</button>
     </div>
   </div>
 </section>
@@ -2482,10 +2482,10 @@ function getStoreRateLinks(){
   let installer='';
   try{installer=window.StoreInfo?.getInstallerPackageName?.()||''}catch(e){}
   if(installer==='com.farsitel.bazaar'){
-    return {rate:'bazaar://details?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
+    return {rate:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
   }
   if(installer==='ir.mservices.market'){
-    return {rate:'myket://comment?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
+    return {rate:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
   }
   return null;
 }
@@ -2500,8 +2500,8 @@ function showStorePicker(){const el=document.getElementById('storePicker');if(el
 function hideStorePicker(){const el=document.getElementById('storePicker');if(el)el.hidden=true;}
 function openChosenStore(store){
   const links=store==='myket'
-    ?{rate:'myket://comment?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand'}
-    :{rate:'bazaar://details?id=com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
+    ?{rate:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://myket.ir/app/com.mgh2010sss.jadvalzarbhooshmand'}
+    :{rate:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand',rateFallback:'https://cafebazaar.ir/app/com.mgh2010sss.jadvalzarbhooshmand'};
   hideStorePicker();
   window.location.href=links.rate;
   window.setTimeout(()=>{if(document.visibilityState==='visible')window.location.href=links.rateFallback;},1000);
@@ -2597,10 +2597,13 @@ $('#soundOffBtn').onclick=()=>setSound(false);
 function resetSupportDetails(){const box=$('#supportCardBox');if(box)box.style.display='none';document.querySelectorAll('.support-option').forEach(o=>o.classList.remove('selected'))}
 function showSupportCard(button,customAmount){
   const box=$('#supportCardBox');
+  const custom=$('#supportCustom');
   document.querySelectorAll('.support-option').forEach(option=>option.classList.remove('selected'));
   button.classList.add('selected');
-  // کادر اطلاعات کارت همیشه پس از ردیف گزینه‌ها نمایش داده شود؛
-  // دکمه‌های مبلغ در جای خود باقی بمانند.
+  // برای مبالغ ثابت، اطلاعات کارت بین مبلغ‌های ثابت و مبلغ دلخواه قرار می‌گیرد.
+  // برای مبلغ دلخواه، اطلاعات کارت دقیقاً زیر همان دکمه نمایش داده می‌شود.
+  if(button===custom) custom.insertAdjacentElement('afterend',box);
+  else custom.parentNode.insertBefore(box,custom);
   box.style.display='block';
 }
 $('#copySupportCard').onclick=async()=>{
